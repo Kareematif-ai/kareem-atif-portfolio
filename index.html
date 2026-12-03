@@ -1,0 +1,895 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="كريم عاطف — مخرج فيديو بالذكاء الاصطناعي. إعلانات سينمائية وقصص بصرية لمنتجك أو خدمتك.">
+<link rel="icon" href="data:,">
+<title>كريم عاطف | مخرج فيديو بالذكاء الاصطناعي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B0F14; --bg2:#10161D; --card:#141C24; --card2:#18222C;
+  --ink:#F2EFE9; --muted:#B9C0C7; --faint:#8A95A0;
+  --gold:#C9A227; --gold2:#E8C766; --teal:#0FB5A6; --teal-d:#0A7C73;
+  --line:rgba(255,255,255,.09);
+  --wa:#25D366;
+  --radius:18px;
+}
+@media (prefers-color-scheme: light){
+  :root{ --bg:#F6F3EC; --bg2:#EFEAE0; --card:#FFFFFF; --card2:#FBF8F1; --ink:#141A20; --muted:#4A5560; --faint:#6B7680; --line:rgba(20,26,32,.12); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Tajawal",system-ui,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.display{font-family:"Cairo",sans-serif;line-height:1.35;margin:0}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+button,[role="button"],a.btn,a.chipbtn{min-height:44px}
+
+/* Nav */
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0}
+.brand{font-family:"Cairo";font-weight:900;font-size:1.15rem;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand .dot{width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(201,162,39,.18)}
+.brand small{display:block;font-family:"Tajawal";font-weight:500;font-size:.72rem;color:var(--faint);line-height:1.2}
+.navlinks{display:flex;gap:4px;align-items:center}
+.navlinks a{text-decoration:none;padding:10px 12px;border-radius:10px;font-weight:700;font-size:.95rem;color:var(--muted)}
+.navlinks a:hover{color:var(--ink);background:var(--card)}
+@media(max-width:720px){.navlinks a:not(.btn){display:none}}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;font-family:"Cairo";font-weight:800;border-radius:12px;padding:12px 22px;font-size:1rem;border:1px solid transparent;cursor:pointer;transition:transform .15s ease, box-shadow .15s ease}
+.btn:active{transform:scale(.98)}
+.btn-wa{background:var(--wa);color:#06281A;box-shadow:0 8px 24px rgba(37,211,102,.25)}
+.btn-wa:hover{box-shadow:0 10px 30px rgba(37,211,102,.38)}
+.btn-gold{background:var(--gold);color:#1D1703}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold2)}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* Hero */
+.hero{padding:52px 0 30px;background:radial-gradient(900px 480px at 85% -10%, rgba(15,181,166,.14), transparent 60%),radial-gradient(700px 420px at 8% 0%, rgba(201,162,39,.12), transparent 55%)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
+.kicker{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:700;font-size:.85rem;color:var(--gold2)}
+.kicker i{width:7px;height:7px;border-radius:50%;background:var(--teal);display:inline-block}
+.hero h1{font-size:clamp(2rem,5.2vw,3.4rem);font-weight:900;margin:18px 0 6px}
+.hero h1 .gold{color:var(--gold)}
+.hero .en{font-family:"Cairo";font-weight:700;color:var(--teal);font-size:clamp(1rem,2.4vw,1.3rem);letter-spacing:.4px;direction:ltr;text-align:right}
+.hero p.lead{font-size:1.13rem;color:var(--muted);margin:14px 0 24px;max-width:34rem}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero-photo{position:relative}
+.hero-frame{position:relative}
+.hero-frame img{width:100%;aspect-ratio:1/1.02;object-fit:cover;object-position:top;border-radius:22px;border:1px solid var(--line)}
+.hero-frame::after{content:"";position:absolute;inset:0;border-radius:22px;box-shadow:inset 0 -90px 90px -40px rgba(0,0,0,.55);pointer-events:none}
+.hero-badge{position:absolute;bottom:16px;right:16px;left:16px;display:flex;justify-content:space-between;gap:10px;z-index:2}
+.hero-badge span{background:rgba(8,12,16,.78);color:#F2EFE9;border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(6px);border-radius:10px;padding:8px 12px;font-weight:700;font-size:.85rem}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.chips span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px;font-size:.88rem;font-weight:700;color:var(--muted)}
+
+/* Sections */
+section{padding:56px 0}
+.sec-head{max-width:42rem;margin-bottom:28px}
+.sec-head h2{font-size:clamp(1.55rem,3.6vw,2.2rem);font-weight:900}
+.sec-head h2 .gold{color:var(--gold)}
+.sec-head p{color:var(--muted);margin:8px 0 0;font-size:1.05rem}
+.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* Filters + Works */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.chipbtn{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:9px 18px;font-family:"Cairo";font-weight:800;font-size:.92rem;cursor:pointer}
+.chipbtn[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#1D1703}
+.works{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:980px){.works{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:680px){.works{grid-template-columns:repeat(2,1fr)}}
+.work{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.work.hide{display:none}
+.work .ph{position:relative;aspect-ratio:9/12;overflow:hidden}
+.work .ph img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s ease}
+.work:hover .ph img{transform:scale(1.05)}
+.work .play{position:absolute;bottom:10px;inset-inline-start:10px;width:38px;height:38px;border-radius:50%;background:rgba(8,12,16,.72);border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;color:#fff}
+.work .play svg{width:16px;height:16px;margin-inline-start:2px}
+.work .cat{position:absolute;top:10px;inset-inline-start:10px;background:rgba(8,12,16,.72);color:var(--gold2);border:1px solid rgba(255,255,255,.16);font-size:.72rem;font-weight:800;border-radius:999px;padding:4px 10px}
+.work .body{padding:14px 15px 16px;display:flex;flex-direction:column;gap:5px;flex:1}
+.work h3{font-size:1.02rem;font-weight:800}
+.work p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.65;flex:1}
+.work a.watch{margin-top:10px;text-decoration:none;font-weight:800;font-family:"Cairo";font-size:.9rem;color:var(--teal);display:inline-flex;align-items:center;gap:6px;min-height:36px}
+.work a.watch:hover{color:var(--gold2)}
+
+/* Services */
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:980px){.services{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.services{grid-template-columns:1fr}}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px}
+.svc .ic{width:48px;height:48px;border-radius:13px;background:color-mix(in srgb, var(--gold) 14%, transparent);color:var(--gold);display:grid;place-items:center;margin-bottom:14px}
+.svc .ic svg{width:24px;height:24px}
+.svc h3{font-size:1.08rem;font-weight:800;margin-bottom:6px}
+.svc p{margin:0;color:var(--muted);font-size:.95rem}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:step}
+@media(max-width:980px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+.step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px}
+.step .num{font-family:"Cairo";font-weight:900;font-size:2rem;color:transparent;-webkit-text-stroke:1.5px var(--gold);line-height:1;margin-bottom:10px}
+.step h3{font-size:1.05rem;font-weight:800;margin-bottom:5px}
+.step p{margin:0;color:var(--muted);font-size:.94rem}
+
+/* About / why */
+.about{display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;align-items:center}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
+.about img{border-radius:22px;border:1px solid var(--line);aspect-ratio:4/3.4;object-fit:cover;object-position:top;width:100%}
+.why{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px}
+.why li{display:flex;gap:11px;align-items:flex-start;color:var(--muted);font-size:1rem}
+.why li b{color:var(--ink)}
+.why svg{width:22px;height:22px;flex:none;color:var(--teal);margin-top:4px}
+
+/* Before / After */
+.ba-grid{display:grid;grid-template-columns:minmax(0,500px) 1fr;gap:36px;align-items:center}
+@media(max-width:860px){.ba-grid{grid-template-columns:1fr}}
+.ba{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/4.4;width:100%;max-width:500px;background:#0a0a0a;touch-action:none;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.ba:focus-within{outline:2px solid var(--gold);outline-offset:3px}
+.ba img,.ba video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba-before-wrap{position:absolute;inset:0;clip-path:inset(0 0 0 calc(100% - var(--p,50%)))}
+.ba-tag{position:absolute;top:12px;z-index:3;background:rgba(8,12,16,.78);color:#F2EFE9;border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px);border-radius:999px;padding:6px 13px;font-weight:800;font-size:.82rem;font-family:"Cairo"}
+.ba-tag.before{inset-inline-start:12px}
+.ba-tag.after{inset-inline-end:12px;color:var(--gold2)}
+.ba-handle{position:absolute;top:0;bottom:0;left:calc(100% - var(--p,50%));width:3px;background:var(--gold);transform:translateX(-50%);z-index:4;pointer-events:none;box-shadow:0 0 14px rgba(0,0,0,.45)}
+.ba-knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:var(--gold);color:#1D1703;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.ba-knob svg{width:24px;height:24px}
+.ba-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;z-index:5}
+.ba-hint{margin:12px 2px 0;color:var(--faint);font-size:.9rem;font-weight:700}
+.ba-side p{color:var(--muted);font-size:1.03rem;margin:0 0 14px}
+.ba-side p b{color:var(--ink)}
+@media (prefers-reduced-motion: no-preference){
+  .ba-knob{animation:knobPulse 2.4s ease-in-out infinite}
+  @keyframes knobPulse{0%,100%{box-shadow:0 6px 18px rgba(0,0,0,.4)}50%{box-shadow:0 6px 18px rgba(0,0,0,.4),0 0 0 9px rgba(201,162,39,.22)}}
+}
+
+/* Idea generator */
+.gen{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 24px}
+.gen-fields{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:14px}
+@media(max-width:900px){.gen-fields{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.gen-fields{grid-template-columns:1fr}}
+.gen label{display:grid;gap:7px;font-family:"Cairo";font-weight:800;font-size:.92rem}
+.gen input,.gen select{font-family:"Tajawal";font-size:1rem;font-weight:500;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+.gen input:focus,.gen select:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:transparent}
+.gen-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.gen-note{color:var(--faint);font-size:.9rem;margin:0}
+.examples{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px;color:var(--faint);font-size:.9rem;font-weight:700}
+.examples button{border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:999px;padding:7px 14px;font-family:"Cairo";font-weight:700;font-size:.88rem;cursor:pointer;min-height:38px}
+.examples button:hover{border-color:var(--gold);color:var(--gold2)}
+.gen-error{color:#e0655f;font-weight:700;margin:14px 0 0}
+@media (prefers-color-scheme: light){.gen-error{color:#B3372F}}
+.ideas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+@media(max-width:900px){.ideas-grid{grid-template-columns:1fr}}
+.idea{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:9px}
+.idea .num{display:inline-flex;align-items:center;gap:8px;font-family:"Cairo";font-weight:900;color:var(--gold);font-size:.85rem}
+.idea h3{font-size:1.12rem;font-weight:800}
+.idea p{margin:0;color:var(--muted);font-size:.95rem}
+.idea p b{color:var(--ink)}
+.idea .wa{margin-top:auto;padding-top:8px}
+.btn-sm{padding:10px 16px;font-size:.92rem;border-radius:10px}
+#genAgain[hidden],#ideasGrid[hidden],#genError[hidden]{display:none}
+
+/* Podcast banner */
+.podcast{background:linear-gradient(120deg, color-mix(in srgb, var(--teal) 16%, var(--card)), var(--card));border:1px solid var(--line);border-radius:22px;padding:26px 24px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.podcast h3{font-size:1.35rem;font-weight:900}
+.podcast p{margin:4px 0 0;color:var(--muted)}
+.podcast .soon{background:var(--gold);color:#1D1703;font-family:"Cairo";font-weight:900;border-radius:999px;padding:9px 18px;font-size:.92rem;white-space:nowrap}
+
+/* Final CTA */
+.final{text-align:center;max-width:40rem;margin:0 auto}
+.final h2{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:900}
+.final p{color:var(--muted);font-size:1.08rem;margin:12px 0 26px}
+.final .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+footer{border-top:1px solid var(--line);padding:28px 0 90px;color:var(--faint);font-size:.92rem}
+.foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+.foot a{font-weight:700;text-decoration:none;padding:8px 4px}
+.foot a:hover{color:var(--gold2)}
+
+/* Hero switcher thumbs */
+.hero-thumbs{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.hero-thumbs button{border:2px solid var(--line);background:var(--card);padding:0;border-radius:12px;overflow:hidden;width:76px;cursor:pointer;flex:none;color:var(--muted);font-family:"Cairo"}
+.hero-thumbs button img{width:100%;height:58px;object-fit:cover;object-position:top}
+.hero-thumbs .tname{display:block;padding:5px 2px 7px;font-size:.72rem;font-weight:800;line-height:1.3;text-align:center}
+.hero-thumbs button[aria-pressed="true"]{border-color:var(--gold)}
+.hero-thumbs button[aria-pressed="true"] .tname{color:var(--gold)}
+.hero-thumbs button:focus-visible,.gitem:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* Design / Figma + hero gallery */
+.figma-card{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;margin-bottom:22px}
+.figma-card h3{font-size:1.25rem;font-weight:900}
+.figma-card p{margin:4px 0 0;color:var(--muted)}
+.gallery{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+@media(max-width:860px){.gallery{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:520px){.gallery{grid-template-columns:repeat(2,1fr)}}
+.gitem{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-align:right;padding:0;cursor:pointer;font-family:inherit;color:var(--ink)}
+.gitem img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:top}
+.gitem .cap{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:10px 12px;font-family:"Cairo";font-weight:800;font-size:.88rem}
+.gitem .state{color:var(--faint);font-size:.75rem;font-weight:700;font-style:normal;white-space:nowrap}
+.gitem[aria-pressed="true"]{border-color:var(--gold)}
+.gitem[aria-pressed="true"] .state{color:var(--gold)}
+
+/* Add work form */
+.addwork{margin-top:30px}
+.addwork .gen-fields{grid-template-columns:1fr 1fr}
+@media(max-width:640px){.addwork .gen-fields{grid-template-columns:1fr}}
+.addwork input[type="file"]{padding:10px 14px}
+.added-note{color:var(--teal);font-weight:700;margin:14px 0 0}
+#awError[hidden],#awDone[hidden]{display:none}
+
+/* Floating WhatsApp */
+.fab{position:fixed;bottom:18px;inset-inline-start:18px;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 28px rgba(0,0,0,.35);text-decoration:none}
+.fab svg{width:30px;height:30px;color:#06281A}
+@media (prefers-reduced-motion: no-preference){
+  .work,.svc,.step{transition:border-color .2s ease}
+  .work:hover,.svc:hover,.step:hover{border-color:color-mix(in srgb, var(--gold) 45%, var(--line))}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="dot"></span><span>كريم عاطف<small>Kareem Atif | AI Video Director</small></span></a>
+    <nav class="navlinks" aria-label="التنقل">
+      <a href="#works">أعمالي</a>
+      <a href="#before-after">قبل وبعد</a>
+      <a href="#ideas">مولّد الأفكار</a>
+      <a href="#services">خدماتي</a>
+      <a href="#process">إزاي بنشتغل</a>
+      <a href="#about">عني</a>
+      <a href="#design">التصميم</a>
+      <a class="btn btn-wa" style="padding:9px 16px;font-size:.92rem" href="https://wa.me/201276277587?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%83%D8%B1%D9%8A%D9%85%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%AA%D9%81%D9%88%D9%84%D9%8A%D9%88%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D9%84%D9%85%D9%86%D8%AA%D8%AC%D9%8A" target="_blank" rel="noopener">واتساب</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kicker"><i></i> مخرج فيديو بالذكاء الاصطناعي</span>
+        <h1>إعلانك الجاي مش محتاج كاميرا…<br>محتاج <span class="gold">قصة تتشاف</span></h1>
+        <div class="en">KAREEM ATIF — AI VIDEO DIRECTOR</div>
+        <p class="lead">أنا كريم عاطف، بصنع إعلانات سينمائية وقصص بصرية بالذكاء الاصطناعي لمنتجات وخدمات حقيقية — من الفكرة والسيناريو لحد الفيديو النهائي الجاهز للنشر، من غير تصوير ولا لوكيشن ولا فريق إنتاج.</p>
+        <div class="hero-cta">
+          <a class="btn btn-wa" href="https://wa.me/201276277587?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%83%D8%B1%D9%8A%D9%85%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%AA%D9%81%D9%88%D9%84%D9%8A%D9%88%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D9%84%D9%85%D9%86%D8%AA%D8%AC%D9%8A" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+            كلمني واتساب
+          </a>
+          <a class="btn btn-ghost" href="#works">شاهد أعمالي ↓</a>
+        </div>
+        <div class="chips">
+          <span>إعلانات منتجات وخدمات</span><span>أفلام قصيرة سينمائية</span><span>شخصيات ثابتة بوجه واحد</span><span>جاهز للنشر على ريلز وتيك توك</span>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <div class="hero-frame">
+          <img data-blob="0382963ff89f" id="heroImg" src="assets/a1.webp" alt="كريم عاطف ببليزر كريمي وقميص أخضر زمردي واقفًا بذراعين متقاطعتين على روف وقت الغروب">
+          <div class="hero-badge"><span>🎬 إخراج بالذكاء الاصطناعي</span><span dir="ltr">@kareematif.ai</span></div>
+        </div>
+        <div class="hero-thumbs" role="group" aria-label="بدّل صورة الهيرو من صور كانافا الخمسة">
+          <button type="button" data-hero="assets/a2.webp" data-alt="كريم عاطف بجاكيت تركوازي يشير نحو الكاميرا" aria-pressed="false" aria-label="الصورة ١: جاكيت تركوازي"><img data-blob="c61fa8ab08db" src="assets/a2.webp" alt="" loading="lazy"><span class="tname">١ · تركوازي</span></button>
+          <button type="button" data-hero="assets/a3.webp" data-alt="كريم عاطف ببليزر مرجاني وقميص أصفر يحمل كاميرا في شارع ملوّن" aria-pressed="false" aria-label="الصورة ٢: بليزر مرجاني"><img data-blob="6088c5ea570d" src="assets/a3.webp" alt="" loading="lazy"><span class="tname">٢ · مرجاني</span></button>
+          <button type="button" data-hero="assets/a4.webp" data-alt="كريم عاطف ببدلة زرقاء وقميص وردي فاتحًا ذراعيه" aria-pressed="false" aria-label="الصورة ٣: بدلة زرقاء"><img data-blob="dcbaf2373446" src="assets/a4.webp" alt="" loading="lazy"><span class="tname">٣ · أزرق</span></button>
+          <button type="button" data-hero="assets/a1.webp" data-alt="كريم عاطف ببليزر كريمي وقميص أخضر زمردي واقفًا بذراعين متقاطعتين على روف وقت الغروب" aria-pressed="true" aria-label="الصورة ٤: بليزر كريمي على روف وقت الغروب"><img data-dup="0382963ff89f" src="assets/a5.gif" alt="" loading="lazy"><span class="tname">٤ · كريمي</span></button>
+          <button type="button" data-hero="assets/a6.webp" data-alt="كريم عاطف بهودي موف ومعطف جملي في ستوديو بودكاست" aria-pressed="false" aria-label="الصورة ٥: هودي موف في ستوديو البودكاست"><img data-blob="f9af3bc31733" src="assets/a6.webp" alt="" loading="lazy"><span class="tname">٥ · موف</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WORKS -->
+  <section id="works">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>سابقة <span class="gold">أعمال</span></h2>
+        <p>كل عمل هنا اتبنى من الصفر: فكرة، سيناريو، شخصيات، إخراج ومونتاج — واضغط على أي عمل عشان تشوفه على إنستجرام.</p>
+      </div>
+      <div class="filters" role="group" aria-label="تصفية الأعمال">
+        <button class="chipbtn" data-filter="all" aria-pressed="true">الكل</button>
+        <button class="chipbtn" data-filter="ad" aria-pressed="false">إعلانات</button>
+        <button class="chipbtn" data-filter="film" aria-pressed="false">أفلام وقصص</button>
+        <button class="chipbtn" data-filter="cartoon" aria-pressed="false">كارتون وشخصيات</button>
+      </div>
+      <div class="works" id="worksGrid">
+
+        <article class="work" data-cat="film">
+          <div class="ph"><img data-blob="63c494ac3eb4" src="assets/a7.jpg" alt="برج القاهرة مشتعلًا في مشهد من تريلر يوم النهاية" loading="lazy"><span class="cat">فيلم قصير</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
+          <div class="body"><h3>يوم النهاية</h3><p>تريلر سينمائي لخيال علمي مصري: القاهرة في لحظة انهيار، مبني كله بمشاهد مولّدة ومونتاج مشحون بالتوتر من أول ثانية.</p><a class="watch" href="https://www.instagram.com/p/18027823613954688/" target="_blank" rel="noopener">شاهد على إنستجرام ←</a></div>
+        </article>
+
+        <article class="work" data-cat="film">
+          <div class="ph"><img data-blob="3a7ef7f812b3" src="assets/a8.jpg" alt="شاب في سوق شعبي قديم بالأبيض والأسود من فيلم قصة عبودة" loading="lazy"><span class="cat">قصة براند</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
+          <div class="body"><h3>قصة عبودة</h3><p>قصة نجاح حقيقية لشركة أجهزة منزلية، اتحولت لفيلم قصير يبدأ من السوق القديم ويوصل لصاحب الشركة النهاردة — براند يُروى، مش يُعلن عنه.</p><a class="watch" href="https://www.instagram.com/p/18017774270983590/" target="_blank" rel="noopener">شاهد على إنستجرام ←</a></div>
+        </article>
+
+        <article class="work" data-cat="ad">
+          <div class="ph"><img data-blob="decaae4ec986" src="assets/a9.jpg" alt="قطعة فراخ مقرمشة تتقسم ويتصاعد منها البخار في إعلان نينو تشيكن" loading="lazy"><span class="cat">إعلان مطعم</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
+          <div class="body"><h3>NINO Chicken</h3><p>إعلان فرايد تشيكن بلقطات قريبة وسلو موشن يخلي القرمشة بطل المشهد — أكل يتشاف فيتشهى.</p><a class="watch" href="https://www.instagram.com/p/17921859831533727/" target="_blank" rel="noopener">شاهد على إنستجرام ←</a></div>
+        </article>
+
+        <article class="work" data-cat="ad">
+          <div class="ph"><img data-blob="1a407e35aca5" src="assets/a10.jpg" alt="زجاجة عطر تحيط بها خطوط ضوء حمراء في إعلان بلاك ريدوجا" loading="lazy"><span class="cat">إعلان منتج</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
+          <div class="body"><h3>BLACK REDUJA</h3><p>إعلان عطر فاخر بإضاءة درامية وخطوط نور حمرا بتلف حوالين الزجاجة — إحساس البراند الغامق والفخم من غير كلمة واحدة.</p><a class="watch" href="https://www.instagram.com/p/18653202250013120/" target="_blank" rel="noopener">شاهد على إنستجرام ←</a></div>
+        </article>
+
+        <article class="work" data-cat="cartoon">
+          <div class="ph"><img data-blob="8b4c81a42cca" src="assets/a11.jpg" alt="كريم عاطف بزي نابليون في فيديو تحول الشخصية" loading="lazy"><span class="cat">تحوّل شخصية</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
+          <div class="body"><h3>تحوّل الشخصية</h3><p>نفس الوش، عصور وشخصيات مختلفة — تثبيت ملامح الشخصية عبر المشاهد هو أصعب مهارة في فيديو الذكاء الاصطناعي، وده شغلها العملي.</p><a class="watch" href="https://www.instagram.com/p/18134891887796360/" target="_blank" rel="noopener">شاهد على إنستجرام ←</a></div>
+        </article>
+
+        <article class="work" data-cat="cartoon">
+          <div class="ph"><img data-blob="1450f142f9e7" src="assets/a12.jpg" alt="شخصيتا حازم ونسمة الكارتونيتان على مائدة طعام في حماتي النكدية" loading="lazy"><span class="cat">كارتون</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
+          <div class="body"><h3>حماتي النكدية</h3><p>حلقة كارتون كوميدية من «يوميات حازم ونسمة» — كلمات ولحن وإخراج، وشخصيات كارتونية ثابتة تقدر تعيش مسلسل كامل.</p><a class="watch" href="https://www.instagram.com/p/18444927664182567/" target="_blank" rel="noopener">شاهد على إنستجرام ←</a></div>
+        </article>
+
+        <article class="work" data-cat="film">
+          <div class="ph"><img data-blob="2db33b2bed2e" src="assets/a13.jpg" alt="امرأة تسير داخل معبد فرعوني مضاء بالمشاعل" loading="lazy"><span class="cat">فيلم قصير</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
+          <div class="body"><h3>داخل المعبد</h3><p>مشهد سينمائي من مصر القديمة: أعمدة منقوشة ومشاعل وحركة كاميرا هادية تبني رهبة المكان قبل ما أي حدث يبدأ.</p><a class="watch" href="https://www.instagram.com/kareematif.ai/" target="_blank" rel="noopener">شاهد على إنستجرام ←</a></div>
+        </article>
+
+        <article class="work" data-cat="ad">
+          <div class="ph"><img data-blob="0a09ac86763c" src="assets/a14.jpg" alt="سائح كارتوني داخل سيارة فاخرة والأهرامات تظهر من النافذة" loading="lazy"><span class="cat">إعلان سياحي</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
+          <div class="body"><h3>TIMELESS PYRAMIDS</h3><p>إعلان سياحي بأسلوب أنيميشن موجّه للسائح الأجنبي: مغامرتك في مصر تبدأ من لحظة ما توصل — والأهرامات دايمًا في الكادر.</p><a class="watch" href="https://www.instagram.com/p/18013016831783611/" target="_blank" rel="noopener">شاهد على إنستجرام ←</a></div>
+        </article>
+
+        <article class="work" data-cat="ad">
+          <div class="ph"><img data-blob="f8417d75782d" src="assets/a15.jpg" alt="رجل يرتدي بنطلون جينز داخل سيارة في مشهد كوميدي من إعلان Egy Pants" loading="lazy"><span class="cat">إعلان ملابس</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
+          <div class="body"><h3>Egy Pants</h3><p>إعلان بنطلونات بفكرة كوميدية قريبة من الناس: موقف كلنا عارفينه من جوه العربية، والبنطلون هو بطل المشهد — خفيف وبيتشاف للآخر.</p><a class="watch" href="https://www.instagram.com/p/18000433563021847/" target="_blank" rel="noopener">شاهد على إنستجرام ←</a></div>
+        </article>
+
+      </div>
+
+      <form class="gen addwork" id="addWorkForm" novalidate>
+        <div class="sec-head" style="margin-bottom:18px">
+          <h2 style="font-size:1.35rem">أضف عمل جديد <span class="gold">بنفسك</span></h2>
+          <p>اكتب اسم العمل وحط صورته ولينكه — وهيظهر فورًا كبطاقة جديدة في الشبكة اللي فوق، بنفس شكل باقي الأعمال وفلترتها.</p>
+        </div>
+        <div class="gen-fields">
+          <label for="awName">اسم العمل
+            <input id="awName" type="text" maxlength="60" placeholder="مثال: إعلان محل حلويات" autocomplete="off">
+          </label>
+          <label for="awCat">التصنيف
+            <select id="awCat">
+              <option value="ad">إعلان</option>
+              <option value="film">فيلم / قصة</option>
+              <option value="cartoon">كارتون / شخصيات</option>
+            </select>
+          </label>
+          <label for="awImgUrl">رابط صورة العمل
+            <input id="awImgUrl" type="url" dir="ltr" placeholder="https://…" autocomplete="off">
+          </label>
+          <label for="awImgFile">أو ارفع صورة من جهازك
+            <input id="awImgFile" type="file" accept="image/*">
+          </label>
+          <label for="awLink">رابط المشاهدة على إنستجرام
+            <input id="awLink" type="url" dir="ltr" placeholder="https://www.instagram.com/p/…" autocomplete="off">
+          </label>
+          <label for="awDesc">وصف قصير
+            <input id="awDesc" type="text" maxlength="140" placeholder="سطر واحد يشرح فكرة العمل" autocomplete="off">
+          </label>
+        </div>
+        <div class="gen-actions">
+          <button class="btn btn-gold" type="submit">+ أضف العمل للشبكة</button>
+          <p class="gen-note">لو رفعت صورة من جهازك و حطيت رابط صورة كمان، المرفوعة هي اللي هتظهر.</p>
+        </div>
+        <p class="gen-error" id="awError" hidden></p>
+        <p class="added-note" id="awDone" hidden></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- BEFORE / AFTER -->
+  <section id="before-after" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>قبل <span class="gold">وبعد</span></h2>
+        <p>نفس زجاجة العطر بالظبط — مرة بصورة موبايل عادية، ومرة بعد ما اتحولت لمشهد إعلان سينمائي. حرّك السلايدر بنفسك وشوف الفرق.</p>
+      </div>
+      <div class="ba-grid">
+        <div>
+          <div class="ba" id="baBox" style="--p:50%">
+            <video autoplay muted loop playsinline preload="auto" poster="assets/a16.webp" aria-label="فيديو إعلان BLACK REDUJA الحقيقي بعد الشغل: زجاجة العطر في مشهد سينمائي بخطوط نور حمراء ودخان وإضاءة درامية"><source src="assets/a17.mp4" type="video/mp4"></video>
+            <div class="ba-before-wrap" aria-hidden="true">
+              <img data-blob="12a6f272cc91" src="assets/a18.webp" alt="">
+            </div>
+            <span class="ba-tag before">قبل · صورة موبايل</span>
+            <span class="ba-tag after">بعد · فيديو AI</span>
+            <div class="ba-handle"><span class="ba-knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span></div>
+            <input class="ba-range" id="baRange" type="range" min="0" max="100" value="50" step="1" dir="ltr" aria-label="سلايدر المقارنة بين قبل وبعد">
+          </div>
+          <p class="ba-hint">اسحب المقبض الذهبي يمين وشمال — أو اضغط على الصورة وحرّك.</p>
+        </div>
+        <div class="ba-side">
+          <p><b>الصورة العادية محدش بيقف عندها.</b> عميلك بيقلب في ثانية، والمنتج اللي شكله عادي بيتباع بسعر عادي — حتى لو جودته ممتازة.</p>
+          <p><b>بعد الشغل، المنتج نفسه بيبقى بطل مشهد:</b> إضاءة درامية، حركة كاميرا، وأجواء تحسس العميل إن اللي قدامه براند كبير يستاهل تمنه.</p>
+          <p>ده بالظبط اللي حصل في إعلان <b>BLACK REDUJA</b> اللي شفته في أعمالي — ونفس التحوّل ممكن يحصل لمنتجك، من صورة واحدة بس تبعتهالي.</p>
+          <a class="btn btn-wa" href="https://wa.me/201276277587?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%83%D8%B1%D9%8A%D9%85%D8%8C%20%D8%B4%D9%81%D8%AA%20%D9%82%D8%B3%D9%85%20%D9%82%D8%A8%D9%84%20%D9%88%D8%A8%D8%B9%D8%AF%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D9%85%D9%84%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D8%B2%D9%8A%20%D8%AF%D9%87%20%D9%84%D9%85%D9%86%D8%AA%D8%AC%D9%8A" target="_blank" rel="noopener">عايز التحوّل ده لمنتجي</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IDEA GENERATOR -->
+  <section id="ideas">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>مولّد <span class="gold">أفكار الفيديو</span></h2>
+        <p>اكتب منتجك أو خدمتك، وخد ٣ أفكار فيديو سينمائية جاهزة — بالهوك والمشاهد والنهاية. جرّب بنفسك قبل ما تكلمني.</p>
+      </div>
+      <form class="gen" id="genForm" novalidate>
+        <div class="gen-fields">
+          <label for="prodInput">منتجك أو خدمتك
+            <input id="prodInput" type="text" maxlength="60" placeholder="مثال: برجر، عطر، محل ملابس، عيادة أسنان…" autocomplete="off">
+          </label>
+          <label for="catSelect">المجال
+            <select id="catSelect">
+              <option value="food">مطاعم وأكل</option>
+              <option value="beauty">عطور وتجميل</option>
+              <option value="fashion">ملابس وموضة</option>
+              <option value="service">خدمات وشركات</option>
+              <option value="tech">تكنولوجيا وإلكترونيات</option>
+              <option value="general" selected>حاجة تانية</option>
+            </select>
+          </label>
+          <label for="audSelect">عميلك المستهدف
+            <select id="audSelect">
+              <option value="الشباب">الشباب</option>
+              <option value="البنات والستات">البنات والستات</option>
+              <option value="الرجالة">الرجالة</option>
+              <option value="العائلات">العائلات</option>
+              <option value="كل الناس" selected>كل الناس</option>
+            </select>
+          </label>
+          <label for="styleSelect">ستايل الفيديو
+            <select id="styleSelect">
+              <option value="سينمائي فخم">سينمائي فخم</option>
+              <option value="مرح وخفيف">مرح وخفيف</option>
+              <option value="واقعي وقريب من الناس">واقعي وقريب من الناس</option>
+              <option value="خيالي ومبهر">خيالي ومبهر</option>
+            </select>
+          </label>
+        </div>
+        <div class="gen-actions">
+          <button class="btn btn-gold" type="submit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4V2M15 10V8M11.5 6H9M21 6h-2.5M19.5 3.5L18 5M10.5 3.5L12 5"/><path d="M6.5 21a2.1 2.1 0 0 1-1.7-3.3L14 6.6a2.12 2.12 0 1 1 3 3L7.8 20.7A2.1 2.1 0 0 1 6.5 21Z"/></svg>
+            طلّعلي ٣ أفكار
+          </button>
+          <button class="btn btn-ghost" type="button" id="genAgain" hidden>أفكار تانية لنفس المنتج</button>
+          <p class="gen-note">الأفكار بتتولّد فورًا على جهازك — ولو عجبتك واحدة، زرار الواتساب اللي تحتها بيبعتها لي جاهزة.</p>
+        </div>
+        <div class="examples">
+          <span>جرّب مثال جاهز:</span>
+          <button type="button" data-ex="برجر|food">برجر</button>
+          <button type="button" data-ex="عطر فخم|beauty">عطر فخم</button>
+          <button type="button" data-ex="كوتشيات|fashion">كوتشيات</button>
+          <button type="button" data-ex="عيادة أسنان|service">عيادة أسنان</button>
+          <button type="button" data-ex="سماعات لاسلكية|tech">سماعات لاسلكية</button>
+        </div>
+        <p class="gen-error" id="genError" hidden>اكتب اسم منتجك أو خدمتك الأول، وأنا أطلّعلك الأفكار.</p>
+      </form>
+      <div class="ideas-grid" id="ideasGrid" hidden></div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>إيه اللي أقدر <span class="gold">أعملهولك؟</span></h2>
+        <p>أربع خدمات أساسية، كل واحدة فيهم فيديو كامل جاهز للنشر — مش مجرد لقطات مولّدة.</p>
+      </div>
+      <div class="services">
+        <div class="svc">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H4z"/><path d="M8 20h8M12 16v4M10 9.5l5 3-5 3z"/></svg></div>
+          <h3>إعلانات سينمائية للمنتجات</h3>
+          <p>فيديو إعلاني لمنتجك أو خدمتك بمستوى إعلانات البراندات الكبيرة: إضاءة، حركة كاميرا، ومشهد يبيع من غير ما يزعّق.</p>
+        </div>
+        <div class="svc">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div>
+          <h3>قصص براند وأفلام قصيرة</h3>
+          <p>قصة شركتك أو رحلتك متحوّلة لفيلم قصير الناس تكمله للآخر — لأن العميل بيفتكر القصة وينسى الإعلان.</p>
+        </div>
+        <div class="svc">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></div>
+          <h3>شخصيات ثابتة ومحتوى متسلسل</h3>
+          <p>شخصية واحدة بوجه ثابت تعيش في كل فيديوهاتك — مقدم، ماسكوت، أو بطل مسلسل كارتون لبراندك.</p>
+        </div>
+        <div class="svc">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div>
+          <h3>ريلز ومحتوى سوشيال</h3>
+          <p>فيديوهات قصيرة عمودية بهوك قوي في أول ٣ ثواني، مظبوطة على مقاسات وموسيقى إنستجرام وتيك توك.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>إزاي <span class="gold">بنشتغل؟</span></h2>
+        <p>أربع خطوات واضحة من أول رسالة لحد ما الفيديو ينزل على صفحتك.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="num">٠١</div><h3>نتكلم عن منتجك</h3><p>رسالة واتساب واحدة: قولي بتبيع إيه، ومين عميلك، وعايز الفيديو يوصل لإيه.</p></div>
+        <div class="step"><div class="num">٠٢</div><h3>الفكرة والسيناريو</h3><p>ببني الفكرة والسيناريو حوالين مشكلة عميلك الحقيقية — وبعرضهم عليك قبل أي تنفيذ.</p></div>
+        <div class="step"><div class="num">٠٣</div><h3>الإنتاج والإخراج</h3><p>توليد المشاهد، تثبيت الشخصيات، التعليق الصوتي والموسيقى، والمونتاج السينمائي.</p></div>
+        <div class="step"><div class="num">٠٤</div><h3>التسليم والنشر</h3><p>تستلم فيديو نهائي بجودة عالية جاهز للنشر فورًا على صفحاتك وإعلاناتك.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="alt">
+    <div class="wrap about">
+      <img data-blob="7c7cafaea788" src="assets/a19.jpg" alt="كريم عاطف في استوديو الإخراج الافتراضي الخاص به" loading="lazy">
+      <div>
+        <div class="sec-head" style="margin-bottom:0">
+          <h2>ليه فيديو <span class="gold">بالذكاء الاصطناعي؟</span></h2>
+          <p>لأن الإنتاج التقليدي بطيء وغالي، والعميل بتاعك بيقرر في أول ٣ ثواني.</p>
+        </div>
+        <ul class="why">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>من غير تصوير:</b> لا كاميرات، لا لوكيشن، لا ممثلين — أي مكان أو عصر أو مشهد مستحيل بقى ممكن.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>وجه ثابت وشخصية واحدة:</b> شغلي مبني على تثبيت ملامح الشخصية في كل المشاهد عشان الفيديو يطلع حقيقي ومترابط.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>قصة قبل التقنية:</b> كل فيديو بيبدأ من فكرة وسيناريو مكتوبين لعميلك تحديدًا — مش قالب جاهز.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>جاهز للإعلانات:</b> الفيديو بيتسلم بمقاسات النشر والإعلان، وبنهاية تدفع العميل يكلمك.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESIGN / FIGMA + HERO GALLERY -->
+  <section id="design" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>التصميم <span class="gold">والهوية البصرية</span></h2>
+        <p>شكل الموقع والبوستات مش صدفة: في ملف تصميم كامل على Figma فيه التخطيطات والألوان والخطوط المعتمدة. ودي صور الهيرو الخمسة اللي اتعملت على Canva — اضغط أي صورة عشان تبقى صورة الهيرو فوق (الأساسية هي رقم ٤).</p>
+      </div>
+      <div class="figma-card">
+        <div>
+          <h3>Kareem Atif Portfolio Design</h3>
+          <p>ملف التصميم الرسمي على Figma: تخطيطات الهيرو والصفحة، ألوان وخطوط الهوية، وقوالب إنستجرام بنفس الشكل.</p>
+        </div>
+        <a class="btn btn-gold" href="https://www.figma.com/design/xQcz5WH1jq7pYD0dZuZm7N" target="_blank" rel="noopener">افتح ملف Figma ←</a>
+      </div>
+      <div class="gallery" id="heroGallery" role="group" aria-label="معرض صور الهيرو من كانافا">
+        <button class="gitem" type="button" data-hero="assets/a2.webp" data-alt="كريم عاطف بجاكيت تركوازي يشير نحو الكاميرا" aria-pressed="false"><img data-dup="c61fa8ab08db" src="assets/a5.gif" alt="كريم عاطف بجاكيت تركوازي يشير نحو الكاميرا" loading="lazy"><span class="cap">١ · تركوازي <em class="state">استخدمها</em></span></button>
+        <button class="gitem" type="button" data-hero="assets/a3.webp" data-alt="كريم عاطف ببليزر مرجاني وقميص أصفر يحمل كاميرا في شارع ملوّن" aria-pressed="false"><img data-dup="6088c5ea570d" src="assets/a5.gif" alt="كريم عاطف ببليزر مرجاني وقميص أصفر يحمل كاميرا في شارع ملوّن" loading="lazy"><span class="cap">٢ · مرجاني <em class="state">استخدمها</em></span></button>
+        <button class="gitem" type="button" data-hero="assets/a4.webp" data-alt="كريم عاطف ببدلة زرقاء وقميص وردي فاتحًا ذراعيه" aria-pressed="false"><img data-dup="dcbaf2373446" src="assets/a5.gif" alt="كريم عاطف ببدلة زرقاء وقميص وردي فاتحًا ذراعيه" loading="lazy"><span class="cap">٣ · أزرق <em class="state">استخدمها</em></span></button>
+        <button class="gitem" type="button" data-hero="assets/a1.webp" data-alt="كريم عاطف ببليزر كريمي وقميص أخضر زمردي واقفًا بذراعين متقاطعتين على روف وقت الغروب" aria-pressed="true"><img data-dup="0382963ff89f" src="assets/a5.gif" alt="كريم عاطف ببليزر كريمي وقميص أخضر زمردي على روف وقت الغروب" loading="lazy"><span class="cap">٤ · كريمي <em class="state">في الهيرو الآن</em></span></button>
+        <button class="gitem" type="button" data-hero="assets/a6.webp" data-alt="كريم عاطف بهودي موف ومعطف جملي في ستوديو بودكاست" aria-pressed="false"><img data-dup="f9af3bc31733" src="assets/a5.gif" alt="كريم عاطف بهودي موف ومعطف جملي في ستوديو بودكاست" loading="lazy"><span class="cap">٥ · موف <em class="state">استخدمها</em></span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PODCAST -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="podcast">
+        <div>
+          <h3>🎙️ بودكاست مش بودكاست</h3>
+          <p>أول بودكاست بالذكاء الاصطناعي: كل الإجابات وخلاصات الكورسات عن صناعة الفيديو بالـ AI — الحلقة الأولى قريبًا.</p>
+        </div>
+        <span class="soon">قريبًا</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="alt" style="padding:64px 0">
+    <div class="wrap final">
+      <h2>عندك منتج أو خدمة؟<br>خلّي عميلك <span style="color:var(--gold)">يشوفها في فيلم</span></h2>
+      <p>ابعتلي رسالة واتساب وقولي بتبيع إيه — وأنا أرجعلك بفكرة فيديو مخصوصة لمنتجك.</p>
+      <div class="row">
+        <a class="btn btn-wa" href="https://wa.me/201276277587?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%83%D8%B1%D9%8A%D9%85%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%AA%D9%81%D9%88%D9%84%D9%8A%D9%88%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D9%84%D9%85%D9%86%D8%AA%D8%AC%D9%8A" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+          ابدأ مشروعك على واتساب
+        </a>
+        <a class="btn btn-ghost" href="https://www.instagram.com/kareematif.ai/" target="_blank" rel="noopener">تابعني على إنستجرام</a>
+      </div>
+      <p style="margin-top:18px;font-size:.95rem" dir="ltr">WhatsApp: 0127 627 7587</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© كريم عاطف — مخرج فيديو بالذكاء الاصطناعي</span>
+    <span>
+      <a href="https://www.instagram.com/kareematif.ai/" target="_blank" rel="noopener" dir="ltr">@kareematif.ai</a> ·
+      <a href="https://wa.me/201276277587" target="_blank" rel="noopener">واتساب</a>
+    </span>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/201276277587?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%83%D8%B1%D9%8A%D9%85%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%AA%D9%81%D9%88%D9%84%D9%8A%D9%88%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D9%84%D9%85%D9%86%D8%AA%D8%AC%D9%8A" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+</a>
+
+<script>
+(function(){
+  var btns = document.querySelectorAll('.chipbtn');
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      btns.forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+      b.setAttribute('aria-pressed','true');
+      var f = b.getAttribute('data-filter');
+      document.querySelectorAll('#worksGrid .work').forEach(function(c){
+        var show = (f === 'all') || (c.getAttribute('data-cat') === f);
+        c.classList.toggle('hide', !show);
+      });
+    });
+  });
+})();
+
+/* Before / After slider */
+(function(){
+  var box = document.getElementById('baBox');
+  var range = document.getElementById('baRange');
+  if(!box || !range) return;
+  var baVideo = box.querySelector('video');
+  if(baVideo && window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    baVideo.removeAttribute('autoplay');
+    baVideo.pause();
+  }
+  function setP(p){
+    p = Math.max(2, Math.min(98, p));
+    box.style.setProperty('--p', p + '%');
+    if(document.activeElement !== range) range.value = Math.round(100 - p);
+  }
+  range.addEventListener('input', function(){ setP(100 - Number(range.value)); });
+  function fromEvent(e){
+    var r = box.getBoundingClientRect();
+    setP((r.right - e.clientX) / r.width * 100);
+  }
+  var dragging = false;
+  box.addEventListener('pointerdown', function(e){
+    if(e.target === range) return;
+    dragging = true;
+    try{ box.setPointerCapture(e.pointerId); }catch(err){}
+    fromEvent(e);
+  });
+  box.addEventListener('pointermove', function(e){ if(dragging) fromEvent(e); });
+  box.addEventListener('pointerup', function(){ dragging = false; });
+  box.addEventListener('pointercancel', function(){ dragging = false; });
+})();
+
+/* Idea generator */
+(function(){
+  var BANKS = {
+    food: [
+      {t:'القرمشة اللي بتتسمع قبل ما تتشاف', h:'أول ثانية: لقطة ماكرو قريبة جدًا وصوت القرمشة مالي الشاشة — مفيش كلام، الصوت بس هو البطل.', s:'الكاميرا بتقرب ببطء، البخار طالع، والجبنة بتتشد في سلو موشن… وبعدين نكتشف إن ده كله بيحصل على ترابيزة عميل حقيقي بيبتسم للكاميرا.', e:'آخر لقطة: المنتج قدام العميل والشعار بيظهر مع جملة واحدة تخلي اللي شاف الفيديو يجوع فعلًا.'},
+      {t:'من المطبخ لقلب العميل في ١٥ ثانية', h:'أول ٣ ثواني: إيد الشيف بترمي المكونات في الهوا وكل حاجة بتتجمد في اللحظة الصح.', s:'مونتاج سريع على إيقاع موسيقى: تحضير، نار، تقديم — رحلة المنتج كاملة من غير ولا لقطة مملة، وكل انتقالة أذكى من اللي قبلها.', e:'النهاية: طبق واحد بيتقدم في إضاءة سينمائية وكأننا في إعلان براند عالمي.'},
+      {t:'التحدي: تقدر تقاوم؟', h:'الفيديو بيبدأ بتحدي مباشر للمشاهد: «راهن إنك هتكمل الفيديو من غير ما تجوع».', s:'لقطات مغرية ورا بعض بسرعة محسوبة، وكل لقطة أصعب من اللي قبلها — لحد ما المشاهد يستسلم بنفسه في آخر ثانية.', e:'النهاية بتبقى هي الحل: اسم المكان وطريقة الطلب، في اللحظة اللي المشاهد فيها أضعف ما يكون قدام الأكلة.'},
+      {t:'أكلة واحدة… وحكاية مدينة كاملة', h:'البداية من شارع زحمة وقت المغرب، والكاميرا ماشية ورا ريحة الأكل لحد ما توصل لمصدرها.', s:'الفيديو بيتحول لقصة قصيرة: المدينة جعانة، ومكان واحد بس هو اللي بيجمع الناس حوالين منتجك في آخر المشهد.', e:'آخر كادر واسع: المكان مليان ناس مبسوطة، والمنتج في النص — صورة تفضل في دماغ العميل.'},
+      {t:'قبل وبعد: الطبق العادي والطبق النجم', h:'أول لقطة: نفس الطبق متصور بموبايل في إضاءة وحشة… وبعدين الشاشة بتنور فجأة.', s:'نفس الطبق بالظبط لكن بإخراج سينمائي: إضاءة، سلو موشن، وتفاصيل تخلي العين تاكل قبل البق — مقارنة تخلي العميل يحس بقيمة منتجك الحقيقية.', e:'النهاية: جملة واحدة على الشاشة: «هو هو الطبق… الفرق في مين بيصوره».'}
+    ],
+    beauty: [
+      {t:'الريحة اللي بتدخل قبل صاحبها', h:'أول ٣ ثواني: باب بيتفتح ببطء ودخان خفيف داخل منه — وكل اللي في المكان بيلفوا يدوروا على المصدر.', s:'الكاميرا بتمشي ورا أثر المنتج في الهوا: خطوط نور ملونة بتلف حوالين الزجاجة لحد ما نوصل لصاحبها واثق من نفسه.', e:'النهاية: الزجاجة لوحدها في إضاءة فخمة، والشعار بيظهر كأنه توقيع.'},
+      {t:'من الرف العادي لقطعة المتحف', h:'البداية: منتجك واقف على رف عادي بين منتجات كتير، والكاميرا بتعدي عليه من غير ما تقف.', s:'فجأة الإضاءة بتتغير والموسيقى بتهدى، والكاميرا بترجعله مخصوص — وبقية المنتجات بتختفي في الضلمة وهو الوحيد اللي منوّر.', e:'آخر لقطة ماكرو لتفاصيل الزجاجة والعبوة، بشكل يخلي العميل يحس إنها قطعة فنية مش سلعة.'},
+      {t:'٣ ثواني تكفي تغيّر يومك', h:'وشوش تعبانة في يوم زحمة… وبعدين رشة واحدة، وكل حاجة بتتغير.', s:'مونتاج بيوري التحول: نفس الشخص، نفس اليوم، بس بحضور مختلف تمامًا — ثقة باينة في المشية والنظرة من غير ما حد يتكلم.', e:'النهاية: المنتج في إيد البطل وهو داخل اجتماع مهم، وجملة واحدة: «حضورك يبدأ من هنا».'},
+      {t:'العنصر السري', h:'الفيديو بيبدأ كأنه تحقيق: «إيه سر الأناقة اللي محدش عارف يفسّرها؟» وكل الشهود بيدّوا أوصاف مختلفة.', s:'في الآخر الكاميرا بتقرب من تفصيلة صغيرة — منتجك — ويتضح إنه كان السر من الأول، بإخراج يليق بالأفلام البوليسية الأنيقة.', e:'النهاية: ملف بيقفل عليه اسم المنتج وختم «تم حل القضية».'},
+      {t:'ليلة واحدة في المدينة', h:'المدينة بالليل من فوق، وأضواء كتير… بس ضوء واحد بس هو اللي الكاميرا بتتابعه.', s:'رحلة ليلية فخمة: سيارة، مناسبة، نظرات — والمنتج حاضر في كل لقطة كأنه جزء من طقوس الأناقة، مش إعلان.', e:'آخر كادر: الزجاجة على خلفية أضواء المدينة، باسمها بس — من غير أي شرح زيادة.'}
+    ],
+    fashion: [
+      {t:'الطقم اللي بيكمّل الشخصية', h:'أول لقطة: شخص واقف قدام المراية مش راضي عن شكله… وبعدين بيفتح الدولاب.', s:'مع كل قطعة بيجربها، المشهد حوالينه بيتحول: الشارع، الشغل، الخروجة — كأن منتجك هو مفتاح كل نسخة أحلى منه.', e:'النهاية: نفس المراية من الأول، بس المرة دي بيبتسم — والشعار بيظهر.'},
+      {t:'مشية واحدة تختصر كل الكلام', h:'الفيديو بيبدأ من تحت: خطوات واثقة على أسفلت، وصوت الكعب أو الكوتشي واضح ومقصود.', s:'الكاميرا بتصعد ببطء لحد ما نشوف الطقم كامل في عز الحركة — قماش بيتحرك، تفاصيل بتلمع، وحضور يفرض نفسه من غير كلمة.', e:'آخر لقطة: البطل بيعدي قدام الكاميرا ويسيب اسم البراند وراه في الهوا.'},
+      {t:'من المصنع لحد أول خروجة', h:'خيط واحد بيبدأ يتحرك… والكاميرا بتفضل ماشية وراه من غير ما يقطع المشهد.', s:'لقطة واحدة مستمرة: الخيط بيبقى قماش، القماش بيبقى قطعة، والقطعة بتلبس وتخرج للشارع — رحلة صناعة تتحول لقصة فخر بالمنتج.', e:'النهاية: «اتعمل بحب… واتلبس بثقة» مع اسم البراند.'},
+      {t:'نفس القطعة، ٣ حيوات مختلفة', h:'تحدي سريع في أول ثواني: «قطعة واحدة… تقدروا تلبسوها بكام طريقة؟»', s:'٣ شخصيات مختلفة، ٣ مناسبات مختلفة، ونفس منتجك هو البطل المشترك — إثبات عملي إن القطعة تستاهل تمنها وتعيش مع العميل.', e:'النهاية: التلاتة في كادر واحد، والسؤال للمشاهد: «إنت هتلبسها إزاي؟»'},
+      {t:'الموسم اتغير… وإنت لسه مكانك؟', h:'أوراق شجر بتقع ودنيا بتتغير حوالين شخص لابس طقم من الموسم اللي فات ومتضايق.', s:'مع أول ظهور لمنتجك، الألوان بتتظبط والمشهد بينوّر — كأن الكولكشن الجديد هو بداية موسم جديد في حياته مش بس في دولابه.', e:'آخر كادر: تاريخ نزول الكولكشن واسم البراند بإخراج نظيف وفخم.'}
+    ],
+    service: [
+      {t:'المشكلة اللي عميلك عايشها كل يوم', h:'أول ٣ ثواني: موقف حقيقي مزعج عميلك بيعدي بيه — من غير ما اسمك يظهر أصلًا.', s:'بنعيش مع العميل لحظة الإحباط كاملة، وبعدين خدمتك بتدخل كحل طبيعي مش كإعلان: خطوة، اتنين، والمشكلة اختفت من حياته.', e:'النهاية: العميل مرتاح وبيبتسم، وجملة واحدة: «كان ممكن يومك يبقى أسهل من كده».'},
+      {t:'٦٠ ثانية غيّرت شكل الشغل', h:'ساعة بتدق بسرعة، وفريق بيجري في كل اتجاه — فوضى أي صاحب شغل عارفها كويس.', s:'الكاميرا بتهدى فجأة مع دخول خدمتك: تنظيم، وضوح، ونتيجة بتتحقق قدام عين المشاهد خطوة بخطوة لحد آخر ثانية في الدقيقة.', e:'النهاية: نفس الفريق بس بيشتغل بهدوء وثقة، واسم خدمتك هو عنوان المشهد.'},
+      {t:'قبل ما تكلمنا… وبعد', h:'شاشة متقسمة نصين: على ناحية عميل تايه بيدور وبيقارن وبيتعب، وعلى الناحية التانية عميل خلص في خطوة واحدة.', s:'النص التايه بيصغر شوية بشوية لحد ما النص التاني ياخد الشاشة كلها — مقارنة بصرية تخلي الفرق محسوس مش محتاج شرح.', e:'النهاية: «اختار الناحية السهلة» مع طريقة التواصل.'},
+      {t:'قصة عميل واحد حقيقي', h:'الفيديو بيبدأ بسؤال: «إيه أكتر حاجة كانت مضايقاك قبل ما تلاقينا؟» ووش عميل بيفتكر وبيتضايق.', s:'بنرجع فلاش باك للمشكلة، وبعدين نمشي معاه في رحلة الحل لحد لحظة الراحة — قصة قصيرة المشاهد هيحس إنها قصته هو.', e:'النهاية: العميل بيبص للكاميرا وبيقول جملة واحدة صادقة، واسمك بيظهر بعدها على طول.'},
+      {t:'المكان اللي بيحصل فيه المستحيل', h:'لقطة واسعة لمكانك من بره عادي جدًا… وبعدين الباب بيتفتح وندخل عالم تاني.', s:'جوه، كل حاجة بتتحرك بدقة: فريق، أجهزة، تفاصيل — إخراج يخلي خدمتك تبان كأنها مشهد من فيلم عن المحترفين.', e:'آخر لقطة: النتيجة النهائية في إيد عميل مبسوط، والباب بيتقفل ورانا على اسمك.'}
+    ],
+    tech: [
+      {t:'المنتج بيقدم نفسه بنفسه', h:'شاشة سودا… وبعدين صوت تشغيل واحد، والمنتج بينوّر في الضلمة حتة حتة.', s:'كاميرا بتلف حوالين المنتج ٣٦٠ درجة: كل زاوية بتكشف ميزة، وكل تفصيلة بتلمع في وقتها — من غير ما حد يتكلم خالص.', e:'النهاية: المنتج في النص والمواصفة الأهم بتظهر كأنها عنوان فيلم.'},
+      {t:'يوم كامل ببطارية واحدة', h:'الساعة ٧ الصبح، والمنتج بيصحى مع صاحبه — ودي أول لقطة.', s:'بنمشي ورا يوم كامل: شغل، مواصلات، لعب، تصوير… والمنتج حاضر في كل لحظة لحد آخر الليل وهو لسه واقف على رجليه.', e:'النهاية: نسبة البطارية أو الأداء بتظهر في آخر لقطة كأنها نتيجة ماتش كسبان.'},
+      {t:'المقارنة اللي محدش يقدر يجادل فيها', h:'منتجك وجنبه أي بديل عادي، ومهمة واحدة بسيطة مطلوبة من الاتنين.', s:'البديل بيتلخبط وبيبطأ، ومنتجك بيخلص بنضافة وسرعة — من غير أرقام مملة، الفرق بيتحس بالعين.', e:'النهاية: «الفرق مش محتاج شرح» واسم المنتج.'},
+      {t:'من المستقبل… بس موجود دلوقتي', h:'شخص من المستقبل ماسك منتجك ومستغرب إننا «لسه» مش بنستخدمه كلنا.', s:'حوار خفيف بينه وبين شخص من زماننا، كل سؤال منه بيكشف ميزة — لحد ما يقتنع إن المستقبل وصل فعلًا وبقى في السوق.', e:'النهاية: «المستقبل وصل» مع اسم المنتج وطريقة الشراء.'},
+      {t:'تفكيك المنتج قطعة قطعة', h:'أول لقطة: المنتج بيتفكك في الهوا ببطء، وكل قطعة بتقف مكانها في سلو موشن مبهر.', s:'الكاميرا بتعدي بين القطع وهي معلقة في الهوا، وبعدين كل حاجة بتركب تاني في لحظة واحدة — مشهد يخلي العميل يحترم الصناعة قبل ما يشتري.', e:'آخر كادر: المنتج كامل بيلمع، وجملة: «اتعمل عشان يعيش».'}
+    ],
+    general: [
+      {t:'المشكلة والحل في ٢٠ ثانية', h:'أول ٣ ثواني: عميلك وهو بيعاني من المشكلة اللي منتجك بيحلها — لقطة قريبة تخليه يقول «ده أنا».', s:'بنعيش المعاناة لحظتين، وبعدين منتجك بيدخل المشهد والحياة بتتظبط: إضاءة أحلى، إيقاع أهدى، ونتيجة واضحة من غير شرح طويل.', e:'النهاية: المنتج والشعار وجملة واحدة تفضل معلقة في دماغ العميل.'},
+      {t:'يوم في حياة عميلك… بس أحلى', h:'الكاميرا صاحية مع عميلك من أول اليوم، وكل حاجة ماشية عادي جدًا — لحد لحظة معينة.', s:'اللحظة اللي منتجك بيظهر فيها هي نقطة التحول: بعدها اليوم كله بيتلون، وكل المشاهد اللي بعدها نسخة أحلى من اللي قبلها.', e:'النهاية: العميل بيبص للكاميرا وبيبتسم، وكأن الفضل معروف من غير ما يتقال.'},
+      {t:'قبل وبعد: الفرق اللي يتحس', h:'شاشة متقسمة: حياة عميلك قبل منتجك رمادية وبطيئة، وبعده ملونة وسريعة.', s:'النص الملون بيكبر شوية بشوية لحد ما يملا الشاشة — تكنيك بسيط بس بيخلي قيمة منتجك محسوسة في ثواني.', e:'النهاية: «الناحية دي أحلى… صح؟» مع اسم منتجك وطريقة الطلب.'},
+      {t:'المنتج البطل الخارق', h:'موقف صعب وعميل محتاس… وبعدين منتجك بيظهر في لقطة أبطال خارقين بإضاءة درامية.', s:'بنلعب على الفكرة بخفة دم: المنتج بيحل الموقف بطريقة أكبر من حجمه، والناس حوالينه مبهورة — إعلان يتشاف ويتشارك لأنه ممتع قبل ما يكون بيعي.', e:'النهاية: المنتج في لقطة البطل الأخيرة، والشعار بيظهر زي عناوين الأفلام.'},
+      {t:'حكاية أول عميل', h:'الفيديو بيبدأ بجملة: «أول واحد جرّب… مكنش مصدق» وصورة عميل متردد.', s:'بنمشي معاه من التردد للتجربة للحظة الاقتناع — قصة قصيرة صادقة تخلي أي عميل جديد يحس إن التجربة آمنة ومضمونة.', e:'النهاية: العميل بيوصي بيك بنفسه للكاميرا، واسمك بيظهر كتوقيع تحت كلامه.'}
+    ]
+  };
+  var form = document.getElementById('genForm');
+  var input = document.getElementById('prodInput');
+  var catSel = document.getElementById('catSelect');
+  var audSel = document.getElementById('audSelect');
+  var styleSel = document.getElementById('styleSelect');
+  var grid = document.getElementById('ideasGrid');
+  var againBtn = document.getElementById('genAgain');
+  var err = document.getElementById('genError');
+  if(!form || !input || !grid) return;
+  var round = 0, lastKey = '', prevMap = {};
+
+  function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function fill(idea, p){
+    var q = '«' + p + '»';
+    function inj(text, kind){
+      var t = text.replace(/منتجك/g, q).replace(/المنتج(?![\u0621-\u064A])/g, q).replace(/خدمتك/g, q).replace(/البراند/g, q);
+      if(t.indexOf(p) === -1){
+        if(kind === 'h') t = t + ' و' + q + ' هو نجم اللقطة دي.';
+        else if(kind === 's') t = t + ' وفي كل مشهد، ' + q + ' هو البطل اللي الكاميرا راجعاله.';
+        else t = t + ' واسم ' + q + ' بيظهر في آخر كادر كأنه توقيع.';
+      }
+      return t;
+    }
+    return { t: idea.t, h: inj(idea.h, 'h'), s: inj(idea.s, 's'), e: inj(idea.e, 'e') };
+  }
+  function generate(){
+    var p = input.value.trim();
+    if(!p){
+      err.hidden = false;
+      input.focus();
+      return;
+    }
+    err.hidden = true;
+    var key = p + '|' + catSel.value + '|' + audSel.value + '|' + styleSel.value;
+    if(key !== lastKey){ round = 0; lastKey = key; }
+    var bank = BANKS[catSel.value] || BANKS.general;
+    var n = bank.length;
+    var all = [];
+    for(var i = 0; i < n; i++) all.push(i);
+    var prev = prevMap[key] || [];
+    var fresh = all.filter(function(i){ return prev.indexOf(i) === -1; });
+    var stale = all.filter(function(i){ return prev.indexOf(i) !== -1; });
+    var rotF = fresh.length ? round % fresh.length : 0;
+    var rotS = stale.length ? round % stale.length : 0;
+    var ordered = fresh.slice(rotF).concat(fresh.slice(0, rotF), stale.slice(rotS), stale.slice(0, rotS));
+    var pickedIdx = ordered.slice(0, 3);
+    prevMap[key] = pickedIdx;
+    var picked = pickedIdx.map(function(i){ return bank[i]; });
+    round++;
+    var aud = audSel.value, sty = styleSel.value;
+    var waSvg = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width:18px;height:18px"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>';
+    var nums = ['الفكرة الأولى','الفكرة التانية','الفكرة التالتة'];
+    grid.innerHTML = picked.map(function(raw, idx){
+      var idea = fill(raw, p);
+      var msg = 'أهلاً كريم، جرّبت مولّد الأفكار في موقعك لمنتجي «' + p + '» وعجبتني فكرة «' + idea.t + '» (ستايل ' + sty + '، موجهة لـ' + aud + ') وعايز أنفّذها.';
+      var href = 'https://wa.me/201276277587?text=' + encodeURIComponent(msg);
+      return '<article class="idea">'
+        + '<span class="num">✦ ' + nums[idx] + ' · لـ' + esc(p) + '</span>'
+        + '<h3>' + idea.t + '</h3>'
+        + '<p><b>الهوك (أول ٣ ثواني):</b> ' + idea.h + '</p>'
+        + '<p><b>المشاهد:</b> ' + idea.s + '</p>'
+        + '<p><b>النهاية:</b> ' + idea.e + '</p>'
+        + '<p><b>التوجيه:</b> ستايل ' + sty + '، ومخاطبة ' + aud + ' من أول لقطة لآخر لقطة.</p>'
+        + '<div class="wa"><a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="' + href + '">' + waSvg + ' نفّذ الفكرة دي لمنتجي</a></div>'
+        + '</article>';
+    }).join('');
+    grid.hidden = false;
+    againBtn.hidden = false;
+    grid.scrollIntoView({behavior:'smooth', block:'nearest'});
+  }
+  form.addEventListener('submit', function(e){ e.preventDefault(); generate(); });
+  againBtn.addEventListener('click', generate);
+  document.querySelectorAll('.examples button').forEach(function(b){
+    b.addEventListener('click', function(){
+      var parts = b.getAttribute('data-ex').split('|');
+      input.value = parts[0];
+      catSel.value = parts[1];
+      generate();
+    });
+  });
+})();
+</script>
+<script>
+/* Hero image switcher: thumbnails under the hero + Canva gallery */
+(function(){
+  var heroImg = document.getElementById('heroImg');
+  var switchers = document.querySelectorAll('[data-hero]');
+  if(!heroImg || !switchers.length) return;
+  function setHero(btn){
+    var src = btn.getAttribute('data-hero');
+    heroImg.src = src;
+    var alt = btn.getAttribute('data-alt');
+    if(alt) heroImg.alt = alt;
+    switchers.forEach(function(b){
+      var on = b.getAttribute('data-hero') === src;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var st = b.querySelector('.state');
+      if(st) st.textContent = on ? 'في الهيرو الآن' : 'استخدمها';
+    });
+  }
+  switchers.forEach(function(b){
+    b.addEventListener('click', function(){
+      setHero(b);
+      document.getElementById('top').scrollIntoView({behavior:'smooth'});
+    });
+  });
+})();
+
+/* Add-a-work form: appends a live card to the works grid */
+(function(){
+  var form = document.getElementById('addWorkForm');
+  var grid = document.getElementById('worksGrid');
+  if(!form || !grid) return;
+  var err = document.getElementById('awError');
+  var done = document.getElementById('awDone');
+  var catNames = { ad:'إعلان', film:'فيلم / قصة', cartoon:'كارتون / شخصيات' };
+  function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function addCard(name, cat, imgSrc, link, desc){
+    var a = document.createElement('article');
+    a.className = 'work';
+    a.setAttribute('data-cat', cat);
+    a.innerHTML = '<div class="ph"><img src="' + imgSrc + '" alt="' + esc(name) + '" loading="lazy"><span class="cat">' + catNames[cat] + '</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>'
+      + '<div class="body"><h3>' + esc(name) + '</h3><p>' + esc(desc || 'عمل جديد اتضاف للبورتفوليو — اضغط على الرابط وشوفه بنفسك.') + '</p>'
+      + '<a class="watch" href="' + esc(link) + '" target="_blank" rel="noopener">شاهد على إنستجرام ←</a></div>';
+    grid.appendChild(a);
+    document.querySelectorAll('.chipbtn').forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-filter') === 'all' ? 'true' : 'false');
+    });
+    grid.querySelectorAll('.work').forEach(function(c){ c.classList.remove('hide'); });
+    a.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('awName').value.trim();
+    var cat = document.getElementById('awCat').value;
+    var url = document.getElementById('awImgUrl').value.trim();
+    var fileInput = document.getElementById('awImgFile');
+    var file = fileInput.files && fileInput.files[0];
+    var link = document.getElementById('awLink').value.trim();
+    var desc = document.getElementById('awDesc').value.trim();
+    err.hidden = true;
+    done.hidden = true;
+    if(!name){ err.textContent = 'اكتب اسم العمل الأول.'; err.hidden = false; return; }
+    if(!file && !url){ err.textContent = 'حط رابط صورة العمل، أو ارفع صورة من جهازك.'; err.hidden = false; return; }
+    if(!link) link = 'https://www.instagram.com/kareematif.ai/';
+    function finish(src){
+      addCard(name, cat, src, link, desc);
+      done.textContent = 'اتضاف «' + name + '» للشبكة — هتلاقيه آخر بطاقة في الأعمال فوق.';
+      done.hidden = false;
+      form.reset();
+    }
+    if(file){
+      var reader = new FileReader();
+      reader.onload = function(){ finish(reader.result); };
+      reader.onerror = function(){ err.textContent = 'الصورة دي مقدرتش تتقري — جرّب صورة تانية أو حط رابطها.'; err.hidden = false; };
+      reader.readAsDataURL(file);
+    } else {
+      finish(esc(url));
+    }
+  });
+})();
+</script>
+
+<script>
+/* Dedupe resolver: duplicate hero/work images share one embedded copy.
+   The first image tag of each image keeps the full data URI (data-blob);
+   later copies (data-dup) get their src copied from it on load. */
+(function(){
+  var byHash = {};
+  var srcs = document.querySelectorAll('img[data-blob]');
+  for (var i = 0; i < srcs.length; i++) { byHash[srcs[i].getAttribute('data-blob')] = srcs[i].getAttribute('src'); }
+  var dups = document.querySelectorAll('img[data-dup]');
+  for (var j = 0; j < dups.length; j++) {
+    var s = byHash[dups[j].getAttribute('data-dup')];
+    if (s) { dups[j].setAttribute('src', s); }
+  }
+})();
+</script>
+</body>
+</html>
