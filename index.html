@@ -194,14 +194,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 90px;color:var(--faint);f
 .foot a{font-weight:700;text-decoration:none;padding:8px 4px}
 .foot a:hover{color:var(--gold2)}
 
-/* Hero switcher thumbs */
-.hero-thumbs{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
-.hero-thumbs button{border:2px solid var(--line);background:var(--card);padding:0;border-radius:12px;overflow:hidden;width:76px;cursor:pointer;flex:none;color:var(--muted);font-family:"Cairo"}
-.hero-thumbs button img{width:100%;height:58px;object-fit:cover;object-position:top}
-.hero-thumbs .tname{display:block;padding:5px 2px 7px;font-size:.72rem;font-weight:800;line-height:1.3;text-align:center}
-.hero-thumbs button[aria-pressed="true"]{border-color:var(--gold)}
-.hero-thumbs button[aria-pressed="true"] .tname{color:var(--gold)}
-.hero-thumbs button:focus-visible,.gitem:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.gitem:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
 /* Design / Figma + hero gallery */
 .figma-card{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;margin-bottom:22px}
@@ -241,6 +234,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 90px;color:var(--faint);f
     <a class="brand" href="#top"><span class="dot"></span><span>كريم عاطف<small>Kareem Atif | AI Video Director</small></span></a>
     <nav class="navlinks" aria-label="التنقل">
       <a href="#works">أعمالي</a>
+      <a href="#tips">نصايح</a>
       <a href="#before-after">قبل وبعد</a>
       <a href="#ideas">مولّد الأفكار</a>
       <a href="#services">خدماتي</a>
@@ -277,13 +271,6 @@ footer{border-top:1px solid var(--line);padding:28px 0 90px;color:var(--faint);f
         <div class="hero-frame">
           <img data-blob="0382963ff89f" id="heroImg" src="assets/a1.webp" alt="كريم عاطف ببليزر كريمي وقميص أخضر زمردي واقفًا بذراعين متقاطعتين على روف وقت الغروب">
           <div class="hero-badge"><span>🎬 إخراج بالذكاء الاصطناعي</span><span dir="ltr">@kareematif.ai</span></div>
-        </div>
-        <div class="hero-thumbs" role="group" aria-label="بدّل صورة الهيرو من صور كانافا الخمسة">
-          <button type="button" data-hero="assets/a2.webp" data-alt="كريم عاطف بجاكيت تركوازي يشير نحو الكاميرا" aria-pressed="false" aria-label="الصورة ١: جاكيت تركوازي"><img data-blob="c61fa8ab08db" src="assets/a2.webp" alt="" loading="lazy"><span class="tname">١ · تركوازي</span></button>
-          <button type="button" data-hero="assets/a3.webp" data-alt="كريم عاطف ببليزر مرجاني وقميص أصفر يحمل كاميرا في شارع ملوّن" aria-pressed="false" aria-label="الصورة ٢: بليزر مرجاني"><img data-blob="6088c5ea570d" src="assets/a3.webp" alt="" loading="lazy"><span class="tname">٢ · مرجاني</span></button>
-          <button type="button" data-hero="assets/a4.webp" data-alt="كريم عاطف ببدلة زرقاء وقميص وردي فاتحًا ذراعيه" aria-pressed="false" aria-label="الصورة ٣: بدلة زرقاء"><img data-blob="dcbaf2373446" src="assets/a4.webp" alt="" loading="lazy"><span class="tname">٣ · أزرق</span></button>
-          <button type="button" data-hero="assets/a1.webp" data-alt="كريم عاطف ببليزر كريمي وقميص أخضر زمردي واقفًا بذراعين متقاطعتين على روف وقت الغروب" aria-pressed="true" aria-label="الصورة ٤: بليزر كريمي على روف وقت الغروب"><img data-dup="0382963ff89f" src="assets/a5.gif" alt="" loading="lazy"><span class="tname">٤ · كريمي</span></button>
-          <button type="button" data-hero="assets/a6.webp" data-alt="كريم عاطف بهودي موف ومعطف جملي في ستوديو بودكاست" aria-pressed="false" aria-label="الصورة ٥: هودي موف في ستوديو البودكاست"><img data-blob="f9af3bc31733" src="assets/a6.webp" alt="" loading="lazy"><span class="tname">٥ · موف</span></button>
         </div>
       </div>
     </div>
@@ -349,6 +336,16 @@ footer{border-top:1px solid var(--line);padding:28px 0 90px;color:var(--faint);f
           <div class="body"><h3>Egy Pants</h3><p>إعلان بنطلونات بفكرة كوميدية قريبة من الناس: موقف كلنا عارفينه من جوه العربية، والبنطلون هو بطل المشهد — خفيف وبيتشاف للآخر.</p><a class="watch" href="https://www.instagram.com/p/18000433563021847/" target="_blank" rel="noopener">شاهد على إنستجرام ←</a></div>
         </article>
 
+        <article class="work" data-cat="ad">
+          <div class="ph"><img src="assets/a28.jpg" alt="د. مصطفى جمال يتحدث في الهاتف داخل سيارة في المطر من الإعلان السينمائي" loading="lazy"><span class="cat">إعلان طبي</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
+          <div class="body"><h3>د. مصطفى جمال</h3><p>إعلان سينمائي لدكتور نساء وتوليد — افتتاحية مطر سينمائية وزاوية إنسانية هادية بتخلي العيادة قصة مش إعلان.</p><a class="watch" href="https://www.instagram.com/p/17958343800295454/" target="_blank" rel="noopener">شاهد على إنستجرام ←</a></div>
+        </article>
+
+        <article class="work" data-cat="cartoon">
+          <div class="ph"><img src="assets/a29.jpg" alt="السائح الكارتوني الخايف في التاكسي مع بينوكيو من كارتون تاكسي تايملس بيراميدز" loading="lazy"><span class="cat">كارتون</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
+          <div class="body"><h3>تاكسي تايملس بيراميدز</h3><p>كارتون ثلاثي الأبعاد بأسلوب بيكسار لشركة سياحة: سائح خايف في تاكسي، وبعدها راحة وأمان في عربية خاصة والأهرامات في الخلفية.</p><a class="watch" href="https://www.instagram.com/p/18018015606003518/" target="_blank" rel="noopener">شاهد على إنستجرام ←</a></div>
+        </article>
+
       </div>
 
       <form class="gen addwork" id="addWorkForm" novalidate>
@@ -387,6 +384,50 @@ footer{border-top:1px solid var(--line);padding:28px 0 90px;color:var(--faint);f
         <p class="gen-error" id="awError" hidden></p>
         <p class="added-note" id="awDone" hidden></p>
       </form>
+    </div>
+  </section>
+
+  <!-- TIPS -->
+  <section id="tips" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>نصايح <span class="gold">وشروحات سينمائية</span></h2>
+        <p>8 كروت من الآخر: إضاءة وزوايا وتكوين وألوان وعدسات — اللي يعرفهم يصوّر صح من أول مرة. قلب الصور وخلّي التفاصيل عليهم.</p>
+      </div>
+      <div class="works" id="tipsGrid">
+        <article class="work">
+          <div class="ph"><img src="assets/a20.jpg" alt="إنفوجرافيك: 5 أنواع من الإضاءة السينمائية" loading="lazy"></div>
+          <div class="body"><h3>5 أنواع من الإضاءة</h3><p>الإضاءة قبل الكاميرا: خمس أنواع كل واحد بيغيّر مزاج الكادر.</p><a class="watch" href="https://www.instagram.com/p/18128464129932352/" target="_blank" rel="noopener">شاهد البوست على إنستجرام ←</a></div>
+        </article>
+        <article class="work">
+          <div class="ph"><img src="assets/a21.jpg" alt="إنفوجرافيك: مستوى العين Eye Level في التصوير" loading="lazy"></div>
+          <div class="body"><h3>Eye Level</h3><p>مستوى عينك هو أول قرار في الكادر.</p><a class="watch" href="https://www.instagram.com/p/18128464129932352/" target="_blank" rel="noopener">شاهد البوست على إنستجرام ←</a></div>
+        </article>
+        <article class="work">
+          <div class="ph"><img src="assets/a22.jpg" alt="إنفوجرافيك: أحجام اللقطات السينمائية" loading="lazy"></div>
+          <div class="body"><h3>أحجام اللقطات</h3><p>كل حجم لقطة بيحرّك إحساس مختلف عند اللي بيتفرج.</p><a class="watch" href="https://www.instagram.com/p/18128464129932352/" target="_blank" rel="noopener">شاهد البوست على إنستجرام ←</a></div>
+        </article>
+        <article class="work">
+          <div class="ph"><img src="assets/a23.jpg" alt="إنفوجرافيك: زوايا الكاميرا السينمائية" loading="lazy"></div>
+          <div class="body"><h3>زوايا الكاميرا</h3><p>الزاوية بتغيّر المعنى: من فوق ضعف، ومن تحت هيبة.</p><a class="watch" href="https://www.instagram.com/p/18128464129932352/" target="_blank" rel="noopener">شاهد البوست على إنستجرام ←</a></div>
+        </article>
+        <article class="work">
+          <div class="ph"><img src="assets/a24.jpg" alt="إنفوجرافيك: التكوين السينمائي" loading="lazy"></div>
+          <div class="body"><h3>التكوين السينمائي</h3><p>التكوين هو اللي بيخلّي الكادر يتحكي مش يتصوّر بس.</p><a class="watch" href="https://www.instagram.com/p/18128464129932352/" target="_blank" rel="noopener">شاهد البوست على إنستجرام ←</a></div>
+        </article>
+        <article class="work">
+          <div class="ph"><img src="assets/a25.jpg" alt="إنفوجرافيك: عقدة الألوان في تدرج الألوان" loading="lazy"></div>
+          <div class="body"><h3>عقدة الألوان</h3><p>اللون هو مزاج الفيلم: تيل وبرتقالي، تحبّب، وألوان مكتومة.</p><a class="watch" href="https://www.instagram.com/p/18128464129932352/" target="_blank" rel="noopener">شاهد البوست على إنستجرام ←</a></div>
+        </article>
+        <article class="work">
+          <div class="ph"><img src="assets/a26.jpg" alt="إنفوجرافيك: الإضاءة المتقدمة في السينما" loading="lazy"></div>
+          <div class="body"><h3>الإضاءة المتقدمة</h3><p>كياروسكورو وريمبراندت ونيون نوار — إضاءة تانية خالص.</p><a class="watch" href="https://www.instagram.com/p/18128464129932352/" target="_blank" rel="noopener">شاهد البوست على إنستجرام ←</a></div>
+        </article>
+        <article class="work">
+          <div class="ph"><img src="assets/a27.jpg" alt="إنفوجرافيك: العدسات والتركيز وعمق الميدان" loading="lazy"></div>
+          <div class="body"><h3>العدسات والتركيز</h3><p>العدسة بتختار إيه اللي يتشاف وإيه اللي يختفي.</p><a class="watch" href="https://www.instagram.com/p/18128464129932352/" target="_blank" rel="noopener">شاهد البوست على إنستجرام ←</a></div>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -880,7 +921,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 90px;color:var(--faint);f
 /* Asset loader: images/video live as base64 text files (assets/aN.b64) so the
    site can be hosted from git; they are decoded to blob URLs on load. */
 (function(){
-  var MIME = {"a1": "image/webp", "a2": "image/webp", "a3": "image/webp", "a4": "image/webp", "a5": "image/gif", "a6": "image/webp", "a7": "image/jpeg", "a8": "image/jpeg", "a9": "image/jpeg", "a10": "image/jpeg", "a11": "image/jpeg", "a12": "image/jpeg", "a13": "image/jpeg", "a14": "image/jpeg", "a15": "image/jpeg", "a16": "image/webp", "a17": "video/mp4", "a18": "image/webp", "a19": "image/jpeg"};
+  var MIME = {"a1": "image/webp", "a2": "image/webp", "a3": "image/webp", "a4": "image/webp", "a5": "image/gif", "a6": "image/webp", "a7": "image/jpeg", "a8": "image/jpeg", "a9": "image/jpeg", "a10": "image/jpeg", "a11": "image/jpeg", "a12": "image/jpeg", "a13": "image/jpeg", "a14": "image/jpeg", "a15": "image/jpeg", "a16": "image/webp", "a17": "video/mp4", "a18": "image/webp", "a19": "image/jpeg", "a20": "image/jpeg", "a21": "image/jpeg", "a22": "image/jpeg", "a23": "image/jpeg", "a24": "image/jpeg", "a25": "image/jpeg", "a26": "image/jpeg", "a27": "image/jpeg", "a28": "image/jpeg", "a29": "image/jpeg"};
   var names = Object.keys(MIME);
   var urls = {};
   var left = names.length;
