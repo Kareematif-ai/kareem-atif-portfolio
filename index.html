@@ -877,18 +877,49 @@ footer{border-top:1px solid var(--line);padding:28px 0 90px;color:var(--faint);f
 </script>
 
 <script>
-/* Dedupe resolver: duplicate hero/work images share one embedded copy.
-   The first image tag of each image keeps the full data URI (data-blob);
-   later copies (data-dup) get their src copied from it on load. */
+/* Asset loader: images/video live as base64 text files (assets/aN.b64) so the
+   site can be hosted from git; they are decoded to blob URLs on load. */
 (function(){
-  var byHash = {};
-  var srcs = document.querySelectorAll('img[data-blob]');
-  for (var i = 0; i < srcs.length; i++) { byHash[srcs[i].getAttribute('data-blob')] = srcs[i].getAttribute('src'); }
-  var dups = document.querySelectorAll('img[data-dup]');
-  for (var j = 0; j < dups.length; j++) {
-    var s = byHash[dups[j].getAttribute('data-dup')];
-    if (s) { dups[j].setAttribute('src', s); }
+  var MIME = {"a1": "image/webp", "a2": "image/webp", "a3": "image/webp", "a4": "image/webp", "a5": "image/gif", "a6": "image/webp", "a7": "image/jpeg", "a8": "image/jpeg", "a9": "image/jpeg", "a10": "image/jpeg", "a11": "image/jpeg", "a12": "image/jpeg", "a13": "image/jpeg", "a14": "image/jpeg", "a15": "image/jpeg", "a16": "image/webp", "a17": "video/mp4", "a18": "image/webp", "a19": "image/jpeg"};
+  var names = Object.keys(MIME);
+  var urls = {};
+  var left = names.length;
+  function b64ToBlob(b64, type){
+    var bin = atob(b64.replace(/\s/g,''));
+    var len = bin.length, bytes = new Uint8Array(len);
+    for (var i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+    return URL.createObjectURL(new Blob([bytes], {type: type}));
   }
+  function apply(){
+    function fixAttr(sel, attr){
+      var els = document.querySelectorAll(sel);
+      for (var i = 0; i < els.length; i++){
+        var v = els[i].getAttribute(attr);
+        if (v && urls[v]) els[i].setAttribute(attr, urls[v]);
+      }
+    }
+    document.querySelectorAll('img[src^="assets/"], source[src^="assets/"]').forEach(function(el){
+      var v = el.getAttribute('src'); if (urls[v]) el.setAttribute('src', urls[v]);
+    });
+    fixAttr('video[poster^="assets/"]', 'poster');
+    fixAttr('[data-hero^="assets/"]', 'data-hero');
+    var vids = document.querySelectorAll('video');
+    for (var k = 0; k < vids.length; k++) vids[k].load();
+    var byHash = {};
+    var srcs = document.querySelectorAll('img[data-blob]');
+    for (var i = 0; i < srcs.length; i++) { byHash[srcs[i].getAttribute('data-blob')] = srcs[i].getAttribute('src'); }
+    var dups = document.querySelectorAll('img[data-dup]');
+    for (var j = 0; j < dups.length; j++) {
+      var s = byHash[dups[j].getAttribute('data-dup')];
+      if (s) { dups[j].setAttribute('src', s); }
+    }
+  }
+  names.forEach(function(n){
+    fetch('assets/' + n + '.b64').then(function(r){ return r.text(); }).then(function(t){
+      urls['assets/' + n + '.' + MIME[n].split('/')[1].replace('jpeg','jpg')] = b64ToBlob(t, MIME[n]);
+      if (--left === 0) apply();
+    });
+  });
 })();
 </script>
 </body>
