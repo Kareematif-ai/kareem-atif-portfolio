@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="dark">
 <meta name="description" content="كريم عاطف — مخرج فيديو بالذكاء الاصطناعي. إعلانات سينمائية وقصص بصرية لمنتجك أو خدمتك.">
 <link rel="icon" href="data:,">
 <title>كريم عاطف | مخرج فيديو بالذكاء الاصطناعي</title>
@@ -12,16 +12,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  color-scheme:light;
-  --bg:#FAF7F2; --bg2:#FFFFFF; --card:#FFFFFF; --card2:#FBF8F1;
-  --ink:#1A1A1A; --muted:#5A564E; --faint:#8A8578;
-  --green:#0F3D3E; --green-d:#0A2E2F; --green-soft:#E4EFEA;
-  --gold:#C9A227; --gold2:#8A6D14; --gold-soft:#F3EAD3;
-  --teal:#0F3D3E; --teal-d:#0A2E2F;
-  --line:#E5DDCF;
+  color-scheme:dark;
+  --bg:#0E0E11; --bg2:#1A1A1E; --card:#1A1A1E; --card2:#1A1A1E;
+  --ink:#F4F4F5; --muted:#9CA3AF; --faint:#6B7280;
+  --red:#E50914; --red-soft:rgba(229,9,20,.14);
+  --line:#2A2A30;
   --wa:#25D366;
   --radius:18px;
-  --shadow:0 6px 24px rgba(26,26,26,.07);
+  --shadow:0 6px 24px rgba(0,0,0,.35);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -36,11 +34,11 @@ button,[role="button"],a.btn,a.chipbtn{min-height:44px}
 header{position:sticky;top:0;z-index:50;background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0}
 .brand{font-family:"Tajawal";font-weight:900;font-size:1.15rem;text-decoration:none;display:flex;align-items:center;gap:10px}
-.brand .dot{width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(201,162,39,.18)}
+.brand .dot{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(229,9,20,.18)}
 .brand small{display:block;font-family:"Tajawal";font-weight:500;font-size:.72rem;color:var(--faint);line-height:1.2}
 .navlinks{display:flex;gap:4px;align-items:center}
-.navlinks a{text-decoration:none;padding:10px 12px;border-radius:10px;font-weight:700;font-size:.95rem;color:var(--green)}
-.navlinks a:hover{color:var(--green-d);background:var(--green-soft)}
+.navlinks a{text-decoration:none;padding:10px 12px;border-radius:10px;font-weight:700;font-size:.95rem;color:var(--ink)}
+.navlinks a:hover{color:var(--red);background:var(--red-soft)}
 @media(max-width:720px){.navlinks a:not(.btn){display:none}}
 
 /* Buttons */
@@ -48,61 +46,77 @@ header{position:sticky;top:0;z-index:50;background:color-mix(in srgb, var(--bg) 
 .btn:active{transform:scale(.98)}
 .btn-wa{background:var(--wa);color:#06281A;box-shadow:0 8px 24px rgba(37,211,102,.25)}
 .btn-wa:hover{box-shadow:0 10px 30px rgba(37,211,102,.38)}
-.btn-gold{background:var(--gold);color:#1A1A1A}
-.btn-yt{background:var(--green-d);color:#E8C766;border-color:rgba(201,162,39,.55);box-shadow:0 8px 24px rgba(10,46,47,.28)}
-.btn-yt:hover{box-shadow:0 10px 30px rgba(10,46,47,.4);border-color:var(--gold)}
-.btn-ghost{background:#FFFFFF;color:var(--green);border-color:var(--green)}
-.btn-ghost:hover{background:var(--green-soft);color:var(--green-d);border-color:var(--green-d)}
+.btn-gold{background:var(--red);color:#FFFFFF}
+.btn-yt{background:var(--card);color:var(--ink);border-color:var(--line);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.btn-yt:hover{box-shadow:0 10px 30px rgba(0,0,0,.45);border-color:var(--red)}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{background:var(--card);color:var(--ink);border-color:var(--red)}
 .btn svg{width:20px;height:20px;flex:none}
 
-/* Hero */
-.hero{padding:52px 0 30px;background:radial-gradient(900px 480px at 85% -10%, rgba(15,61,62,.09), transparent 60%),radial-gradient(700px 420px at 8% 0%, rgba(201,162,39,.16), transparent 55%)}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
-@media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
-.kicker{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:700;font-size:.85rem;color:var(--gold2)}
-.kicker i{width:7px;height:7px;border-radius:50%;background:var(--teal);display:inline-block}
-.hero h1{font-size:clamp(2.5rem,6vw,4.1rem);font-weight:900;margin:18px 0 6px;color:var(--green-d)}
-.hero h1 .gold{color:var(--gold)}
-.hero .en{font-family:"Tajawal";font-weight:700;color:var(--teal);font-size:clamp(1rem,2.4vw,1.3rem);letter-spacing:.4px;direction:ltr;text-align:right}
-.hero p.lead{font-size:1.13rem;color:var(--muted);margin:14px 0 24px;max-width:34rem}
+/* Hero — full-screen video hero */
+.hero{position:relative;min-height:max(640px,100svh);display:flex;align-items:center;padding:0;background:#0E0E11 url("assets/a44.jpg") center/cover no-repeat;overflow:hidden}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to left, rgba(14,14,17,.85), rgba(14,14,17,.35) 65%, rgba(14,14,17,.15)),linear-gradient(to top, rgba(14,14,17,.72), rgba(14,14,17,.18) 55%)}
+.hero-content{position:relative;z-index:2;padding-top:64px;padding-bottom:64px;width:100%}
+.kicker{display:inline-flex;align-items:center;gap:8px;background:rgba(26,26,30,.85);border:1px solid var(--line);backdrop-filter:blur(6px);border-radius:999px;padding:7px 14px;font-weight:700;font-size:.85rem;color:var(--red)}
+.kicker i{width:7px;height:7px;border-radius:50%;background:var(--red);display:inline-block}
+.hero h1{margin:22px 0 0}
+.hero-name{display:block;font-size:clamp(3.2rem,11vw,7.2rem);font-weight:900;letter-spacing:3px;line-height:1.05;color:#FFFFFF;direction:ltr;text-align:right}
+.hero-role{display:block;font-size:clamp(1.5rem,4.4vw,2.5rem);font-weight:900;color:var(--red);margin-top:10px;line-height:1.4}
+.hero p.lead{font-size:1.15rem;color:#EDEAE2;margin:18px 0 26px;max-width:36rem}
 .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
-.hero-photo{position:relative}
-.hero-frame{position:relative}
-.hero-frame img{width:100%;aspect-ratio:1/1.02;object-fit:cover;object-position:top;border-radius:22px;border:1px solid var(--line)}
-.hero-frame::after{content:"";position:absolute;inset:0;border-radius:22px;box-shadow:inset 0 -90px 90px -40px rgba(0,0,0,.55);pointer-events:none}
-.hero-badge{position:absolute;bottom:16px;right:16px;left:16px;display:flex;justify-content:space-between;gap:10px;z-index:2}
-.hero-badge span{background:rgba(8,12,16,.78);color:#F2EFE9;border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(6px);border-radius:10px;padding:8px 12px;font-weight:700;font-size:.85rem}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
-.chips span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px;font-size:.88rem;font-weight:700;color:var(--muted)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+.chips span{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);backdrop-filter:blur(4px);border-radius:999px;padding:7px 13px;font-size:.88rem;font-weight:700;color:#F2EFE9}
+
+/* Client marquee */
+.marquee{background:var(--card);color:var(--ink);overflow:hidden;padding:15px 0;direction:ltr;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.marquee-track{display:flex;width:max-content;animation:marquee 30s linear infinite}
+.marquee-group{display:flex;align-items:center;gap:36px;padding-right:36px}
+.marquee-group span{font-weight:800;font-size:1.05rem;white-space:nowrap}
+.marquee-group i{color:var(--red);font-style:normal;font-size:.75rem;flex:none}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion: reduce){.marquee-track{animation:none}}
 
 /* Sections */
-section{padding:56px 0}
+section{padding:76px 0}
 .sec-head{max-width:42rem;margin-bottom:28px}
-.sec-head h2{font-size:clamp(1.55rem,3.6vw,2.2rem);font-weight:900}
-.sec-head h2 .gold{color:var(--gold)}
+.sec-head h2{font-size:clamp(1.8rem,4.2vw,2.6rem);font-weight:900}
+.sec-head h2 .gold{color:var(--red)}
 .sec-head p{color:var(--muted);margin:8px 0 0;font-size:1.05rem}
-.alt{background:var(--bg2);border-top:1px solid var(--gold);border-bottom:1px solid var(--gold)}
+.alt{background:var(--bg2);border-top:1px solid var(--red);border-bottom:1px solid var(--red)}
 
 /* Filters + Works */
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
 .chipbtn{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:9px 18px;font-family:"Tajawal";font-weight:800;font-size:.92rem;cursor:pointer}
-.chipbtn[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#1D1703}
-.works{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-@media(max-width:980px){.works{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:680px){.works{grid-template-columns:repeat(2,1fr)}}
+.chipbtn[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#FFFFFF}
+.works{display:grid;grid-template-columns:1fr 1fr;gap:22px;grid-auto-flow:dense}
+.work:nth-child(3n+1){grid-column:1/-1;flex-direction:row}
+.work:nth-child(3n+1) .ph{flex:0 0 40%;aspect-ratio:auto;min-height:360px}
+.work:nth-child(3n+1) .body{justify-content:center;padding:32px 34px;gap:9px}
+.work:nth-child(3n+1) h3{font-size:1.65rem}
+.work:nth-child(3n+1) p{font-size:1.02rem;line-height:1.8}
+.work:nth-child(3n+1) .play{width:52px;height:52px;bottom:16px;inset-inline-start:16px}
+.work:nth-child(3n+1) .play svg{width:22px;height:22px}
+@media(max-width:680px){
+  .works{grid-template-columns:1fr}
+  .work:nth-child(3n+1){flex-direction:column}
+  .work:nth-child(3n+1) .ph{flex:none;aspect-ratio:16/10;min-height:0}
+  .work:nth-child(3n+1) .body{padding:16px 15px 18px}
+  .work:nth-child(3n+1) h3{font-size:1.15rem}
+}
 .work{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
 .work.hide{display:none}
 .work .ph{position:relative;aspect-ratio:9/12;overflow:hidden}
 .work .ph img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s ease}
 .work:hover .ph img{transform:scale(1.05)}
-.work .play{position:absolute;bottom:10px;inset-inline-start:10px;width:38px;height:38px;border-radius:50%;background:rgba(8,12,16,.72);border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;color:#fff}
+.work .play{position:absolute;bottom:10px;inset-inline-start:10px;width:38px;height:38px;border-radius:50%;background:var(--red);border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;color:#fff}
 .work .play svg{width:16px;height:16px;margin-inline-start:2px}
-.work .cat{position:absolute;top:10px;inset-inline-start:10px;background:rgba(8,12,16,.72);color:var(--gold2);border:1px solid rgba(255,255,255,.16);font-size:.72rem;font-weight:800;border-radius:999px;padding:4px 10px}
+.work .cat{position:absolute;top:10px;inset-inline-start:10px;background:rgba(8,12,16,.72);color:var(--ink);border:1px solid rgba(255,255,255,.16);font-size:.72rem;font-weight:800;border-radius:999px;padding:4px 10px}
 .work .body{padding:14px 15px 16px;display:flex;flex-direction:column;gap:5px;flex:1}
 .work h3{font-size:1.02rem;font-weight:800}
 .work p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.65;flex:1}
-.work a.watch{margin-top:10px;text-decoration:none;font-weight:800;font-family:"Tajawal";font-size:.9rem;color:var(--teal);display:inline-flex;align-items:center;gap:6px;min-height:36px}
-.work a.watch:hover{color:var(--gold2)}
+.work a.watch{margin-top:10px;text-decoration:none;font-weight:800;font-family:"Tajawal";font-size:.9rem;color:var(--ink);display:inline-flex;align-items:center;gap:6px;min-height:36px}
+.work a.watch:hover{color:var(--red)}
 
 /* Tips */
 .tips{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -113,11 +127,11 @@ section{padding:56px 0}
 .tip .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
 .tip:hover .ph img{transform:scale(1.05)}
 .tip h3{font-size:1rem;font-weight:800;padding:13px 15px 15px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.tip h3 .arr{color:var(--teal);flex:none;font-weight:900}
+.tip h3 .arr{color:var(--red);flex:none;font-weight:900}
 .tips-cta{text-align:center;margin-top:28px}
 @media (prefers-reduced-motion: no-preference){
   .tip{transition:border-color .2s ease}
-  .tip:hover{border-color:var(--gold)}
+  .tip:hover{border-color:var(--red)}
 }
 
 /* Services */
@@ -125,7 +139,7 @@ section{padding:56px 0}
 @media(max-width:980px){.services{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){.services{grid-template-columns:1fr}}
 .svc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px}
-.svc .ic{width:48px;height:48px;border-radius:13px;background:color-mix(in srgb, var(--gold) 14%, transparent);color:var(--gold);display:grid;place-items:center;margin-bottom:14px}
+.svc .ic{width:48px;height:48px;border-radius:13px;background:color-mix(in srgb, var(--red) 14%, transparent);color:var(--red);display:grid;place-items:center;margin-bottom:14px}
 .svc .ic svg{width:24px;height:24px}
 .svc h3{font-size:1.08rem;font-weight:800;margin-bottom:6px}
 .svc p{margin:0;color:var(--muted);font-size:.95rem}
@@ -135,7 +149,7 @@ section{padding:56px 0}
 @media(max-width:980px){.steps{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){.steps{grid-template-columns:1fr}}
 .step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px}
-.step .num{font-family:"Tajawal";font-weight:900;font-size:2rem;color:transparent;-webkit-text-stroke:1.5px var(--gold);line-height:1;margin-bottom:10px}
+.step .num{font-family:"Tajawal";font-weight:900;font-size:2rem;color:transparent;-webkit-text-stroke:1.5px var(--red);line-height:1;margin-bottom:10px}
 .step h3{font-size:1.05rem;font-weight:800;margin-bottom:5px}
 .step p{margin:0;color:var(--muted);font-size:.94rem}
 
@@ -146,20 +160,20 @@ section{padding:56px 0}
 .why{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px}
 .why li{display:flex;gap:11px;align-items:flex-start;color:var(--muted);font-size:1rem}
 .why li b{color:var(--ink)}
-.why svg{width:22px;height:22px;flex:none;color:var(--teal);margin-top:4px}
+.why svg{width:22px;height:22px;flex:none;color:var(--red);margin-top:4px}
 
 /* Before / After */
 .ba-grid{display:grid;grid-template-columns:minmax(0,500px) 1fr;gap:36px;align-items:center}
 @media(max-width:860px){.ba-grid{grid-template-columns:1fr}}
 .ba{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/4.4;width:100%;max-width:500px;background:#0a0a0a;touch-action:none;cursor:ew-resize;user-select:none;-webkit-user-select:none}
-.ba:focus-within{outline:2px solid var(--gold);outline-offset:3px}
+.ba:focus-within{outline:2px solid var(--red);outline-offset:3px}
 .ba img,.ba video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .ba-before-wrap{position:absolute;inset:0;clip-path:inset(0 0 0 calc(100% - var(--p,50%)))}
 .ba-tag{position:absolute;top:12px;z-index:3;background:rgba(8,12,16,.78);color:#F2EFE9;border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px);border-radius:999px;padding:6px 13px;font-weight:800;font-size:.82rem;font-family:"Tajawal"}
 .ba-tag.before{inset-inline-start:12px}
-.ba-tag.after{inset-inline-end:12px;color:#E8C766}
-.ba-handle{position:absolute;top:0;bottom:0;left:calc(100% - var(--p,50%));width:3px;background:var(--gold);transform:translateX(-50%);z-index:4;pointer-events:none;box-shadow:0 0 14px rgba(0,0,0,.45)}
-.ba-knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:var(--gold);color:#1D1703;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.ba-tag.after{inset-inline-end:12px;color:#F4F4F5}
+.ba-handle{position:absolute;top:0;bottom:0;left:calc(100% - var(--p,50%));width:3px;background:var(--red);transform:translateX(-50%);z-index:4;pointer-events:none;box-shadow:0 0 14px rgba(0,0,0,.45)}
+.ba-knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:var(--red);color:#FFFFFF;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.4)}
 .ba-knob svg{width:24px;height:24px}
 .ba-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;z-index:5}
 .ba-hint{margin:12px 2px 0;color:var(--faint);font-size:.9rem;font-weight:700}
@@ -167,7 +181,7 @@ section{padding:56px 0}
 .ba-side p b{color:var(--ink)}
 @media (prefers-reduced-motion: no-preference){
   .ba-knob{animation:knobPulse 2.4s ease-in-out infinite}
-  @keyframes knobPulse{0%,100%{box-shadow:0 6px 18px rgba(0,0,0,.4)}50%{box-shadow:0 6px 18px rgba(0,0,0,.4),0 0 0 9px rgba(201,162,39,.22)}}
+  @keyframes knobPulse{0%,100%{box-shadow:0 6px 18px rgba(0,0,0,.4)}50%{box-shadow:0 6px 18px rgba(0,0,0,.4),0 0 0 9px rgba(229,9,20,.22)}}
 }
 
 /* Idea generator */
@@ -177,17 +191,17 @@ section{padding:56px 0}
 @media(max-width:520px){.gen-fields{grid-template-columns:1fr}}
 .gen label{display:grid;gap:7px;font-family:"Tajawal";font-weight:800;font-size:.92rem}
 .gen input,.gen select{font-family:"Tajawal";font-size:1rem;font-weight:500;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
-.gen input:focus,.gen select:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:transparent}
+.gen input:focus,.gen select:focus{outline:2px solid var(--red);outline-offset:1px;border-color:transparent}
 .gen-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
 .gen-note{color:var(--faint);font-size:.9rem;margin:0}
 .examples{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px;color:var(--faint);font-size:.9rem;font-weight:700}
 .examples button{border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:999px;padding:7px 14px;font-family:"Tajawal";font-weight:700;font-size:.88rem;cursor:pointer;min-height:38px}
-.examples button:hover{border-color:var(--gold);color:var(--gold2)}
-.gen-error{color:#B3372F;font-weight:700;margin:14px 0 0}
+.examples button:hover{border-color:var(--red);color:var(--red)}
+.gen-error{color:#F87171;font-weight:700;margin:14px 0 0}
 .ideas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
 @media(max-width:900px){.ideas-grid{grid-template-columns:1fr}}
 .idea{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:9px}
-.idea .num{display:inline-flex;align-items:center;gap:8px;font-family:"Tajawal";font-weight:900;color:var(--gold);font-size:.85rem}
+.idea .num{display:inline-flex;align-items:center;gap:8px;font-family:"Tajawal";font-weight:900;color:var(--red);font-size:.85rem}
 .idea h3{font-size:1.12rem;font-weight:800}
 .idea p{margin:0;color:var(--muted);font-size:.95rem}
 .idea p b{color:var(--ink)}
@@ -196,10 +210,10 @@ section{padding:56px 0}
 #genAgain[hidden],#ideasGrid[hidden],#genError[hidden]{display:none}
 
 /* Podcast banner */
-.podcast{background:linear-gradient(120deg, color-mix(in srgb, var(--teal) 16%, var(--card)), var(--card));border:1px solid var(--line);border-radius:22px;padding:26px 24px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.podcast{background:linear-gradient(120deg, color-mix(in srgb, var(--red) 12%, var(--card)), var(--card));border:1px solid var(--line);border-radius:22px;padding:26px 24px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:space-between}
 .podcast h3{font-size:1.35rem;font-weight:900}
 .podcast p{margin:4px 0 0;color:var(--muted)}
-.podcast .soon{background:var(--gold);color:#1D1703;font-family:"Tajawal";font-weight:900;border-radius:999px;padding:9px 18px;font-size:.92rem;white-space:nowrap}
+.podcast .soon{background:var(--red);color:#FFFFFF;font-family:"Tajawal";font-weight:900;border-radius:999px;padding:9px 18px;font-size:.92rem;white-space:nowrap}
 
 /* Final CTA */
 .final{text-align:center;max-width:40rem;margin:0 auto}
@@ -207,12 +221,12 @@ section{padding:56px 0}
 .final p{color:var(--muted);font-size:1.08rem;margin:12px 0 26px}
 .final .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 
-footer{border-top:1px solid var(--gold);padding:28px 0 90px;color:var(--faint);font-size:.92rem}
+footer{border-top:1px solid var(--red);padding:28px 0 90px;color:var(--faint);font-size:.92rem}
 .foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
 .foot a{font-weight:700;text-decoration:none;padding:8px 4px}
-.foot a:hover{color:var(--gold2)}
+.foot a:hover{color:var(--red)}
 
-.gitem:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.gitem:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 
 /* Design / Figma + hero gallery */
 .figma-card{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;margin-bottom:22px}
@@ -225,15 +239,15 @@ footer{border-top:1px solid var(--gold);padding:28px 0 90px;color:var(--faint);f
 .gitem img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:top}
 .gitem .cap{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:10px 12px;font-family:"Tajawal";font-weight:800;font-size:.88rem}
 .gitem .state{color:var(--faint);font-size:.75rem;font-weight:700;font-style:normal;white-space:nowrap}
-.gitem[aria-pressed="true"]{border-color:var(--gold)}
-.gitem[aria-pressed="true"] .state{color:var(--gold)}
+.gitem[aria-pressed="true"]{border-color:var(--red)}
+.gitem[aria-pressed="true"] .state{color:var(--red)}
 
 /* Add work form */
 .addwork{margin-top:30px}
 .addwork .gen-fields{grid-template-columns:1fr 1fr}
 @media(max-width:640px){.addwork .gen-fields{grid-template-columns:1fr}}
 .addwork input[type="file"]{padding:10px 14px}
-.added-note{color:var(--teal);font-weight:700;margin:14px 0 0}
+.added-note{color:var(--red);font-weight:700;margin:14px 0 0}
 #awError[hidden],#awDone[hidden]{display:none}
 
 /* Floating WhatsApp */
@@ -241,32 +255,32 @@ footer{border-top:1px solid var(--gold);padding:28px 0 90px;color:var(--faint);f
 .fab svg{width:30px;height:30px;color:#06281A}
 @media (prefers-reduced-motion: no-preference){
   .work,.svc,.step,.idea,.gitem,.figma-card{transition:border-color .2s ease}
-  .work:hover,.svc:hover,.step:hover,.idea:hover,.gitem:hover,.figma-card:hover{border-color:var(--gold)}
+  .work:hover,.svc:hover,.step:hover,.idea:hover,.gitem:hover,.figma-card:hover{border-color:var(--red)}
 }
 
-/* Light-luxury card shadows */
+/* Card shadows */
 .work,.tip,.svc,.step,.idea,.gen,.figma-card,.gitem,.podcast{box-shadow:var(--shadow)}
 
 /* Works section stays dark so the video covers shine */
-#works{background:#0A0A12;color:#FFFFFF;--bg:#0A0A12;--bg2:#0A0A12;--card:#15151F;--card2:#1B1B28;--ink:#FFFFFF;--muted:#C4C4CF;--faint:#9C9CA9;--line:rgba(255,255,255,.13);--teal:#2FBFAE;--gold2:#E8C766;--shadow:0 8px 28px rgba(0,0,0,.45)}
-#works .gen input,#works .gen select{background:#0A0A12}
+#works{background:#0E0E11;color:#F4F4F5;--bg:#0E0E11;--bg2:#1A1A1E;--card:#1A1A1E;--card2:#1A1A1E;--ink:#F4F4F5;--muted:#9CA3AF;--faint:#6B7280;--line:#2A2A30;--red:#E50914;--shadow:0 8px 28px rgba(0,0,0,.45)}
+#works .gen input,#works .gen select{background:#0E0E11}
 .work{cursor:pointer}
 
 /* Testimonials */
 .quote-card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:38px 30px 34px;text-align:center;max-width:46rem;margin:0 auto}
-.quote-mark{display:block;color:var(--gold);font-size:2.8rem;font-weight:900;line-height:.6;margin-bottom:16px}
-.quote-card blockquote{font-weight:800;font-size:clamp(1.6rem,4vw,2.3rem);color:var(--green);margin:0;line-height:1.5}
+.quote-mark{display:block;color:var(--red);font-size:2.8rem;font-weight:900;line-height:.6;margin-bottom:16px}
+.quote-card blockquote{font-weight:800;font-size:clamp(1.6rem,4vw,2.3rem);color:var(--ink);margin:0;line-height:1.5}
 .quote-card figcaption{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
 .quote-card figcaption b{display:block;font-size:1.12rem;color:var(--ink)}
 .quote-card figcaption span{color:var(--faint);font-weight:700;font-size:.95rem}
 .clients{margin:26px auto 0;max-width:46rem;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 14px;color:var(--muted);font-weight:700;font-size:.98rem;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:15px 10px}
-.clients i{width:6px;height:6px;border-radius:50%;background:var(--gold);flex:none}
+.clients i{width:6px;height:6px;border-radius:50%;background:var(--red);flex:none}
 
 /* FAQ accordion */
 .faq{max-width:46rem;margin:0 auto;display:grid;gap:12px}
 .faq-item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
-.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;background:none;border:0;padding:18px 20px;font-family:"Tajawal";font-weight:800;font-size:1.05rem;color:var(--green);cursor:pointer;text-align:right;min-height:56px}
-.faq-q .chev{color:var(--gold);flex:none;display:grid;place-items:center;transition:transform .25s ease}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;background:none;border:0;padding:18px 20px;font-family:"Tajawal";font-weight:800;font-size:1.05rem;color:var(--ink);cursor:pointer;text-align:right;min-height:56px}
+.faq-q .chev{color:var(--red);flex:none;display:grid;place-items:center;transition:transform .25s ease}
 .faq-q .chev svg{width:20px;height:20px}
 .faq-item.open .faq-q .chev{transform:rotate(180deg)}
 .faq-a{display:none;padding:0 20px 19px;color:var(--muted)}
@@ -276,11 +290,11 @@ footer{border-top:1px solid var(--gold);padding:28px 0 90px;color:var(--faint);f
 /* Work video modal */
 .modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px}
 .modal[hidden]{display:none}
-.modal-backdrop{position:absolute;inset:0;background:rgba(10,10,18,.74)}
-.modal-box{position:relative;background:#FFFFFF;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.35);max-width:500px;width:100%;max-height:92vh;overflow:auto;padding:22px}
-.modal-box h3{font-size:1.25rem;font-weight:800;color:var(--green);margin:0 0 14px;padding-inline-end:46px}
-.modal-close{position:absolute;top:12px;inset-inline-end:12px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#FFFFFF;color:var(--ink);font-size:1.35rem;cursor:pointer;display:grid;place-items:center;line-height:1;z-index:2}
-.modal-close:hover{border-color:var(--gold);color:var(--gold2)}
+.modal-backdrop{position:absolute;inset:0;background:rgba(14,14,17,.74)}
+.modal-box{position:relative;background:#1A1A1E;color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.5);max-width:500px;width:100%;max-height:92vh;overflow:auto;padding:22px}
+.modal-box h3{font-size:1.25rem;font-weight:800;color:var(--ink);margin:0 0 14px;padding-inline-end:46px}
+.modal-close{position:absolute;top:12px;inset-inline-end:12px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.35rem;cursor:pointer;display:grid;place-items:center;line-height:1;z-index:2}
+.modal-close:hover{border-color:var(--red);color:var(--red)}
 .modal-body img.cover{width:100%;border-radius:12px}
 .modal-body .instagram-media{margin:0 auto !important}
 .modal-link{margin-top:16px;width:100%}
@@ -294,13 +308,10 @@ body.modal-open{overflow:hidden}
     <a class="brand" href="#top"><span class="dot"></span><span>كريم عاطف<small>Kareem Atif | AI Video Director</small></span></a>
     <nav class="navlinks" aria-label="التنقل">
       <a href="#works">أعمالي</a>
-      <a href="#tips">نصايح سينمائية</a>
-      <a href="#before-after">قبل وبعد</a>
-      <a href="#ideas">مولّد الأفكار</a>
-      <a href="#services">خدماتي</a>
-      <a href="#process">إزاي بنشتغل</a>
-      <a href="#about">عني</a>
-      <a href="#design">التصميم</a>
+      <a href="#tips">نصايح</a>
+      <a href="#testimonials">آراء العملاء</a>
+      <a href="#faq">أسئلة</a>
+      <a href="#contact">تواصل</a>
       <a class="btn btn-wa" style="padding:9px 16px;font-size:.92rem" href="https://wa.me/201276277587?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%83%D8%B1%D9%8A%D9%85%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%AA%D9%81%D9%88%D9%84%D9%8A%D9%88%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D9%84%D9%85%D9%86%D8%AA%D8%AC%D9%8A" target="_blank" rel="noopener">واتساب</a>
     </nav>
   </div>
@@ -309,33 +320,48 @@ body.modal-open{overflow:hidden}
 <main id="top">
 
   <!-- HERO -->
-  <div class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="kicker"><i></i> مخرج فيديو بالذكاء الاصطناعي</span>
-        <h1>إعلانك الجاي مش محتاج كاميرا…<br>محتاج <span class="gold">قصة تتشاف</span></h1>
-        <div class="en">KAREEM ATIF — AI VIDEO DIRECTOR</div>
-        <p class="lead">أنا كريم عاطف، بصنع إعلانات سينمائية وقصص بصرية بالذكاء الاصطناعي لمنتجات وخدمات حقيقية — من الفكرة والسيناريو لحد الفيديو النهائي الجاهز للنشر، من غير تصوير ولا لوكيشن ولا فريق إنتاج.</p>
-        <div class="hero-cta">
-          <a class="btn btn-wa" href="https://wa.me/201276277587?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%83%D8%B1%D9%8A%D9%85%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%AA%D9%81%D9%88%D9%84%D9%8A%D9%88%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D9%84%D9%85%D9%86%D8%AA%D8%AC%D9%8A" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
-            كلمني واتساب
-          </a>
-          <a class="btn btn-yt" href="https://www.youtube.com/@KareemAtifAI" target="_blank" rel="noopener" aria-label="قناة كريم عاطف على يوتيوب">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.85-.5-5.7a2.94 2.94 0 0 0-2.06-2.06C18.6 4 12 4 12 4s-6.6 0-8.44.24A2.94 2.94 0 0 0 1.5 6.3C1 8.15 1 12 1 12s0 3.85.5 5.7a2.94 2.94 0 0 0 2.06 2.06C5.4 20 12 20 12 20s6.6 0 8.44-.24A2.94 2.94 0 0 0 22.5 17.7C23 15.85 23 12 23 12Z"/><path fill="#0A2E2F" d="m10 15.57 5.5-3.57L10 8.43v7.14Z"/></svg>
-            قناتي على يوتيوب
-          </a>
-          <a class="btn btn-ghost" href="#works">شاهد أعمالي ↓</a>
-        </div>
-        <div class="chips">
-          <span>إعلانات منتجات وخدمات</span><span>أفلام قصيرة سينمائية</span><span>شخصيات ثابتة بوجه واحد</span><span>جاهز للنشر على ريلز وتيك توك</span>
-        </div>
+  <section class="hero">
+    <video id="heroVideo" autoplay muted loop playsinline poster="assets/a44.jpg" aria-hidden="true"><source src="assets/a43.mp4" type="video/mp4"></video>
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <div class="wrap hero-content">
+      <span class="kicker"><i></i> مخرج فيديو بالذكاء الاصطناعي</span>
+      <h1><span class="hero-name" dir="ltr">KAREEM ATIF</span><span class="hero-role">مخرج فيديو بالذكاء الاصطناعي</span></h1>
+      <p class="lead">أنا كريم عاطف، بصنع إعلانات سينمائية وقصص بصرية بالذكاء الاصطناعي لمنتجات وخدمات حقيقية — من الفكرة والسيناريو لحد الفيديو النهائي الجاهز للنشر، من غير تصوير ولا لوكيشن ولا فريق إنتاج.</p>
+      <div class="hero-cta">
+        <a class="btn btn-wa" href="https://wa.me/201276277587?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%83%D8%B1%D9%8A%D9%85%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%AA%D9%81%D9%88%D9%84%D9%8A%D9%88%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D9%84%D9%85%D9%86%D8%AA%D8%AC%D9%8A" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+          كلمني واتساب
+        </a>
+        <a class="btn btn-gold" href="#works">شاهد أعمالي ↓</a>
+        <a class="btn btn-yt" href="https://www.youtube.com/@KareemAtifAI" target="_blank" rel="noopener" aria-label="قناة كريم عاطف على يوتيوب">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.85-.5-5.7a2.94 2.94 0 0 0-2.06-2.06C18.6 4 12 4 12 4s-6.6 0-8.44.24A2.94 2.94 0 0 0 1.5 6.3C1 8.15 1 12 1 12s0 3.85.5 5.7a2.94 2.94 0 0 0 2.06 2.06C5.4 20 12 20 12 20s6.6 0 8.44-.24A2.94 2.94 0 0 0 22.5 17.7C23 15.85 23 12 23 12Z"/><path fill="#1A1A1E" d="m10 15.57 5.5-3.57L10 8.43v7.14Z"/></svg>
+          قناتي على يوتيوب
+        </a>
       </div>
-      <div class="hero-photo">
-        <div class="hero-frame">
-          <img id="heroImg" src="assets/a42.webp" alt="كريم عاطف ببليزر كريمي وقميص أخضر زمردي واقفًا بذراعين متقاطعتين على روف وقت الغروب">
-          <div class="hero-badge"><span>🎬 إخراج بالذكاء الاصطناعي</span><span dir="ltr">@kareematif.ai</span></div>
-        </div>
+      <div class="chips">
+        <span>إعلانات منتجات وخدمات</span><span>أفلام قصيرة سينمائية</span><span>شخصيات ثابتة بوجه واحد</span><span>جاهز للنشر على ريلز وتيك توك</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLIENT MARQUEE -->
+  <div class="marquee" aria-label="عملاء اشتغلت معاهم">
+    <div class="marquee-track">
+      <div class="marquee-group">
+        <span>حلويات سُكّر</span><i aria-hidden="true">◆</i>
+        <span>د. مصطفى جمال</span><i aria-hidden="true">◆</i>
+        <span>توليب كافيه</span><i aria-hidden="true">◆</i>
+        <span>NINO Chicken</span><i aria-hidden="true">◆</i>
+        <span>عبودة</span><i aria-hidden="true">◆</i>
+        <span>TIMELESS Pyramids Tours</span><i aria-hidden="true">◆</i>
+      </div>
+      <div class="marquee-group" aria-hidden="true">
+        <span>حلويات سُكّر</span><i>◆</i>
+        <span>د. مصطفى جمال</span><i>◆</i>
+        <span>توليب كافيه</span><i>◆</i>
+        <span>NINO Chicken</span><i>◆</i>
+        <span>عبودة</span><i>◆</i>
+        <span>TIMELESS Pyramids Tours</span><i>◆</i>
       </div>
     </div>
   </div>
@@ -344,7 +370,7 @@ body.modal-open{overflow:hidden}
   <section id="works">
     <div class="wrap">
       <div class="sec-head">
-        <h2>سابقة <span class="gold">أعمال</span></h2>
+        <h2>سابقة <span class="gold">أعمال</span> — <span class="gold">13 عمل</span></h2>
         <p>كل عمل هنا اتبنى من الصفر: فكرة، سيناريو، شخصيات، إخراج ومونتاج — واضغط على أي عمل عشان تشوفه على إنستجرام.</p>
       </div>
       <div class="filters" role="group" aria-label="تصفية الأعمال">
@@ -549,7 +575,7 @@ body.modal-open{overflow:hidden}
             <div class="ba-handle"><span class="ba-knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span></div>
             <input class="ba-range" id="baRange" type="range" min="0" max="100" value="50" step="1" dir="ltr" aria-label="سلايدر المقارنة بين قبل وبعد">
           </div>
-          <p class="ba-hint">اسحب المقبض الذهبي يمين وشمال — أو اضغط على الصورة وحرّك.</p>
+          <p class="ba-hint">اسحب المقبض الأحمر يمين وشمال — أو اضغط على الصورة وحرّك.</p>
         </div>
         <div class="ba-side">
           <p><b>الصورة العادية محدش بيقف عندها.</b> عميلك بيقلب في ثانية، والمنتج اللي شكله عادي بيتباع بسعر عادي — حتى لو جودته ممتازة.</p>
@@ -763,9 +789,9 @@ body.modal-open{overflow:hidden}
   </section>
 
   <!-- FINAL CTA -->
-  <section class="alt" style="padding:64px 0">
+  <section class="alt" id="contact" style="padding:64px 0">
     <div class="wrap final">
-      <h2>عندك منتج أو خدمة؟<br>خلّي عميلك <span style="color:var(--gold)">يشوفها في فيلم</span></h2>
+      <h2>عندك منتج أو خدمة؟<br>خلّي عميلك <span style="color:var(--red)">يشوفها في فيلم</span></h2>
       <p>ابعتلي رسالة واتساب وقولي بتبيع إيه — وأنا أرجعلك بفكرة فيديو مخصوصة لمنتجك.</p>
       <div class="row">
         <a class="btn btn-wa" href="https://wa.me/201276277587?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%83%D8%B1%D9%8A%D9%85%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%AA%D9%81%D9%88%D9%84%D9%8A%D9%88%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D9%84%D9%85%D9%86%D8%AA%D8%AC%D9%8A" target="_blank" rel="noopener">
@@ -982,16 +1008,14 @@ body.modal-open{overflow:hidden}
 })();
 </script>
 <script>
-/* Hero image switcher: Canva gallery in the design section */
+/* Hero gallery switcher: sets the hero video poster (Canva gallery in the design section) */
 (function(){
-  var heroImg = document.getElementById('heroImg');
+  var heroVideo = document.getElementById('heroVideo');
   var switchers = document.querySelectorAll('[data-hero]');
-  if(!heroImg || !switchers.length) return;
+  if(!heroVideo || !switchers.length) return;
   function setHero(btn){
     var src = btn.getAttribute('data-hero');
-    heroImg.src = src;
-    var alt = btn.getAttribute('data-alt');
-    if(alt) heroImg.alt = alt;
+    heroVideo.poster = src;
     switchers.forEach(function(b){
       var on = b.getAttribute('data-hero') === src;
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -1155,7 +1179,8 @@ body.modal-open{overflow:hidden}
 /* Asset loader: images/video live as base64 text files (assets/aN.b64) so the
    site can be hosted from git; they are decoded to blob URLs on load. */
 (function(){
-  var MIME = {"a1": "image/webp", "a2": "image/webp", "a3": "image/webp", "a4": "image/webp", "a6": "image/webp", "a7": "image/jpeg", "a8": "image/jpeg", "a9": "image/jpeg", "a10": "image/jpeg", "a11": "image/jpeg", "a12": "image/jpeg", "a13": "image/jpeg", "a14": "image/jpeg", "a15": "image/jpeg", "a16": "image/webp", "a17": "video/mp4", "a18": "image/webp", "a19": "image/jpeg", "a30": "image/jpeg", "a31": "image/jpeg", "a32": "image/webp", "a33": "image/webp", "a34": "image/webp", "a35": "image/webp", "a36": "image/webp", "a37": "image/webp", "a38": "image/webp", "a39": "image/webp", "a40": "image/jpeg", "a41": "image/jpeg", "a42": "image/webp"};
+  var MIME = {"a1": "image/webp", "a2": "image/webp", "a3": "image/webp", "a4": "image/webp", "a6": "image/webp", "a7": "image/jpeg", "a8": "image/jpeg", "a9": "image/jpeg", "a10": "image/jpeg", "a11": "image/jpeg", "a12": "image/jpeg", "a13": "image/jpeg", "a14": "image/jpeg", "a15": "image/jpeg", "a16": "image/webp", "a17": "video/mp4", "a18": "image/webp", "a19": "image/jpeg", "a30": "image/jpeg", "a31": "image/jpeg", "a32": "image/webp", "a33": "image/webp", "a34": "image/webp", "a35": "image/webp", "a36": "image/webp", "a37": "image/webp", "a38": "image/webp", "a39": "image/webp", "a40": "image/jpeg", "a41": "image/jpeg", "a42": "image/webp", "a43": "video/mp4", "a44": "image/jpeg"};
+  var SPLIT = {"a43": ["a45", "a46", "a47", "a48", "a49"]};
   var names = Object.keys(MIME);
   var urls = {};
   var left = names.length;
@@ -1166,6 +1191,11 @@ body.modal-open{overflow:hidden}
     return URL.createObjectURL(new Blob([bytes], {type: type}));
   }
   function apply(){
+    document.querySelectorAll('style').forEach(function(st){
+      var t = st.textContent;
+      for (var k in urls) { if (t.indexOf(k) !== -1) t = t.split(k).join(urls[k]); }
+      if (t !== st.textContent) st.textContent = t;
+    });
     function fixAttr(sel, attr){
       var els = document.querySelectorAll(sel);
       for (var i = 0; i < els.length; i++){
@@ -1190,10 +1220,18 @@ body.modal-open{overflow:hidden}
     }
   }
   names.forEach(function(n){
-    fetch('assets/' + n + '.b64').then(function(r){ return r.text(); }).then(function(t){
-      urls['assets/' + n + '.' + MIME[n].split('/')[1].replace('jpeg','jpg')] = b64ToBlob(t, MIME[n]);
-      if (--left === 0) apply();
-    });
+    var parts = SPLIT[n] || [n];
+    var finished = false;
+    function done(){ if (!finished) { finished = true; if (--left === 0) apply(); } }
+    Promise.all(parts.map(function(p){
+      return fetch('assets/' + p + '.b64').then(function(r){
+        if (!r.ok) throw new Error('HTTP ' + r.status + ' ' + p);
+        return r.text();
+      });
+    })).then(function(texts){
+      urls['assets/' + n + '.' + MIME[n].split('/')[1].replace('jpeg','jpg')] = b64ToBlob(texts.join(''), MIME[n]);
+      done();
+    }).catch(function(e){ console.error('asset failed', n, e); done(); });
   });
 })();
 </script>
