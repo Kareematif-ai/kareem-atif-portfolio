@@ -209,11 +209,28 @@ section{padding:76px 0}
 .btn-sm{padding:10px 16px;font-size:.92rem;border-radius:10px}
 #genAgain[hidden],#ideasGrid[hidden],#genError[hidden]{display:none}
 
-/* Podcast banner */
-.podcast{background:linear-gradient(120deg, color-mix(in srgb, var(--red) 12%, var(--card)), var(--card));border:1px solid var(--line);border-radius:22px;padding:26px 24px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:space-between}
-.podcast h3{font-size:1.35rem;font-weight:900}
-.podcast p{margin:4px 0 0;color:var(--muted)}
-.podcast .soon{background:var(--red);color:#FFFFFF;font-family:"Tajawal";font-weight:900;border-radius:999px;padding:9px 18px;font-size:.92rem;white-space:nowrap}
+/* Podcast section */
+.episodes{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:680px){.episodes{grid-template-columns:1fr}}
+.ep-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.ep-card .ph{position:relative;aspect-ratio:3/2;overflow:hidden}
+.ep-card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.ep-trailer{cursor:pointer}
+.ep-trailer:hover .ph img{transform:scale(1.05)}
+.ep-card .play{position:absolute;bottom:12px;inset-inline-start:12px;width:44px;height:44px;border-radius:50%;background:var(--red);border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;color:#fff}
+.ep-card .play svg{width:19px;height:19px;margin-inline-start:2px}
+.ep-card .tag{position:absolute;top:12px;inset-inline-start:12px;background:rgba(8,12,16,.72);color:var(--ink);border:1px solid rgba(255,255,255,.16);font-size:.75rem;font-weight:800;border-radius:999px;padding:5px 12px}
+.ep-card .soon-badge{position:absolute;top:12px;inset-inline-start:12px;background:var(--red);color:#FFFFFF;font-family:"Tajawal";font-weight:900;border-radius:999px;padding:6px 16px;font-size:.88rem;box-shadow:0 6px 18px rgba(229,9,20,.35)}
+.ep-card .body{padding:16px 17px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.ep-card h3{font-size:1.15rem;font-weight:800}
+.ep-card p{margin:0;color:var(--muted);font-size:.95rem;line-height:1.7;flex:1}
+.ep-card a.watch{margin-top:10px;text-decoration:none;font-weight:800;font-family:"Tajawal";font-size:.95rem;color:var(--ink);display:inline-flex;align-items:center;gap:6px;min-height:36px}
+.ep-card a.watch:hover{color:var(--red)}
+.ep-soon .body{justify-content:center}
+@media (prefers-reduced-motion: no-preference){
+  .ep-card{transition:border-color .2s ease}
+  .ep-card:hover{border-color:var(--red)}
+}
 
 /* Final CTA */
 .final{text-align:center;max-width:40rem;margin:0 auto}
@@ -509,6 +526,32 @@ body.modal-open{overflow:hidden}
     </div>
   </section>
 
+  <!-- PODCAST -->
+  <section id="podcast">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>بودكاست <span class="gold">مش بودكاست</span></h2>
+        <p>أول بودكاست بالذكاء الاصطناعي — كل الإجابات وملخصات الكورسات</p>
+      </div>
+      <div class="episodes">
+        <article class="ep-card ep-trailer" id="trailerCard">
+          <div class="ph"><img src="assets/a51.webp" alt="كريم عاطف والمذيع جالسان أمام الميكروفونات في استوديو بودكاست مش بودكاست" loading="lazy"><span class="tag">التريلر</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
+          <div class="body">
+            <h3>تريلر البودكاست</h3>
+            <p>أول نظرة على البودكاست: أسئلة كبيرة عن مستقبل الإخراج وصناعة الفيديو بالذكاء الاصطناعي — وإجابات صريحة من غير لف ودوران.</p>
+            <a class="watch" href="https://www.instagram.com/p/18025044395941712/" target="_blank" rel="noopener">شاهد التريلر ←</a>
+          </div>
+        </article>
+        <article class="ep-card ep-soon">
+          <div class="ph"><img src="assets/a50.jpg" alt="غلاف بودكاست مش بودكاست: ميكروفون استوديو مضيء وسط شبكة من النقاط المضيئة" loading="lazy"><span class="soon-badge">قريباً</span></div>
+          <div class="body">
+            <h3>الحلقة الأولى — الخميس 10 ديسمبر، استنونا</h3>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- TIPS -->
   <section id="tips" class="alt">
     <div class="wrap">
@@ -736,19 +779,6 @@ body.modal-open{overflow:hidden}
         <button class="gitem" type="button" data-hero="assets/a4.webp" data-alt="كريم عاطف ببدلة زرقاء وقميص وردي فاتحًا ذراعيه" aria-pressed="false"><img src="assets/a4.webp" alt="كريم عاطف ببدلة زرقاء وقميص وردي فاتحًا ذراعيه" loading="lazy"><span class="cap">٣ · أزرق <em class="state">استخدمها</em></span></button>
         <button class="gitem" type="button" data-hero="assets/a42.webp" data-alt="كريم عاطف ببليزر كريمي وقميص أخضر زمردي واقفًا بذراعين متقاطعتين على روف وقت الغروب" aria-pressed="true"><img src="assets/a1.webp" alt="كريم عاطف ببليزر كريمي وقميص أخضر زمردي على روف وقت الغروب" loading="lazy"><span class="cap">٤ · كريمي <em class="state">في الهيرو الآن</em></span></button>
         <button class="gitem" type="button" data-hero="assets/a6.webp" data-alt="كريم عاطف بهودي موف ومعطف جملي في ستوديو بودكاست" aria-pressed="false"><img src="assets/a6.webp" alt="كريم عاطف بهودي موف ومعطف جملي في ستوديو بودكاست" loading="lazy"><span class="cap">٥ · موف <em class="state">استخدمها</em></span></button>
-      </div>
-    </div>
-  </section>
-
-  <!-- PODCAST -->
-  <section style="padding-top:0">
-    <div class="wrap">
-      <div class="podcast">
-        <div>
-          <h3>🎙️ بودكاست مش بودكاست</h3>
-          <p>أول بودكاست بالذكاء الاصطناعي: كل الإجابات وخلاصات الكورسات عن صناعة الفيديو بالـ AI — الحلقة الأولى قريبًا.</p>
-        </div>
-        <span class="soon">قريبًا</span>
       </div>
     </div>
   </section>
@@ -1168,6 +1198,13 @@ body.modal-open{overflow:hidden}
     e.preventDefault();
     openModal(card);
   });
+  var trailerCard = document.getElementById('trailerCard');
+  if(trailerCard){
+    trailerCard.addEventListener('click', function(e){
+      e.preventDefault();
+      openModal(trailerCard);
+    });
+  }
   closeBtn.addEventListener('click', closeModal);
   modal.querySelector('[data-close]').addEventListener('click', closeModal);
   document.addEventListener('keydown', function(e){
@@ -1179,7 +1216,7 @@ body.modal-open{overflow:hidden}
 /* Asset loader: images/video live as base64 text files (assets/aN.b64) so the
    site can be hosted from git; they are decoded to blob URLs on load. */
 (function(){
-  var MIME = {"a1": "image/webp", "a2": "image/webp", "a3": "image/webp", "a4": "image/webp", "a6": "image/webp", "a7": "image/jpeg", "a8": "image/jpeg", "a9": "image/jpeg", "a10": "image/jpeg", "a11": "image/jpeg", "a12": "image/jpeg", "a13": "image/jpeg", "a14": "image/jpeg", "a15": "image/jpeg", "a16": "image/webp", "a17": "video/mp4", "a18": "image/webp", "a19": "image/jpeg", "a30": "image/jpeg", "a31": "image/jpeg", "a32": "image/webp", "a33": "image/webp", "a34": "image/webp", "a35": "image/webp", "a36": "image/webp", "a37": "image/webp", "a38": "image/webp", "a39": "image/webp", "a40": "image/jpeg", "a41": "image/jpeg", "a42": "image/webp", "a43": "video/mp4", "a44": "image/jpeg"};
+  var MIME = {"a1": "image/webp", "a2": "image/webp", "a3": "image/webp", "a4": "image/webp", "a6": "image/webp", "a7": "image/jpeg", "a8": "image/jpeg", "a9": "image/jpeg", "a10": "image/jpeg", "a11": "image/jpeg", "a12": "image/jpeg", "a13": "image/jpeg", "a14": "image/jpeg", "a15": "image/jpeg", "a16": "image/webp", "a17": "video/mp4", "a18": "image/webp", "a19": "image/jpeg", "a30": "image/jpeg", "a31": "image/jpeg", "a32": "image/webp", "a33": "image/webp", "a34": "image/webp", "a35": "image/webp", "a36": "image/webp", "a37": "image/webp", "a38": "image/webp", "a39": "image/webp", "a40": "image/jpeg", "a41": "image/jpeg", "a42": "image/webp", "a43": "video/mp4", "a44": "image/jpeg", "a50": "image/jpeg", "a51": "image/webp"};
   var SPLIT = {"a43": ["a45", "a46", "a47", "a48", "a49"]};
   var names = Object.keys(MIME);
   var urls = {};
