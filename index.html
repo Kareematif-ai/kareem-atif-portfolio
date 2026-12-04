@@ -48,6 +48,8 @@ header{position:sticky;top:0;z-index:50;background:color-mix(in srgb, var(--bg) 
 .btn-wa{background:var(--wa);color:#06281A;box-shadow:0 8px 24px rgba(37,211,102,.25)}
 .btn-wa:hover{box-shadow:0 10px 30px rgba(37,211,102,.38)}
 .btn-gold{background:var(--gold);color:#1D1703}
+.btn-yt{background:#07332B;color:var(--gold2);border-color:rgba(201,162,39,.55);box-shadow:0 8px 24px rgba(7,51,43,.35)}
+.btn-yt:hover{box-shadow:0 10px 30px rgba(201,162,39,.35);border-color:var(--gold)}
 .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 .btn-ghost:hover{border-color:var(--gold);color:var(--gold2)}
 .btn svg{width:20px;height:20px;flex:none}
@@ -100,6 +102,22 @@ section{padding:56px 0}
 .work p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.65;flex:1}
 .work a.watch{margin-top:10px;text-decoration:none;font-weight:800;font-family:"Cairo";font-size:.9rem;color:var(--teal);display:inline-flex;align-items:center;gap:6px;min-height:36px}
 .work a.watch:hover{color:var(--gold2)}
+
+/* Tips */
+.tips{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:980px){.tips{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:680px){.tips{grid-template-columns:repeat(2,1fr)}}
+.tip{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;text-decoration:none;display:flex;flex-direction:column}
+.tip .ph{aspect-ratio:4/5;overflow:hidden}
+.tip .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.tip:hover .ph img{transform:scale(1.05)}
+.tip h3{font-size:1rem;font-weight:800;padding:13px 15px 15px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tip h3 .arr{color:var(--teal);flex:none;font-weight:900}
+.tips-cta{text-align:center;margin-top:28px}
+@media (prefers-reduced-motion: no-preference){
+  .tip{transition:border-color .2s ease}
+  .tip:hover{border-color:color-mix(in srgb, var(--gold) 45%, var(--line))}
+}
 
 /* Services */
 .services{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -234,7 +252,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 90px;color:var(--faint);f
     <a class="brand" href="#top"><span class="dot"></span><span>كريم عاطف<small>Kareem Atif | AI Video Director</small></span></a>
     <nav class="navlinks" aria-label="التنقل">
       <a href="#works">أعمالي</a>
-      <a href="#tips">نصايح</a>
+      <a href="#tips">نصايح سينمائية</a>
       <a href="#before-after">قبل وبعد</a>
       <a href="#ideas">مولّد الأفكار</a>
       <a href="#services">خدماتي</a>
@@ -261,6 +279,10 @@ footer{border-top:1px solid var(--line);padding:28px 0 90px;color:var(--faint);f
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
             كلمني واتساب
           </a>
+          <a class="btn btn-yt" href="https://www.youtube.com/@KareemAtifAI" target="_blank" rel="noopener" aria-label="قناة كريم عاطف على يوتيوب">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.85-.5-5.7a2.94 2.94 0 0 0-2.06-2.06C18.6 4 12 4 12 4s-6.6 0-8.44.24A2.94 2.94 0 0 0 1.5 6.3C1 8.15 1 12 1 12s0 3.85.5 5.7a2.94 2.94 0 0 0 2.06 2.06C5.4 20 12 20 12 20s6.6 0 8.44-.24A2.94 2.94 0 0 0 22.5 17.7C23 15.85 23 12 23 12Z"/><path fill="#07332B" d="m10 15.57 5.5-3.57L10 8.43v7.14Z"/></svg>
+            قناتي على يوتيوب
+          </a>
           <a class="btn btn-ghost" href="#works">شاهد أعمالي ↓</a>
         </div>
         <div class="chips">
@@ -269,7 +291,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 90px;color:var(--faint);f
       </div>
       <div class="hero-photo">
         <div class="hero-frame">
-          <img data-blob="0382963ff89f" id="heroImg" src="assets/a1.webp" alt="كريم عاطف ببليزر كريمي وقميص أخضر زمردي واقفًا بذراعين متقاطعتين على روف وقت الغروب">
+          <img id="heroImg" src="assets/a1.webp" alt="كريم عاطف ببليزر كريمي وقميص أخضر زمردي واقفًا بذراعين متقاطعتين على روف وقت الغروب">
           <div class="hero-badge"><span>🎬 إخراج بالذكاء الاصطناعي</span><span dir="ltr">@kareematif.ai</span></div>
         </div>
       </div>
@@ -292,58 +314,58 @@ footer{border-top:1px solid var(--line);padding:28px 0 90px;color:var(--faint);f
       <div class="works" id="worksGrid">
 
         <article class="work" data-cat="film">
-          <div class="ph"><img data-blob="63c494ac3eb4" src="assets/a7.jpg" alt="برج القاهرة مشتعلًا في مشهد من تريلر يوم النهاية" loading="lazy"><span class="cat">فيلم قصير</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
+          <div class="ph"><img src="assets/a7.jpg" alt="برج القاهرة مشتعلًا في مشهد من تريلر يوم النهاية" loading="lazy"><span class="cat">فيلم قصير</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
           <div class="body"><h3>يوم النهاية</h3><p>تريلر سينمائي لخيال علمي مصري: القاهرة في لحظة انهيار، مبني كله بمشاهد مولّدة ومونتاج مشحون بالتوتر من أول ثانية.</p><a class="watch" href="https://www.instagram.com/p/18027823613954688/" target="_blank" rel="noopener">شاهد على إنستجرام ←</a></div>
         </article>
 
         <article class="work" data-cat="film">
-          <div class="ph"><img data-blob="3a7ef7f812b3" src="assets/a8.jpg" alt="شاب في سوق شعبي قديم بالأبيض والأسود من فيلم قصة عبودة" loading="lazy"><span class="cat">قصة براند</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
+          <div class="ph"><img src="assets/a8.jpg" alt="شاب في سوق شعبي قديم بالأبيض والأسود من فيلم قصة عبودة" loading="lazy"><span class="cat">قصة براند</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
           <div class="body"><h3>قصة عبودة</h3><p>قصة نجاح حقيقية لشركة أجهزة منزلية، اتحولت لفيلم قصير يبدأ من السوق القديم ويوصل لصاحب الشركة النهاردة — براند يُروى، مش يُعلن عنه.</p><a class="watch" href="https://www.instagram.com/p/18017774270983590/" target="_blank" rel="noopener">شاهد على إنستجرام ←</a></div>
         </article>
 
         <article class="work" data-cat="ad">
-          <div class="ph"><img data-blob="decaae4ec986" src="assets/a9.jpg" alt="قطعة فراخ مقرمشة تتقسم ويتصاعد منها البخار في إعلان نينو تشيكن" loading="lazy"><span class="cat">إعلان مطعم</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
+          <div class="ph"><img src="assets/a9.jpg" alt="قطعة فراخ مقرمشة تتقسم ويتصاعد منها البخار في إعلان نينو تشيكن" loading="lazy"><span class="cat">إعلان مطعم</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
           <div class="body"><h3>NINO Chicken</h3><p>إعلان فرايد تشيكن بلقطات قريبة وسلو موشن يخلي القرمشة بطل المشهد — أكل يتشاف فيتشهى.</p><a class="watch" href="https://www.instagram.com/p/17921859831533727/" target="_blank" rel="noopener">شاهد على إنستجرام ←</a></div>
         </article>
 
         <article class="work" data-cat="ad">
-          <div class="ph"><img data-blob="1a407e35aca5" src="assets/a10.jpg" alt="زجاجة عطر تحيط بها خطوط ضوء حمراء في إعلان بلاك ريدوجا" loading="lazy"><span class="cat">إعلان منتج</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
+          <div class="ph"><img src="assets/a10.jpg" alt="زجاجة عطر تحيط بها خطوط ضوء حمراء في إعلان بلاك ريدوجا" loading="lazy"><span class="cat">إعلان منتج</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
           <div class="body"><h3>BLACK REDUJA</h3><p>إعلان عطر فاخر بإضاءة درامية وخطوط نور حمرا بتلف حوالين الزجاجة — إحساس البراند الغامق والفخم من غير كلمة واحدة.</p><a class="watch" href="https://www.instagram.com/p/18653202250013120/" target="_blank" rel="noopener">شاهد على إنستجرام ←</a></div>
         </article>
 
         <article class="work" data-cat="cartoon">
-          <div class="ph"><img data-blob="8b4c81a42cca" src="assets/a11.jpg" alt="كريم عاطف بزي نابليون في فيديو تحول الشخصية" loading="lazy"><span class="cat">تحوّل شخصية</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
+          <div class="ph"><img src="assets/a11.jpg" alt="كريم عاطف بزي نابليون في فيديو تحول الشخصية" loading="lazy"><span class="cat">تحوّل شخصية</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
           <div class="body"><h3>تحوّل الشخصية</h3><p>نفس الوش، عصور وشخصيات مختلفة — تثبيت ملامح الشخصية عبر المشاهد هو أصعب مهارة في فيديو الذكاء الاصطناعي، وده شغلها العملي.</p><a class="watch" href="https://www.instagram.com/p/18134891887796360/" target="_blank" rel="noopener">شاهد على إنستجرام ←</a></div>
         </article>
 
         <article class="work" data-cat="cartoon">
-          <div class="ph"><img data-blob="1450f142f9e7" src="assets/a12.jpg" alt="شخصيتا حازم ونسمة الكارتونيتان على مائدة طعام في حماتي النكدية" loading="lazy"><span class="cat">كارتون</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
+          <div class="ph"><img src="assets/a12.jpg" alt="شخصيتا حازم ونسمة الكارتونيتان على مائدة طعام في حماتي النكدية" loading="lazy"><span class="cat">كارتون</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
           <div class="body"><h3>حماتي النكدية</h3><p>حلقة كارتون كوميدية من «يوميات حازم ونسمة» — كلمات ولحن وإخراج، وشخصيات كارتونية ثابتة تقدر تعيش مسلسل كامل.</p><a class="watch" href="https://www.instagram.com/p/18444927664182567/" target="_blank" rel="noopener">شاهد على إنستجرام ←</a></div>
         </article>
 
         <article class="work" data-cat="film">
-          <div class="ph"><img data-blob="2db33b2bed2e" src="assets/a13.jpg" alt="امرأة تسير داخل معبد فرعوني مضاء بالمشاعل" loading="lazy"><span class="cat">فيلم قصير</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
+          <div class="ph"><img src="assets/a13.jpg" alt="امرأة تسير داخل معبد فرعوني مضاء بالمشاعل" loading="lazy"><span class="cat">فيلم قصير</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
           <div class="body"><h3>داخل المعبد</h3><p>مشهد سينمائي من مصر القديمة: أعمدة منقوشة ومشاعل وحركة كاميرا هادية تبني رهبة المكان قبل ما أي حدث يبدأ.</p><a class="watch" href="https://www.instagram.com/kareematif.ai/" target="_blank" rel="noopener">شاهد على إنستجرام ←</a></div>
         </article>
 
         <article class="work" data-cat="ad">
-          <div class="ph"><img data-blob="0a09ac86763c" src="assets/a14.jpg" alt="سائح كارتوني داخل سيارة فاخرة والأهرامات تظهر من النافذة" loading="lazy"><span class="cat">إعلان سياحي</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
+          <div class="ph"><img src="assets/a14.jpg" alt="سائح كارتوني داخل سيارة فاخرة والأهرامات تظهر من النافذة" loading="lazy"><span class="cat">إعلان سياحي</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
           <div class="body"><h3>TIMELESS PYRAMIDS</h3><p>إعلان سياحي بأسلوب أنيميشن موجّه للسائح الأجنبي: مغامرتك في مصر تبدأ من لحظة ما توصل — والأهرامات دايمًا في الكادر.</p><a class="watch" href="https://www.instagram.com/p/18013016831783611/" target="_blank" rel="noopener">شاهد على إنستجرام ←</a></div>
         </article>
 
         <article class="work" data-cat="ad">
-          <div class="ph"><img data-blob="f8417d75782d" src="assets/a15.jpg" alt="رجل يرتدي بنطلون جينز داخل سيارة في مشهد كوميدي من إعلان Egy Pants" loading="lazy"><span class="cat">إعلان ملابس</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
+          <div class="ph"><img src="assets/a15.jpg" alt="رجل يرتدي بنطلون جينز داخل سيارة في مشهد كوميدي من إعلان Egy Pants" loading="lazy"><span class="cat">إعلان ملابس</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
           <div class="body"><h3>Egy Pants</h3><p>إعلان بنطلونات بفكرة كوميدية قريبة من الناس: موقف كلنا عارفينه من جوه العربية، والبنطلون هو بطل المشهد — خفيف وبيتشاف للآخر.</p><a class="watch" href="https://www.instagram.com/p/18000433563021847/" target="_blank" rel="noopener">شاهد على إنستجرام ←</a></div>
         </article>
 
         <article class="work" data-cat="ad">
-          <div class="ph"><img src="assets/a28.jpg" alt="د. مصطفى جمال يتحدث في الهاتف داخل سيارة في المطر من الإعلان السينمائي" loading="lazy"><span class="cat">إعلان طبي</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
-          <div class="body"><h3>د. مصطفى جمال</h3><p>إعلان سينمائي لدكتور نساء وتوليد — افتتاحية مطر سينمائية وزاوية إنسانية هادية بتخلي العيادة قصة مش إعلان.</p><a class="watch" href="https://www.instagram.com/p/17958343800295454/" target="_blank" rel="noopener">شاهد على إنستجرام ←</a></div>
+          <div class="ph"><img src="assets/a30.jpg" alt="شارع مبلل بالمطر ليلًا بإضاءة سينمائية دافئة في افتتاحية إعلان دكتور مصطفى جمال" loading="lazy"><span class="cat">إعلان طبي</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
+          <div class="body"><h3>إعلان دكتور مصطفى جمال — نساء وتوليد</h3><p>إعلان سينمائي لدكتور نساء وتوليد — افتتاحية مطر سينمائية وزاوية إنسانية هادية بتخلي العيادة قصة مش إعلان.</p><a class="watch" href="https://www.instagram.com/p/17958343800295454/" target="_blank" rel="noopener">شاهد على إنستجرام ←</a></div>
         </article>
 
         <article class="work" data-cat="cartoon">
-          <div class="ph"><img src="assets/a29.jpg" alt="السائح الكارتوني الخايف في التاكسي مع بينوكيو من كارتون تاكسي تايملس بيراميدز" loading="lazy"><span class="cat">كارتون</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
-          <div class="body"><h3>تاكسي تايملس بيراميدز</h3><p>كارتون ثلاثي الأبعاد بأسلوب بيكسار لشركة سياحة: سائح خايف في تاكسي، وبعدها راحة وأمان في عربية خاصة والأهرامات في الخلفية.</p><a class="watch" href="https://www.instagram.com/p/18018015606003518/" target="_blank" rel="noopener">شاهد على إنستجرام ←</a></div>
+          <div class="ph"><img src="assets/a31.jpg" alt="سائح كارتوني قلق ممسكًا بمصباح في مشهد من كارتون TIMELESS PYRAMIDS — التاكسي الإيطالي" loading="lazy"><span class="cat">كارتون</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
+          <div class="body"><h3>TIMELESS PYRAMIDS — التاكسي الإيطالي</h3><p>كارتون ثلاثي الأبعاد بأسلوب بيكسار لشركة سياحة: سائح خايف في تاكسي، وبعدها راحة وأمان في عربية خاصة والأهرامات في الخلفية.</p><a class="watch" href="https://www.instagram.com/p/18018015606003518/" target="_blank" rel="noopener">شاهد على إنستجرام ←</a></div>
         </article>
 
       </div>
@@ -391,42 +413,45 @@ footer{border-top:1px solid var(--line);padding:28px 0 90px;color:var(--faint);f
   <section id="tips" class="alt">
     <div class="wrap">
       <div class="sec-head">
-        <h2>نصايح <span class="gold">وشروحات سينمائية</span></h2>
-        <p>8 كروت من الآخر: إضاءة وزوايا وتكوين وألوان وعدسات — اللي يعرفهم يصوّر صح من أول مرة. قلب الصور وخلّي التفاصيل عليهم.</p>
+        <h2>نصايح وشروحات <span class="gold">سينمائية</span></h2>
+        <p>8 كروت من الآخر: إضاءة وزوايا وتكوين وألوان وعدسات — اللي يعرفهم يصوّر صح من أول مرة.</p>
       </div>
-      <div class="works" id="tipsGrid">
-        <article class="work">
-          <div class="ph"><img src="assets/a20.jpg" alt="إنفوجرافيك: 5 أنواع من الإضاءة السينمائية" loading="lazy"></div>
-          <div class="body"><h3>5 أنواع من الإضاءة</h3><p>الإضاءة قبل الكاميرا: خمس أنواع كل واحد بيغيّر مزاج الكادر.</p><a class="watch" href="https://www.instagram.com/p/18128464129932352/" target="_blank" rel="noopener">شاهد البوست على إنستجرام ←</a></div>
-        </article>
-        <article class="work">
-          <div class="ph"><img src="assets/a21.jpg" alt="إنفوجرافيك: مستوى العين Eye Level في التصوير" loading="lazy"></div>
-          <div class="body"><h3>Eye Level</h3><p>مستوى عينك هو أول قرار في الكادر.</p><a class="watch" href="https://www.instagram.com/p/18128464129932352/" target="_blank" rel="noopener">شاهد البوست على إنستجرام ←</a></div>
-        </article>
-        <article class="work">
-          <div class="ph"><img src="assets/a22.jpg" alt="إنفوجرافيك: أحجام اللقطات السينمائية" loading="lazy"></div>
-          <div class="body"><h3>أحجام اللقطات</h3><p>كل حجم لقطة بيحرّك إحساس مختلف عند اللي بيتفرج.</p><a class="watch" href="https://www.instagram.com/p/18128464129932352/" target="_blank" rel="noopener">شاهد البوست على إنستجرام ←</a></div>
-        </article>
-        <article class="work">
-          <div class="ph"><img src="assets/a23.jpg" alt="إنفوجرافيك: زوايا الكاميرا السينمائية" loading="lazy"></div>
-          <div class="body"><h3>زوايا الكاميرا</h3><p>الزاوية بتغيّر المعنى: من فوق ضعف، ومن تحت هيبة.</p><a class="watch" href="https://www.instagram.com/p/18128464129932352/" target="_blank" rel="noopener">شاهد البوست على إنستجرام ←</a></div>
-        </article>
-        <article class="work">
-          <div class="ph"><img src="assets/a24.jpg" alt="إنفوجرافيك: التكوين السينمائي" loading="lazy"></div>
-          <div class="body"><h3>التكوين السينمائي</h3><p>التكوين هو اللي بيخلّي الكادر يتحكي مش يتصوّر بس.</p><a class="watch" href="https://www.instagram.com/p/18128464129932352/" target="_blank" rel="noopener">شاهد البوست على إنستجرام ←</a></div>
-        </article>
-        <article class="work">
-          <div class="ph"><img src="assets/a25.jpg" alt="إنفوجرافيك: عقدة الألوان في تدرج الألوان" loading="lazy"></div>
-          <div class="body"><h3>عقدة الألوان</h3><p>اللون هو مزاج الفيلم: تيل وبرتقالي، تحبّب، وألوان مكتومة.</p><a class="watch" href="https://www.instagram.com/p/18128464129932352/" target="_blank" rel="noopener">شاهد البوست على إنستجرام ←</a></div>
-        </article>
-        <article class="work">
-          <div class="ph"><img src="assets/a26.jpg" alt="إنفوجرافيك: الإضاءة المتقدمة في السينما" loading="lazy"></div>
-          <div class="body"><h3>الإضاءة المتقدمة</h3><p>كياروسكورو وريمبراندت ونيون نوار — إضاءة تانية خالص.</p><a class="watch" href="https://www.instagram.com/p/18128464129932352/" target="_blank" rel="noopener">شاهد البوست على إنستجرام ←</a></div>
-        </article>
-        <article class="work">
-          <div class="ph"><img src="assets/a27.jpg" alt="إنفوجرافيك: العدسات والتركيز وعمق الميدان" loading="lazy"></div>
-          <div class="body"><h3>العدسات والتركيز</h3><p>العدسة بتختار إيه اللي يتشاف وإيه اللي يختفي.</p><a class="watch" href="https://www.instagram.com/p/18128464129932352/" target="_blank" rel="noopener">شاهد البوست على إنستجرام ←</a></div>
-        </article>
+      <div class="tips">
+        <a class="tip" href="https://www.instagram.com/p/18128464129932352/" target="_blank" rel="noopener">
+          <span class="ph"><img src="assets/a32.webp" alt="كارت نصايح سينمائية: 5 أنواع من الإضاءة — كريم عاطف حاملًا كاميرا سينمائية" loading="lazy"></span>
+          <h3>5 أنواع من الإضاءة <span class="arr" aria-hidden="true">←</span></h3>
+        </a>
+        <a class="tip" href="https://www.instagram.com/p/18128464129932352/" target="_blank" rel="noopener">
+          <span class="ph"><img src="assets/a33.webp" alt="كارت نصايح سينمائية: شرح مستوى العين Eye Level في التصوير" loading="lazy"></span>
+          <h3><span dir="ltr">Eye Level</span> <span class="arr" aria-hidden="true">←</span></h3>
+        </a>
+        <a class="tip" href="https://www.instagram.com/p/18128464129932352/" target="_blank" rel="noopener">
+          <span class="ph"><img src="assets/a34.webp" alt="كارت نصايح سينمائية: شرح أحجام اللقطات من الواسعة للقريبة جدًا" loading="lazy"></span>
+          <h3>أحجام اللقطات <span class="arr" aria-hidden="true">←</span></h3>
+        </a>
+        <a class="tip" href="https://www.instagram.com/p/18128464129932352/" target="_blank" rel="noopener">
+          <span class="ph"><img src="assets/a35.webp" alt="كارت نصايح سينمائية: شرح زوايا الكاميرا المختلفة" loading="lazy"></span>
+          <h3>زوايا الكاميرا <span class="arr" aria-hidden="true">←</span></h3>
+        </a>
+        <a class="tip" href="https://www.instagram.com/p/18128464129932352/" target="_blank" rel="noopener">
+          <span class="ph"><img src="assets/a36.webp" alt="كارت نصايح سينمائية: شرح التكوين السينمائي داخل الكادر" loading="lazy"></span>
+          <h3>التكوين السينمائي <span class="arr" aria-hidden="true">←</span></h3>
+        </a>
+        <a class="tip" href="https://www.instagram.com/p/18128464129932352/" target="_blank" rel="noopener">
+          <span class="ph"><img src="assets/a37.webp" alt="كارت نصايح سينمائية: شرح عقدة الألوان وتدرّج الألوان السينمائي" loading="lazy"></span>
+          <h3>عقدة الألوان <span class="arr" aria-hidden="true">←</span></h3>
+        </a>
+        <a class="tip" href="https://www.instagram.com/p/18128464129932352/" target="_blank" rel="noopener">
+          <span class="ph"><img src="assets/a38.webp" alt="كارت نصايح سينمائية: شرح الإضاءة المتقدمة وتوزيعها في المشهد" loading="lazy"></span>
+          <h3>الإضاءة المتقدمة <span class="arr" aria-hidden="true">←</span></h3>
+        </a>
+        <a class="tip" href="https://www.instagram.com/p/18128464129932352/" target="_blank" rel="noopener">
+          <span class="ph"><img src="assets/a39.webp" alt="كارت نصايح سينمائية: شرح العدسات والتركيز وعمق الميدان" loading="lazy"></span>
+          <h3>العدسات والتركيز <span class="arr" aria-hidden="true">←</span></h3>
+        </a>
+      </div>
+      <div class="tips-cta">
+        <a class="btn btn-gold" href="https://www.instagram.com/p/18128464129932352/" target="_blank" rel="noopener">شوف الكاروسيل على إنستجرام</a>
       </div>
     </div>
   </section>
@@ -443,7 +468,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 90px;color:var(--faint);f
           <div class="ba" id="baBox" style="--p:50%">
             <video autoplay muted loop playsinline preload="auto" poster="assets/a16.webp" aria-label="فيديو إعلان BLACK REDUJA الحقيقي بعد الشغل: زجاجة العطر في مشهد سينمائي بخطوط نور حمراء ودخان وإضاءة درامية"><source src="assets/a17.mp4" type="video/mp4"></video>
             <div class="ba-before-wrap" aria-hidden="true">
-              <img data-blob="12a6f272cc91" src="assets/a18.webp" alt="">
+              <img src="assets/a18.webp" alt="">
             </div>
             <span class="ba-tag before">قبل · صورة موبايل</span>
             <span class="ba-tag after">بعد · فيديو AI</span>
@@ -575,7 +600,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 90px;color:var(--faint);f
   <!-- ABOUT -->
   <section id="about" class="alt">
     <div class="wrap about">
-      <img data-blob="7c7cafaea788" src="assets/a19.jpg" alt="كريم عاطف في استوديو الإخراج الافتراضي الخاص به" loading="lazy">
+      <img src="assets/a19.jpg" alt="كريم عاطف في استوديو الإخراج الافتراضي الخاص به" loading="lazy">
       <div>
         <div class="sec-head" style="margin-bottom:0">
           <h2>ليه فيديو <span class="gold">بالذكاء الاصطناعي؟</span></h2>
@@ -606,11 +631,11 @@ footer{border-top:1px solid var(--line);padding:28px 0 90px;color:var(--faint);f
         <a class="btn btn-gold" href="https://www.figma.com/design/xQcz5WH1jq7pYD0dZuZm7N" target="_blank" rel="noopener">افتح ملف Figma ←</a>
       </div>
       <div class="gallery" id="heroGallery" role="group" aria-label="معرض صور الهيرو من كانافا">
-        <button class="gitem" type="button" data-hero="assets/a2.webp" data-alt="كريم عاطف بجاكيت تركوازي يشير نحو الكاميرا" aria-pressed="false"><img data-dup="c61fa8ab08db" src="assets/a5.gif" alt="كريم عاطف بجاكيت تركوازي يشير نحو الكاميرا" loading="lazy"><span class="cap">١ · تركوازي <em class="state">استخدمها</em></span></button>
-        <button class="gitem" type="button" data-hero="assets/a3.webp" data-alt="كريم عاطف ببليزر مرجاني وقميص أصفر يحمل كاميرا في شارع ملوّن" aria-pressed="false"><img data-dup="6088c5ea570d" src="assets/a5.gif" alt="كريم عاطف ببليزر مرجاني وقميص أصفر يحمل كاميرا في شارع ملوّن" loading="lazy"><span class="cap">٢ · مرجاني <em class="state">استخدمها</em></span></button>
-        <button class="gitem" type="button" data-hero="assets/a4.webp" data-alt="كريم عاطف ببدلة زرقاء وقميص وردي فاتحًا ذراعيه" aria-pressed="false"><img data-dup="dcbaf2373446" src="assets/a5.gif" alt="كريم عاطف ببدلة زرقاء وقميص وردي فاتحًا ذراعيه" loading="lazy"><span class="cap">٣ · أزرق <em class="state">استخدمها</em></span></button>
-        <button class="gitem" type="button" data-hero="assets/a1.webp" data-alt="كريم عاطف ببليزر كريمي وقميص أخضر زمردي واقفًا بذراعين متقاطعتين على روف وقت الغروب" aria-pressed="true"><img data-dup="0382963ff89f" src="assets/a5.gif" alt="كريم عاطف ببليزر كريمي وقميص أخضر زمردي على روف وقت الغروب" loading="lazy"><span class="cap">٤ · كريمي <em class="state">في الهيرو الآن</em></span></button>
-        <button class="gitem" type="button" data-hero="assets/a6.webp" data-alt="كريم عاطف بهودي موف ومعطف جملي في ستوديو بودكاست" aria-pressed="false"><img data-dup="f9af3bc31733" src="assets/a5.gif" alt="كريم عاطف بهودي موف ومعطف جملي في ستوديو بودكاست" loading="lazy"><span class="cap">٥ · موف <em class="state">استخدمها</em></span></button>
+        <button class="gitem" type="button" data-hero="assets/a2.webp" data-alt="كريم عاطف بجاكيت تركوازي يشير نحو الكاميرا" aria-pressed="false"><img src="assets/a2.webp" alt="كريم عاطف بجاكيت تركوازي يشير نحو الكاميرا" loading="lazy"><span class="cap">١ · تركوازي <em class="state">استخدمها</em></span></button>
+        <button class="gitem" type="button" data-hero="assets/a3.webp" data-alt="كريم عاطف ببليزر مرجاني وقميص أصفر يحمل كاميرا في شارع ملوّن" aria-pressed="false"><img src="assets/a3.webp" alt="كريم عاطف ببليزر مرجاني وقميص أصفر يحمل كاميرا في شارع ملوّن" loading="lazy"><span class="cap">٢ · مرجاني <em class="state">استخدمها</em></span></button>
+        <button class="gitem" type="button" data-hero="assets/a4.webp" data-alt="كريم عاطف ببدلة زرقاء وقميص وردي فاتحًا ذراعيه" aria-pressed="false"><img src="assets/a4.webp" alt="كريم عاطف ببدلة زرقاء وقميص وردي فاتحًا ذراعيه" loading="lazy"><span class="cap">٣ · أزرق <em class="state">استخدمها</em></span></button>
+        <button class="gitem" type="button" data-hero="assets/a1.webp" data-alt="كريم عاطف ببليزر كريمي وقميص أخضر زمردي واقفًا بذراعين متقاطعتين على روف وقت الغروب" aria-pressed="true"><img src="assets/a1.webp" alt="كريم عاطف ببليزر كريمي وقميص أخضر زمردي على روف وقت الغروب" loading="lazy"><span class="cap">٤ · كريمي <em class="state">في الهيرو الآن</em></span></button>
+        <button class="gitem" type="button" data-hero="assets/a6.webp" data-alt="كريم عاطف بهودي موف ومعطف جملي في ستوديو بودكاست" aria-pressed="false"><img src="assets/a6.webp" alt="كريم عاطف بهودي موف ومعطف جملي في ستوديو بودكاست" loading="lazy"><span class="cap">٥ · موف <em class="state">استخدمها</em></span></button>
       </div>
     </div>
   </section>
@@ -837,7 +862,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 90px;color:var(--faint);f
 })();
 </script>
 <script>
-/* Hero image switcher: thumbnails under the hero + Canva gallery */
+/* Hero image switcher: Canva gallery in the design section */
 (function(){
   var heroImg = document.getElementById('heroImg');
   var switchers = document.querySelectorAll('[data-hero]');
@@ -921,7 +946,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 90px;color:var(--faint);f
 /* Asset loader: images/video live as base64 text files (assets/aN.b64) so the
    site can be hosted from git; they are decoded to blob URLs on load. */
 (function(){
-  var MIME = {"a1": "image/webp", "a2": "image/webp", "a3": "image/webp", "a4": "image/webp", "a5": "image/gif", "a6": "image/webp", "a7": "image/jpeg", "a8": "image/jpeg", "a9": "image/jpeg", "a10": "image/jpeg", "a11": "image/jpeg", "a12": "image/jpeg", "a13": "image/jpeg", "a14": "image/jpeg", "a15": "image/jpeg", "a16": "image/webp", "a17": "video/mp4", "a18": "image/webp", "a19": "image/jpeg", "a20": "image/jpeg", "a21": "image/jpeg", "a22": "image/jpeg", "a23": "image/jpeg", "a24": "image/jpeg", "a25": "image/jpeg", "a26": "image/jpeg", "a27": "image/jpeg", "a28": "image/jpeg", "a29": "image/jpeg"};
+  var MIME = {"a1": "image/webp", "a2": "image/webp", "a3": "image/webp", "a4": "image/webp", "a5": "image/gif", "a6": "image/webp", "a7": "image/jpeg", "a8": "image/jpeg", "a9": "image/jpeg", "a10": "image/jpeg", "a11": "image/jpeg", "a12": "image/jpeg", "a13": "image/jpeg", "a14": "image/jpeg", "a15": "image/jpeg", "a16": "image/webp", "a17": "video/mp4", "a18": "image/webp", "a19": "image/jpeg", "a20": "image/jpeg", "a21": "image/jpeg", "a22": "image/jpeg", "a23": "image/jpeg", "a24": "image/jpeg", "a25": "image/jpeg", "a26": "image/jpeg", "a27": "image/jpeg", "a28": "image/jpeg", "a29": "image/jpeg", "a30": "image/jpeg", "a31": "image/jpeg", "a32": "image/webp", "a33": "image/webp", "a34": "image/webp", "a35": "image/webp", "a36": "image/webp", "a37": "image/webp", "a38": "image/webp", "a39": "image/webp"};
   var names = Object.keys(MIME);
   var urls = {};
   var left = names.length;
