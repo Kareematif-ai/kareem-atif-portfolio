@@ -3,29 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark light">
+<meta name="color-scheme" content="light">
 <meta name="description" content="كريم عاطف — مخرج فيديو بالذكاء الاصطناعي. إعلانات سينمائية وقصص بصرية لمنتجك أو خدمتك.">
 <link rel="icon" href="data:,">
 <title>كريم عاطف | مخرج فيديو بالذكاء الاصطناعي</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0B0F14; --bg2:#10161D; --card:#141C24; --card2:#18222C;
-  --ink:#F2EFE9; --muted:#B9C0C7; --faint:#8A95A0;
-  --gold:#C9A227; --gold2:#E8C766; --teal:#0FB5A6; --teal-d:#0A7C73;
-  --line:rgba(255,255,255,.09);
+  color-scheme:light;
+  --bg:#FAF7F2; --bg2:#FFFFFF; --card:#FFFFFF; --card2:#FBF8F1;
+  --ink:#1A1A1A; --muted:#5A564E; --faint:#8A8578;
+  --green:#0F3D3E; --green-d:#0A2E2F; --green-soft:#E4EFEA;
+  --gold:#C9A227; --gold2:#8A6D14; --gold-soft:#F3EAD3;
+  --teal:#0F3D3E; --teal-d:#0A2E2F;
+  --line:#E5DDCF;
   --wa:#25D366;
   --radius:18px;
-}
-@media (prefers-color-scheme: light){
-  :root{ --bg:#F6F3EC; --bg2:#EFEAE0; --card:#FFFFFF; --card2:#FBF8F1; --ink:#141A20; --muted:#4A5560; --faint:#6B7680; --line:rgba(20,26,32,.12); }
+  --shadow:0 6px 24px rgba(26,26,26,.07);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Tajawal",system-ui,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
-h1,h2,h3,.display{font-family:"Cairo",sans-serif;line-height:1.35;margin:0}
+h1,h2,h3,.display{font-family:"Tajawal",sans-serif;line-height:1.35;margin:0}
 img{max-width:100%;display:block}
 a{color:inherit}
 .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
@@ -34,35 +35,35 @@ button,[role="button"],a.btn,a.chipbtn{min-height:44px}
 /* Nav */
 header{position:sticky;top:0;z-index:50;background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0}
-.brand{font-family:"Cairo";font-weight:900;font-size:1.15rem;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand{font-family:"Tajawal";font-weight:900;font-size:1.15rem;text-decoration:none;display:flex;align-items:center;gap:10px}
 .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(201,162,39,.18)}
 .brand small{display:block;font-family:"Tajawal";font-weight:500;font-size:.72rem;color:var(--faint);line-height:1.2}
 .navlinks{display:flex;gap:4px;align-items:center}
-.navlinks a{text-decoration:none;padding:10px 12px;border-radius:10px;font-weight:700;font-size:.95rem;color:var(--muted)}
-.navlinks a:hover{color:var(--ink);background:var(--card)}
+.navlinks a{text-decoration:none;padding:10px 12px;border-radius:10px;font-weight:700;font-size:.95rem;color:var(--green)}
+.navlinks a:hover{color:var(--green-d);background:var(--green-soft)}
 @media(max-width:720px){.navlinks a:not(.btn){display:none}}
 
 /* Buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;font-family:"Cairo";font-weight:800;border-radius:12px;padding:12px 22px;font-size:1rem;border:1px solid transparent;cursor:pointer;transition:transform .15s ease, box-shadow .15s ease}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;font-family:"Tajawal";font-weight:800;border-radius:12px;padding:12px 22px;font-size:1rem;border:1px solid transparent;cursor:pointer;transition:transform .15s ease, box-shadow .15s ease}
 .btn:active{transform:scale(.98)}
 .btn-wa{background:var(--wa);color:#06281A;box-shadow:0 8px 24px rgba(37,211,102,.25)}
 .btn-wa:hover{box-shadow:0 10px 30px rgba(37,211,102,.38)}
-.btn-gold{background:var(--gold);color:#1D1703}
-.btn-yt{background:#07332B;color:var(--gold2);border-color:rgba(201,162,39,.55);box-shadow:0 8px 24px rgba(7,51,43,.35)}
-.btn-yt:hover{box-shadow:0 10px 30px rgba(201,162,39,.35);border-color:var(--gold)}
-.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
-.btn-ghost:hover{border-color:var(--gold);color:var(--gold2)}
+.btn-gold{background:var(--gold);color:#1A1A1A}
+.btn-yt{background:var(--green-d);color:#E8C766;border-color:rgba(201,162,39,.55);box-shadow:0 8px 24px rgba(10,46,47,.28)}
+.btn-yt:hover{box-shadow:0 10px 30px rgba(10,46,47,.4);border-color:var(--gold)}
+.btn-ghost{background:#FFFFFF;color:var(--green);border-color:var(--green)}
+.btn-ghost:hover{background:var(--green-soft);color:var(--green-d);border-color:var(--green-d)}
 .btn svg{width:20px;height:20px;flex:none}
 
 /* Hero */
-.hero{padding:52px 0 30px;background:radial-gradient(900px 480px at 85% -10%, rgba(15,181,166,.14), transparent 60%),radial-gradient(700px 420px at 8% 0%, rgba(201,162,39,.12), transparent 55%)}
+.hero{padding:52px 0 30px;background:radial-gradient(900px 480px at 85% -10%, rgba(15,61,62,.09), transparent 60%),radial-gradient(700px 420px at 8% 0%, rgba(201,162,39,.16), transparent 55%)}
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
 @media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
 .kicker{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:700;font-size:.85rem;color:var(--gold2)}
 .kicker i{width:7px;height:7px;border-radius:50%;background:var(--teal);display:inline-block}
-.hero h1{font-size:clamp(2rem,5.2vw,3.4rem);font-weight:900;margin:18px 0 6px}
+.hero h1{font-size:clamp(2.5rem,6vw,4.1rem);font-weight:900;margin:18px 0 6px;color:var(--green-d)}
 .hero h1 .gold{color:var(--gold)}
-.hero .en{font-family:"Cairo";font-weight:700;color:var(--teal);font-size:clamp(1rem,2.4vw,1.3rem);letter-spacing:.4px;direction:ltr;text-align:right}
+.hero .en{font-family:"Tajawal";font-weight:700;color:var(--teal);font-size:clamp(1rem,2.4vw,1.3rem);letter-spacing:.4px;direction:ltr;text-align:right}
 .hero p.lead{font-size:1.13rem;color:var(--muted);margin:14px 0 24px;max-width:34rem}
 .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
 .hero-photo{position:relative}
@@ -80,11 +81,11 @@ section{padding:56px 0}
 .sec-head h2{font-size:clamp(1.55rem,3.6vw,2.2rem);font-weight:900}
 .sec-head h2 .gold{color:var(--gold)}
 .sec-head p{color:var(--muted);margin:8px 0 0;font-size:1.05rem}
-.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.alt{background:var(--bg2);border-top:1px solid var(--gold);border-bottom:1px solid var(--gold)}
 
 /* Filters + Works */
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
-.chipbtn{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:9px 18px;font-family:"Cairo";font-weight:800;font-size:.92rem;cursor:pointer}
+.chipbtn{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:9px 18px;font-family:"Tajawal";font-weight:800;font-size:.92rem;cursor:pointer}
 .chipbtn[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#1D1703}
 .works{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 @media(max-width:980px){.works{grid-template-columns:repeat(3,1fr)}}
@@ -100,7 +101,7 @@ section{padding:56px 0}
 .work .body{padding:14px 15px 16px;display:flex;flex-direction:column;gap:5px;flex:1}
 .work h3{font-size:1.02rem;font-weight:800}
 .work p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.65;flex:1}
-.work a.watch{margin-top:10px;text-decoration:none;font-weight:800;font-family:"Cairo";font-size:.9rem;color:var(--teal);display:inline-flex;align-items:center;gap:6px;min-height:36px}
+.work a.watch{margin-top:10px;text-decoration:none;font-weight:800;font-family:"Tajawal";font-size:.9rem;color:var(--teal);display:inline-flex;align-items:center;gap:6px;min-height:36px}
 .work a.watch:hover{color:var(--gold2)}
 
 /* Tips */
@@ -116,7 +117,7 @@ section{padding:56px 0}
 .tips-cta{text-align:center;margin-top:28px}
 @media (prefers-reduced-motion: no-preference){
   .tip{transition:border-color .2s ease}
-  .tip:hover{border-color:color-mix(in srgb, var(--gold) 45%, var(--line))}
+  .tip:hover{border-color:var(--gold)}
 }
 
 /* Services */
@@ -134,7 +135,7 @@ section{padding:56px 0}
 @media(max-width:980px){.steps{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){.steps{grid-template-columns:1fr}}
 .step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px}
-.step .num{font-family:"Cairo";font-weight:900;font-size:2rem;color:transparent;-webkit-text-stroke:1.5px var(--gold);line-height:1;margin-bottom:10px}
+.step .num{font-family:"Tajawal";font-weight:900;font-size:2rem;color:transparent;-webkit-text-stroke:1.5px var(--gold);line-height:1;margin-bottom:10px}
 .step h3{font-size:1.05rem;font-weight:800;margin-bottom:5px}
 .step p{margin:0;color:var(--muted);font-size:.94rem}
 
@@ -154,9 +155,9 @@ section{padding:56px 0}
 .ba:focus-within{outline:2px solid var(--gold);outline-offset:3px}
 .ba img,.ba video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .ba-before-wrap{position:absolute;inset:0;clip-path:inset(0 0 0 calc(100% - var(--p,50%)))}
-.ba-tag{position:absolute;top:12px;z-index:3;background:rgba(8,12,16,.78);color:#F2EFE9;border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px);border-radius:999px;padding:6px 13px;font-weight:800;font-size:.82rem;font-family:"Cairo"}
+.ba-tag{position:absolute;top:12px;z-index:3;background:rgba(8,12,16,.78);color:#F2EFE9;border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px);border-radius:999px;padding:6px 13px;font-weight:800;font-size:.82rem;font-family:"Tajawal"}
 .ba-tag.before{inset-inline-start:12px}
-.ba-tag.after{inset-inline-end:12px;color:var(--gold2)}
+.ba-tag.after{inset-inline-end:12px;color:#E8C766}
 .ba-handle{position:absolute;top:0;bottom:0;left:calc(100% - var(--p,50%));width:3px;background:var(--gold);transform:translateX(-50%);z-index:4;pointer-events:none;box-shadow:0 0 14px rgba(0,0,0,.45)}
 .ba-knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:var(--gold);color:#1D1703;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.4)}
 .ba-knob svg{width:24px;height:24px}
@@ -174,20 +175,19 @@ section{padding:56px 0}
 .gen-fields{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:14px}
 @media(max-width:900px){.gen-fields{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.gen-fields{grid-template-columns:1fr}}
-.gen label{display:grid;gap:7px;font-family:"Cairo";font-weight:800;font-size:.92rem}
+.gen label{display:grid;gap:7px;font-family:"Tajawal";font-weight:800;font-size:.92rem}
 .gen input,.gen select{font-family:"Tajawal";font-size:1rem;font-weight:500;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
 .gen input:focus,.gen select:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:transparent}
 .gen-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
 .gen-note{color:var(--faint);font-size:.9rem;margin:0}
 .examples{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px;color:var(--faint);font-size:.9rem;font-weight:700}
-.examples button{border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:999px;padding:7px 14px;font-family:"Cairo";font-weight:700;font-size:.88rem;cursor:pointer;min-height:38px}
+.examples button{border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:999px;padding:7px 14px;font-family:"Tajawal";font-weight:700;font-size:.88rem;cursor:pointer;min-height:38px}
 .examples button:hover{border-color:var(--gold);color:var(--gold2)}
-.gen-error{color:#e0655f;font-weight:700;margin:14px 0 0}
-@media (prefers-color-scheme: light){.gen-error{color:#B3372F}}
+.gen-error{color:#B3372F;font-weight:700;margin:14px 0 0}
 .ideas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
 @media(max-width:900px){.ideas-grid{grid-template-columns:1fr}}
 .idea{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:9px}
-.idea .num{display:inline-flex;align-items:center;gap:8px;font-family:"Cairo";font-weight:900;color:var(--gold);font-size:.85rem}
+.idea .num{display:inline-flex;align-items:center;gap:8px;font-family:"Tajawal";font-weight:900;color:var(--gold);font-size:.85rem}
 .idea h3{font-size:1.12rem;font-weight:800}
 .idea p{margin:0;color:var(--muted);font-size:.95rem}
 .idea p b{color:var(--ink)}
@@ -199,7 +199,7 @@ section{padding:56px 0}
 .podcast{background:linear-gradient(120deg, color-mix(in srgb, var(--teal) 16%, var(--card)), var(--card));border:1px solid var(--line);border-radius:22px;padding:26px 24px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:space-between}
 .podcast h3{font-size:1.35rem;font-weight:900}
 .podcast p{margin:4px 0 0;color:var(--muted)}
-.podcast .soon{background:var(--gold);color:#1D1703;font-family:"Cairo";font-weight:900;border-radius:999px;padding:9px 18px;font-size:.92rem;white-space:nowrap}
+.podcast .soon{background:var(--gold);color:#1D1703;font-family:"Tajawal";font-weight:900;border-radius:999px;padding:9px 18px;font-size:.92rem;white-space:nowrap}
 
 /* Final CTA */
 .final{text-align:center;max-width:40rem;margin:0 auto}
@@ -207,7 +207,7 @@ section{padding:56px 0}
 .final p{color:var(--muted);font-size:1.08rem;margin:12px 0 26px}
 .final .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 
-footer{border-top:1px solid var(--line);padding:28px 0 90px;color:var(--faint);font-size:.92rem}
+footer{border-top:1px solid var(--gold);padding:28px 0 90px;color:var(--faint);font-size:.92rem}
 .foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
 .foot a{font-weight:700;text-decoration:none;padding:8px 4px}
 .foot a:hover{color:var(--gold2)}
@@ -223,7 +223,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 90px;color:var(--faint);f
 @media(max-width:520px){.gallery{grid-template-columns:repeat(2,1fr)}}
 .gitem{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-align:right;padding:0;cursor:pointer;font-family:inherit;color:var(--ink)}
 .gitem img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:top}
-.gitem .cap{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:10px 12px;font-family:"Cairo";font-weight:800;font-size:.88rem}
+.gitem .cap{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:10px 12px;font-family:"Tajawal";font-weight:800;font-size:.88rem}
 .gitem .state{color:var(--faint);font-size:.75rem;font-weight:700;font-style:normal;white-space:nowrap}
 .gitem[aria-pressed="true"]{border-color:var(--gold)}
 .gitem[aria-pressed="true"] .state{color:var(--gold)}
@@ -240,9 +240,51 @@ footer{border-top:1px solid var(--line);padding:28px 0 90px;color:var(--faint);f
 .fab{position:fixed;bottom:18px;inset-inline-start:18px;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 28px rgba(0,0,0,.35);text-decoration:none}
 .fab svg{width:30px;height:30px;color:#06281A}
 @media (prefers-reduced-motion: no-preference){
-  .work,.svc,.step{transition:border-color .2s ease}
-  .work:hover,.svc:hover,.step:hover{border-color:color-mix(in srgb, var(--gold) 45%, var(--line))}
+  .work,.svc,.step,.idea,.gitem,.figma-card{transition:border-color .2s ease}
+  .work:hover,.svc:hover,.step:hover,.idea:hover,.gitem:hover,.figma-card:hover{border-color:var(--gold)}
 }
+
+/* Light-luxury card shadows */
+.work,.tip,.svc,.step,.idea,.gen,.figma-card,.gitem,.podcast{box-shadow:var(--shadow)}
+
+/* Works section stays dark so the video covers shine */
+#works{background:#0A0A12;color:#FFFFFF;--bg:#0A0A12;--bg2:#0A0A12;--card:#15151F;--card2:#1B1B28;--ink:#FFFFFF;--muted:#C4C4CF;--faint:#9C9CA9;--line:rgba(255,255,255,.13);--teal:#2FBFAE;--gold2:#E8C766;--shadow:0 8px 28px rgba(0,0,0,.45)}
+#works .gen input,#works .gen select{background:#0A0A12}
+.work{cursor:pointer}
+
+/* Testimonials */
+.quote-card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:38px 30px 34px;text-align:center;max-width:46rem;margin:0 auto}
+.quote-mark{display:block;color:var(--gold);font-size:2.8rem;font-weight:900;line-height:.6;margin-bottom:16px}
+.quote-card blockquote{font-weight:800;font-size:clamp(1.6rem,4vw,2.3rem);color:var(--green);margin:0;line-height:1.5}
+.quote-card figcaption{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.quote-card figcaption b{display:block;font-size:1.12rem;color:var(--ink)}
+.quote-card figcaption span{color:var(--faint);font-weight:700;font-size:.95rem}
+.clients{margin:26px auto 0;max-width:46rem;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 14px;color:var(--muted);font-weight:700;font-size:.98rem;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:15px 10px}
+.clients i{width:6px;height:6px;border-radius:50%;background:var(--gold);flex:none}
+
+/* FAQ accordion */
+.faq{max-width:46rem;margin:0 auto;display:grid;gap:12px}
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;background:none;border:0;padding:18px 20px;font-family:"Tajawal";font-weight:800;font-size:1.05rem;color:var(--green);cursor:pointer;text-align:right;min-height:56px}
+.faq-q .chev{color:var(--gold);flex:none;display:grid;place-items:center;transition:transform .25s ease}
+.faq-q .chev svg{width:20px;height:20px}
+.faq-item.open .faq-q .chev{transform:rotate(180deg)}
+.faq-a{display:none;padding:0 20px 19px;color:var(--muted)}
+.faq-item.open .faq-a{display:block}
+.faq-a p{margin:0}
+
+/* Work video modal */
+.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.modal-backdrop{position:absolute;inset:0;background:rgba(10,10,18,.74)}
+.modal-box{position:relative;background:#FFFFFF;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.35);max-width:500px;width:100%;max-height:92vh;overflow:auto;padding:22px}
+.modal-box h3{font-size:1.25rem;font-weight:800;color:var(--green);margin:0 0 14px;padding-inline-end:46px}
+.modal-close{position:absolute;top:12px;inset-inline-end:12px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#FFFFFF;color:var(--ink);font-size:1.35rem;cursor:pointer;display:grid;place-items:center;line-height:1;z-index:2}
+.modal-close:hover{border-color:var(--gold);color:var(--gold2)}
+.modal-body img.cover{width:100%;border-radius:12px}
+.modal-body .instagram-media{margin:0 auto !important}
+.modal-link{margin-top:16px;width:100%}
+body.modal-open{overflow:hidden}
 </style>
 </head>
 <body>
@@ -280,7 +322,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 90px;color:var(--faint);f
             كلمني واتساب
           </a>
           <a class="btn btn-yt" href="https://www.youtube.com/@KareemAtifAI" target="_blank" rel="noopener" aria-label="قناة كريم عاطف على يوتيوب">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.85-.5-5.7a2.94 2.94 0 0 0-2.06-2.06C18.6 4 12 4 12 4s-6.6 0-8.44.24A2.94 2.94 0 0 0 1.5 6.3C1 8.15 1 12 1 12s0 3.85.5 5.7a2.94 2.94 0 0 0 2.06 2.06C5.4 20 12 20 12 20s6.6 0 8.44-.24A2.94 2.94 0 0 0 22.5 17.7C23 15.85 23 12 23 12Z"/><path fill="#07332B" d="m10 15.57 5.5-3.57L10 8.43v7.14Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.85-.5-5.7a2.94 2.94 0 0 0-2.06-2.06C18.6 4 12 4 12 4s-6.6 0-8.44.24A2.94 2.94 0 0 0 1.5 6.3C1 8.15 1 12 1 12s0 3.85.5 5.7a2.94 2.94 0 0 0 2.06 2.06C5.4 20 12 20 12 20s6.6 0 8.44-.24A2.94 2.94 0 0 0 22.5 17.7C23 15.85 23 12 23 12Z"/><path fill="#0A2E2F" d="m10 15.57 5.5-3.57L10 8.43v7.14Z"/></svg>
             قناتي على يوتيوب
           </a>
           <a class="btn btn-ghost" href="#works">شاهد أعمالي ↓</a>
@@ -291,7 +333,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 90px;color:var(--faint);f
       </div>
       <div class="hero-photo">
         <div class="hero-frame">
-          <img id="heroImg" src="assets/a1.webp" alt="كريم عاطف ببليزر كريمي وقميص أخضر زمردي واقفًا بذراعين متقاطعتين على روف وقت الغروب">
+          <img id="heroImg" src="assets/a42.webp" alt="كريم عاطف ببليزر كريمي وقميص أخضر زمردي واقفًا بذراعين متقاطعتين على روف وقت الغروب">
           <div class="hero-badge"><span>🎬 إخراج بالذكاء الاصطناعي</span><span dir="ltr">@kareematif.ai</span></div>
         </div>
       </div>
@@ -369,12 +411,12 @@ footer{border-top:1px solid var(--line);padding:28px 0 90px;color:var(--faint);f
         </article>
 
         <article class="work" data-cat="ad">
-          <div class="ph"><img src="assets/a40.jpg" alt="عمّال صغيرون بخوذ حمرا بيصبّوا الكراميل على كيك شوكولاتة وعلبة سُكّر حمرا في الخلفية في إعلان سُكّر سويت" loading="lazy"><span class="cat">إعلان حلويات</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
+          <div class="ph"><img src="assets/a40.jpg" alt="عمّال صغيرون بخوذ حمراء يصبّون الكراميل على كيك شوكولاتة وعلبة سُكّر حمراء ظاهرة في إعلان سُكّر سويت" loading="lazy"><span class="cat">إعلان حلويات</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
           <div class="body"><h3>سُكّر سويت | إعلان كارتون 3D</h3><p>الحلوى دي مش بتتعمل.. دي بتتبني — عمّال صغيرين بخوذ حمرا بيصبّوا الكراميل زي الخرسانة، وبينقلوا البندق، وبيبنوا كل طبقة في الحلوى بإيدهم، وبعدين الكاميرا بتنزل على المنتج الحقيقي: كيت كات جيلاتو. سابقة أعمال لبراند حلويات سُكّر في الكويت — فرعهم في جابر العلي، والتوصيل لكل مناطق الكويت.</p><a class="watch" href="https://www.instagram.com/p/18115431638336347/" target="_blank" rel="noopener">شاهد على إنستجرام ←</a></div>
         </article>
 
         <article class="work" data-cat="ad">
-          <div class="ph"><img src="assets/a41.jpg" alt="بنت صغيرة مبتسمة على تراس كافيه على النيل وقت الغروب في إعلان توليب كافيه" loading="lazy"><span class="cat">إعلان كافيه</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
+          <div class="ph"><img src="assets/a41.jpg" alt="بنت صغيرة مبتسمة على تراس توليب كافيه وقت الغروب" loading="lazy"><span class="cat">إعلان كافيه</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
           <div class="body"><h3>توليب كافيه | إعلان سينمائي</h3><p>كافيه على النيل وقت الغروب — الفيديو وصلني تسجيل شاشة، فاشتغلت عليه تنضيف كامل: شلت واجهة الموبايل والإشعارات، وحسّنت الجودة والألوان، وحطيت موسيقى لأن الأصل كان صامت. النتيجة 28 ثانية من تراس على النيل وعيلة بتتغدى، لحد ما اللوجو الدهبي يقفل المشهد.</p><a class="watch" href="https://www.instagram.com/kareematif.ai/" target="_blank" rel="noopener">شاهد على إنستجرام ←</a></div>
         </article>
 
@@ -416,6 +458,28 @@ footer{border-top:1px solid var(--line);padding:28px 0 90px;color:var(--faint);f
         <p class="gen-error" id="awError" hidden></p>
         <p class="added-note" id="awDone" hidden></p>
       </form>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>قالوا <span class="gold">عن شغلي</span></h2>
+      </div>
+      <figure class="quote-card">
+        <span class="quote-mark" aria-hidden="true">❝</span>
+        <blockquote>«الفيديو عجبني جداً»</blockquote>
+        <figcaption><b>د. مصطفى جمال</b><span>دكتور نساء وتوليد</span></figcaption>
+      </figure>
+      <div class="clients" aria-label="عملاء اشتغلت معاهم">
+        <span>حلويات سُكّر</span><i aria-hidden="true"></i>
+        <span>د. مصطفى جمال</span><i aria-hidden="true"></i>
+        <span>توليب كافيه</span><i aria-hidden="true"></i>
+        <span>NINO Chicken</span><i aria-hidden="true"></i>
+        <span>عبودة</span><i aria-hidden="true"></i>
+        <span>TIMELESS Pyramids Tours</span>
+      </div>
     </div>
   </section>
 
@@ -644,7 +708,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 90px;color:var(--faint);f
         <button class="gitem" type="button" data-hero="assets/a2.webp" data-alt="كريم عاطف بجاكيت تركوازي يشير نحو الكاميرا" aria-pressed="false"><img src="assets/a2.webp" alt="كريم عاطف بجاكيت تركوازي يشير نحو الكاميرا" loading="lazy"><span class="cap">١ · تركوازي <em class="state">استخدمها</em></span></button>
         <button class="gitem" type="button" data-hero="assets/a3.webp" data-alt="كريم عاطف ببليزر مرجاني وقميص أصفر يحمل كاميرا في شارع ملوّن" aria-pressed="false"><img src="assets/a3.webp" alt="كريم عاطف ببليزر مرجاني وقميص أصفر يحمل كاميرا في شارع ملوّن" loading="lazy"><span class="cap">٢ · مرجاني <em class="state">استخدمها</em></span></button>
         <button class="gitem" type="button" data-hero="assets/a4.webp" data-alt="كريم عاطف ببدلة زرقاء وقميص وردي فاتحًا ذراعيه" aria-pressed="false"><img src="assets/a4.webp" alt="كريم عاطف ببدلة زرقاء وقميص وردي فاتحًا ذراعيه" loading="lazy"><span class="cap">٣ · أزرق <em class="state">استخدمها</em></span></button>
-        <button class="gitem" type="button" data-hero="assets/a1.webp" data-alt="كريم عاطف ببليزر كريمي وقميص أخضر زمردي واقفًا بذراعين متقاطعتين على روف وقت الغروب" aria-pressed="true"><img src="assets/a1.webp" alt="كريم عاطف ببليزر كريمي وقميص أخضر زمردي على روف وقت الغروب" loading="lazy"><span class="cap">٤ · كريمي <em class="state">في الهيرو الآن</em></span></button>
+        <button class="gitem" type="button" data-hero="assets/a42.webp" data-alt="كريم عاطف ببليزر كريمي وقميص أخضر زمردي واقفًا بذراعين متقاطعتين على روف وقت الغروب" aria-pressed="true"><img src="assets/a1.webp" alt="كريم عاطف ببليزر كريمي وقميص أخضر زمردي على روف وقت الغروب" loading="lazy"><span class="cap">٤ · كريمي <em class="state">في الهيرو الآن</em></span></button>
         <button class="gitem" type="button" data-hero="assets/a6.webp" data-alt="كريم عاطف بهودي موف ومعطف جملي في ستوديو بودكاست" aria-pressed="false"><img src="assets/a6.webp" alt="كريم عاطف بهودي موف ومعطف جملي في ستوديو بودكاست" loading="lazy"><span class="cap">٥ · موف <em class="state">استخدمها</em></span></button>
       </div>
     </div>
@@ -659,6 +723,41 @@ footer{border-top:1px solid var(--line);padding:28px 0 90px;color:var(--faint);f
           <p>أول بودكاست بالذكاء الاصطناعي: كل الإجابات وخلاصات الكورسات عن صناعة الفيديو بالـ AI — الحلقة الأولى قريبًا.</p>
         </div>
         <span class="soon">قريبًا</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="alt">
+    <div class="wrap">
+      <div class="sec-head" style="margin-left:auto;margin-right:auto;text-align:center">
+        <h2>أسئلة <span class="gold">بتتسأل كتير</span></h2>
+      </div>
+      <div class="faq">
+        <div class="faq-item open">
+          <button class="faq-q" type="button" aria-expanded="true">الفيديو هيبان إنه ذكاء اصطناعي؟<span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button>
+          <div class="faq-a"><p>لا، الشغل بيطلع بشكل واقعي وسينمائي: بشتغل على تثبيت ملامح الشخصيات وكل التفاصيل الصغيرة عشان النتيجة تبان طبيعية ومترابطة، ومش باين عليها إنها مولّدة.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">محتاج أصوّر حاجة؟<span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button>
+          <div class="faq-a"><p>لا خالص، مش محتاج تصوّر أي حاجة — لا كاميرا ولا لوكيشن ولا فريق. إنت تبعتلي صور منتجك أو تفاصيل خدمتك، والباقي كله بيتم عندي من الفكرة لحد الفيديو النهائي.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">الفيديو بياخد وقت قد إيه؟<span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button>
+          <div class="faq-a"><p>المدة بتتحدد حسب نوع الفيديو وطوله وتفاصيل الشغل المطلوب فيه، وبنتفق عليها مع بعض بشكل واضح قبل ما نبدأ — فإنت عارف من الأول كل حاجة هتمشي إزاي.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">أقدر أطلب تعديلات؟<span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button>
+          <div class="faq-a"><p>أيوه طبعًا، التعديلات جزء طبيعي من الشغل — وعددها ونطاقها بنتفق عليه مع بعض قبل ما نبدأ، عشان تطلع بالنتيجة اللي في دماغك بالظبط.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">ينفع للإعلانات الممولة؟<span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button>
+          <div class="faq-a"><p>أيوه، الفيديو بيتسلم جاهز للنشر والإعلانات الممولة، بالمقاسات المناسبة لكل منصة وبنهاية تدفع العميل إنه يكلمك.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">أبعتلك إيه عشان نبدأ؟<span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button>
+          <div class="faq-a"><p>ابعتلي على واتساب: اسم منتجك أو خدمتك، وصور ليه لو متاحة، وهدفك من الفيديو — وأنا أرجعلك بفكرة مخصوصة ونبدأ من هناك.</p></div>
+        </div>
       </div>
     </div>
   </section>
@@ -694,6 +793,17 @@ footer{border-top:1px solid var(--line);padding:28px 0 90px;color:var(--faint);f
 <a class="fab" href="https://wa.me/201276277587?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%83%D8%B1%D9%8A%D9%85%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%AA%D9%81%D9%88%D9%84%D9%8A%D9%88%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D9%84%D9%85%D9%86%D8%AA%D8%AC%D9%8A" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب">
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
 </a>
+
+<!-- WORK VIDEO MODAL -->
+<div class="modal" id="workModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-box">
+    <button class="modal-close" type="button" id="modalClose" aria-label="إغلاق">×</button>
+    <h3 id="modalTitle"></h3>
+    <div class="modal-body" id="modalBody"></div>
+    <a class="btn btn-gold modal-link" id="modalLink" href="#" target="_blank" rel="noopener">شاهد على إنستجرام ←</a>
+  </div>
+</div>
 
 <script>
 (function(){
@@ -951,12 +1061,101 @@ footer{border-top:1px solid var(--line);padding:28px 0 90px;color:var(--faint);f
   });
 })();
 </script>
+<script>
+/* FAQ accordion */
+(function(){
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    if(!q) return;
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+})();
 
+/* Work cards: play the video in an in-page modal (Instagram embed) */
+(function(){
+  var modal = document.getElementById('workModal');
+  var grid = document.getElementById('worksGrid');
+  if(!modal || !grid) return;
+  var title = document.getElementById('modalTitle');
+  var body = document.getElementById('modalBody');
+  var link = document.getElementById('modalLink');
+  var closeBtn = document.getElementById('modalClose');
+  var lastFocus = null;
+  var embedLoaded = false;
+
+  function loadEmbed(){
+    if(embedLoaded) return;
+    embedLoaded = true;
+    var s = document.createElement('script');
+    s.src = 'https://www.instagram.com/embed.js';
+    s.async = true;
+    document.body.appendChild(s);
+  }
+  function processEmbed(){
+    if(window.instgrm && window.instgrm.Embeds && window.instgrm.Embeds.process){
+      window.instgrm.Embeds.process();
+    } else {
+      setTimeout(processEmbed, 400);
+    }
+  }
+  function openModal(card){
+    var h3 = card.querySelector('h3');
+    var a = card.querySelector('a.watch');
+    var img = card.querySelector('.ph img');
+    var url = a ? a.getAttribute('href') : 'https://www.instagram.com/kareematif.ai/';
+    title.textContent = h3 ? h3.textContent : '';
+    link.setAttribute('href', url);
+    body.innerHTML = '';
+    if(url && url.indexOf('instagram.com/p/') !== -1){
+      var bq = document.createElement('blockquote');
+      bq.className = 'instagram-media';
+      bq.setAttribute('data-instgrm-permalink', url);
+      bq.setAttribute('data-instgrm-version', '14');
+      bq.style.maxWidth = '540px';
+      bq.style.minWidth = '300px';
+      bq.style.width = '100%';
+      body.appendChild(bq);
+      loadEmbed();
+      processEmbed();
+    } else if(img) {
+      var big = document.createElement('img');
+      big.className = 'cover';
+      big.src = img.getAttribute('src');
+      big.alt = img.getAttribute('alt') || '';
+      body.appendChild(big);
+    }
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add('modal-open');
+    closeBtn.focus();
+  }
+  function closeModal(){
+    modal.hidden = true;
+    body.innerHTML = '';
+    document.body.classList.remove('modal-open');
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  grid.addEventListener('click', function(e){
+    var card = e.target.closest ? e.target.closest('.work') : null;
+    if(!card || !grid.contains(card)) return;
+    e.preventDefault();
+    openModal(card);
+  });
+  closeBtn.addEventListener('click', closeModal);
+  modal.querySelector('[data-close]').addEventListener('click', closeModal);
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && !modal.hidden) closeModal();
+  });
+})();
+</script>
 <script>
 /* Asset loader: images/video live as base64 text files (assets/aN.b64) so the
    site can be hosted from git; they are decoded to blob URLs on load. */
 (function(){
-  var MIME = {"a1": "image/webp", "a2": "image/webp", "a3": "image/webp", "a4": "image/webp", "a5": "image/gif", "a6": "image/webp", "a7": "image/jpeg", "a8": "image/jpeg", "a9": "image/jpeg", "a10": "image/jpeg", "a11": "image/jpeg", "a12": "image/jpeg", "a13": "image/jpeg", "a14": "image/jpeg", "a15": "image/jpeg", "a16": "image/webp", "a17": "video/mp4", "a18": "image/webp", "a19": "image/jpeg", "a20": "image/jpeg", "a21": "image/jpeg", "a22": "image/jpeg", "a23": "image/jpeg", "a24": "image/jpeg", "a25": "image/jpeg", "a26": "image/jpeg", "a27": "image/jpeg", "a28": "image/jpeg", "a29": "image/jpeg", "a30": "image/jpeg", "a31": "image/jpeg", "a32": "image/webp", "a33": "image/webp", "a34": "image/webp", "a35": "image/webp", "a36": "image/webp", "a37": "image/webp", "a38": "image/webp", "a39": "image/webp", "a40": "image/jpeg", "a41": "image/jpeg"};
+  var MIME = {"a1": "image/webp", "a2": "image/webp", "a3": "image/webp", "a4": "image/webp", "a6": "image/webp", "a7": "image/jpeg", "a8": "image/jpeg", "a9": "image/jpeg", "a10": "image/jpeg", "a11": "image/jpeg", "a12": "image/jpeg", "a13": "image/jpeg", "a14": "image/jpeg", "a15": "image/jpeg", "a16": "image/webp", "a17": "video/mp4", "a18": "image/webp", "a19": "image/jpeg", "a30": "image/jpeg", "a31": "image/jpeg", "a32": "image/webp", "a33": "image/webp", "a34": "image/webp", "a35": "image/webp", "a36": "image/webp", "a37": "image/webp", "a38": "image/webp", "a39": "image/webp", "a40": "image/jpeg", "a41": "image/jpeg", "a42": "image/webp"};
   var names = Object.keys(MIME);
   var urls = {};
   var left = names.length;
