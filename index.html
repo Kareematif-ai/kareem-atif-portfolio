@@ -316,6 +316,11 @@ footer{border-top:1px solid var(--red);padding:28px 0 90px;color:var(--faint);fo
 .modal-body .instagram-media{margin:0 auto !important}
 .modal-link{margin-top:16px;width:100%}
 body.modal-open{overflow:hidden}
+
+.cform-fields{display:grid;gap:16px}
+.cform textarea{font-family:"Tajawal";font-size:1rem;font-weight:500;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%;resize:vertical;min-height:110px}
+.cform textarea:focus{outline:2px solid var(--red);outline-offset:1px;border-color:transparent}
+.cform .err{border-color:#F87171!important}
 </style>
 </head>
 <body>
@@ -795,6 +800,43 @@ body.modal-open{overflow:hidden}
     </div>
   </section>
 
+
+  <!-- CONTACT FORM -->
+  <section id="contact-form" style="padding:64px 0">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>اطلب <span class="gold">فيديوك</span></h2>
+        <p>احكيلي عن مشروعك، وهرد عليك بأسرع وقت.</p>
+      </div>
+      <form class="gen cform" id="contactForm" novalidate>
+        <div class="cform-fields">
+          <label>الاسم
+            <input id="cfName" type="text" maxlength="60" placeholder="اسمك" autocomplete="name">
+          </label>
+          <label>نوع المشروع
+            <select id="cfType">
+              <option value="" selected>اختار نوع المشروع</option>
+              <option>إعلان منتج</option>
+              <option>فيديو سينمائي</option>
+              <option>كارتون</option>
+              <option>بودكاست</option>
+              <option>حلقة بودكاست</option>
+              <option>أخرى</option>
+            </select>
+          </label>
+          <label>تفاصيل المشروع أو رسالتك
+            <textarea id="cfMsg" rows="4" maxlength="500" placeholder="قولي فكرتك ومنتجك، وأي تفاصيل تساعدني أرجعلك بفكرة مناسبة"></textarea>
+          </label>
+        </div>
+        <p class="gen-error" id="cfError" hidden>من فضلك املا الاسم ونوع المشروع ورسالتك قبل ما تبعت.</p>
+        <div class="gen-actions">
+          <button class="btn btn-gold" type="submit">ابعت طلبك على واتساب</button>
+          <p class="gen-note">هيتفتح واتساب برسالتك جاهزة — ابعتها وأنا هرد عليك.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
   <!-- FINAL CTA -->
   <section class="alt" id="contact" style="padding:64px 0">
     <div class="wrap final">
@@ -1013,6 +1055,38 @@ body.modal-open{overflow:hidden}
     });
   });
 })();
+
+  /* Contact form: validate the three fields, then open WhatsApp with the request prefilled */
+  (function(){
+    var form = document.getElementById('contactForm');
+    if(!form) return;
+    var nameEl = document.getElementById('cfName');
+    var typeEl = document.getElementById('cfType');
+    var msgEl = document.getElementById('cfMsg');
+    var err = document.getElementById('cfError');
+    var fields = [nameEl, typeEl, msgEl];
+    fields.forEach(function(el){
+      el.addEventListener('input', function(){ el.classList.remove('err'); });
+      el.addEventListener('change', function(){ el.classList.remove('err'); });
+    });
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var firstBad = null;
+      fields.forEach(function(el){
+        var bad = !el.value.trim();
+        el.classList.toggle('err', bad);
+        if(bad && !firstBad) firstBad = el;
+      });
+      if(firstBad){
+        err.hidden = false;
+        firstBad.focus();
+        return;
+      }
+      err.hidden = true;
+      var text = 'أهلاً كريم، أنا ' + nameEl.value.trim() + '.\nنوع المشروع: ' + typeEl.value + '\nتفاصيل المشروع: ' + msgEl.value.trim();
+      window.open('https://wa.me/201276277587?text=' + encodeURIComponent(text), '_blank');
+    });
+  })();
 </script>
 <script>
 /* Hero gallery switcher: sets the hero video poster (Canva gallery in the design section) */
