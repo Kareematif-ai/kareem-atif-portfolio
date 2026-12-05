@@ -115,8 +115,8 @@ section{padding:76px 0}
 .work .body{padding:14px 15px 16px;display:flex;flex-direction:column;gap:5px;flex:1}
 .work h3{font-size:1.02rem;font-weight:800}
 .work p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.65;flex:1}
-.work a.watch{margin-top:10px;text-decoration:none;font-weight:800;font-family:"Tajawal";font-size:.9rem;color:var(--ink);display:inline-flex;align-items:center;gap:6px;min-height:36px}
-.work a.watch:hover{color:var(--red)}
+.work .watch{margin-top:10px;text-decoration:none;font-weight:800;font-family:"Tajawal";font-size:.9rem;color:var(--ink);display:inline-flex;align-items:center;gap:6px;min-height:36px}
+.work .watch:hover{color:var(--red)}
 
 /* Tips */
 .tips{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -391,7 +391,7 @@ body.modal-open{overflow:hidden}
   <section id="works">
     <div class="wrap">
       <div class="sec-head">
-        <h2>سابقة <span class="gold">أعمال</span> — <span class="gold">13 عمل</span></h2>
+        <h2>سابقة <span class="gold">أعمال</span> — <span class="gold">15 عمل</span></h2>
         <p>كل عمل هنا اتبنى من الصفر: فكرة، سيناريو، شخصيات، إخراج ومونتاج — واضغط على أي عمل عشان تشوفه على إنستجرام.</p>
       </div>
       <div class="filters" role="group" aria-label="تصفية الأعمال">
@@ -466,6 +466,17 @@ body.modal-open{overflow:hidden}
           <div class="ph"><img src="assets/a41.jpg" alt="بنت صغيرة مبتسمة على تراس توليب كافيه وقت الغروب" loading="lazy"><span class="cat">إعلان كافيه</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
           <div class="body"><h3>توليب كافيه | إعلان سينمائي</h3><p>كافيه على النيل وقت الغروب — الفيديو وصلني تسجيل شاشة، فاشتغلت عليه تنضيف كامل: شلت واجهة الموبايل والإشعارات، وحسّنت الجودة والألوان، وحطيت موسيقى لأن الأصل كان صامت. النتيجة 28 ثانية من تراس على النيل وعيلة بتتغدى، لحد ما اللوجو الدهبي يقفل المشهد.</p><a class="watch" href="https://www.instagram.com/kareematif.ai/" target="_blank" rel="noopener">شاهد على إنستجرام ←</a></div>
         </article>
+
+        <article class="work" data-cat="ad">
+          <div class="ph"><img src="assets/a52.jpg" alt="شرائح برتقال ورذاذ عصير في إعلان عصير برتقال جهينة" loading="lazy"><span class="cat">إعلان عصير</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
+          <div class="body"><h3>إعلان جهينة — عصير برتقال</h3><p>رحلة البرتقالة من قلب المزرعة — قطف وغسيل ومصنع ومحل وشارع لحد كوباية العصير — إعلان سينمائي كامل بالذكاء الاصطناعي من الفكرة للإخراج للمونتاج.</p><a class="watch" href="https://www.instagram.com/p/18096628319208091/" target="_blank" rel="noopener">شاهد على إنستجرام ←</a></div>
+        </article>
+
+        <article class="work" data-cat="ad">
+          <div class="ph"><img src="assets/a53.jpg" alt="شاب مبتسم يمسك موبايله مع ألعاب نارية وأفق القاهرة ليلًا وخطوط ضوء حمراء في إعلان فودافون" loading="lazy"><span class="cat">إعلان اتصالات</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
+          <div class="body"><h3>إعلان فودافون — مع بعض أقوى</h3><p>حكاية ناس والخط الأحمر اللي بيربطهم — تصوير ليلي سينمائي وإضاءة دافية، إعلان كامل بالذكاء الاصطناعي.</p><span class="watch">قريباً على إنستجرام</span></div>
+        </article>
+
 
       </div>
 
@@ -1267,7 +1278,7 @@ body.modal-open{overflow:hidden}
 /* Asset loader: images/video live as base64 text files (assets/aN.b64) so the
    site can be hosted from git; they are decoded to blob URLs on load. */
 (function(){
-  var MIME = {"a1": "image/webp", "a2": "image/webp", "a3": "image/webp", "a4": "image/webp", "a6": "image/webp", "a7": "image/jpeg", "a8": "image/jpeg", "a9": "image/jpeg", "a10": "image/jpeg", "a11": "image/jpeg", "a12": "image/jpeg", "a13": "image/jpeg", "a14": "image/jpeg", "a15": "image/jpeg", "a16": "image/webp", "a17": "video/mp4", "a18": "image/webp", "a19": "image/jpeg", "a30": "image/jpeg", "a31": "image/jpeg", "a32": "image/webp", "a33": "image/webp", "a34": "image/webp", "a35": "image/webp", "a36": "image/webp", "a37": "image/webp", "a38": "image/webp", "a39": "image/webp", "a40": "image/jpeg", "a41": "image/jpeg", "a42": "image/webp", "a43": "video/mp4", "a44": "image/jpeg", "a50": "image/jpeg", "a51": "image/webp"};
+  var MIME = {"a1": "image/webp", "a2": "image/webp", "a3": "image/webp", "a4": "image/webp", "a6": "image/webp", "a7": "image/jpeg", "a8": "image/jpeg", "a9": "image/jpeg", "a10": "image/jpeg", "a11": "image/jpeg", "a12": "image/jpeg", "a13": "image/jpeg", "a14": "image/jpeg", "a15": "image/jpeg", "a16": "image/webp", "a17": "video/mp4", "a18": "image/webp", "a19": "image/jpeg", "a30": "image/jpeg", "a31": "image/jpeg", "a32": "image/webp", "a33": "image/webp", "a34": "image/webp", "a35": "image/webp", "a36": "image/webp", "a37": "image/webp", "a38": "image/webp", "a39": "image/webp", "a40": "image/jpeg", "a41": "image/jpeg", "a42": "image/webp", "a43": "video/mp4", "a44": "image/jpeg", "a50": "image/jpeg", "a51": "image/webp", "a52": "image/jpeg", "a53": "image/jpeg"};
   var SPLIT = {"a43": ["a45", "a46", "a47", "a48", "a49"]};
   var names = Object.keys(MIME);
   var urls = {};
