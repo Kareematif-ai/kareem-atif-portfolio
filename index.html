@@ -381,26 +381,29 @@ body.modal-open{overflow:hidden}
 @media (prefers-reduced-motion: reduce){.ki-banner,.ki-b-media img,.ki-m-media img,body{transition:none}}
 
 /* Full-site video background (character transformation) */
-.site-bg{position:fixed;inset:0;z-index:-2;overflow:hidden;background:#0E0E11 url("assets/a75.jpg") center/cover no-repeat}
-.site-bg video{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.site-bg .bg-blur{object-fit:cover;filter:blur(42px) brightness(.55) saturate(1.15);transform:scale(1.25)}
-.site-bg .bg-sharp{width:auto;height:100%;left:50%;transform:translateX(-50%);object-fit:cover;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%)}
-.site-bg-overlay{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(to bottom,rgba(14,14,17,.55),rgba(14,14,17,.82) 55%,rgba(14,14,17,.9))}
-body{background:#0E0E11}
+html{background:#0E0E11}
+body{background:transparent}
+.site-bg{position:fixed;inset:0;height:100lvh;z-index:0;overflow:hidden;background:#0E0E11 url("assets/a75.jpg") center 18%/cover no-repeat}
+.site-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%;pointer-events:none;filter:brightness(1.06) saturate(1.12)}
+.site-bg-overlay{position:fixed;inset:0;height:100lvh;z-index:0;pointer-events:none;background:linear-gradient(to bottom,rgba(14,14,17,.16),rgba(14,14,17,.34) 55%,rgba(14,14,17,.44))}
+header{z-index:50}
+main,footer{position:relative;z-index:1}
 main,section{background:transparent}
 .hero{background:transparent}
-.hero-overlay{background:linear-gradient(to left,rgba(14,14,17,.78),rgba(14,14,17,.25) 65%,rgba(14,14,17,.1)),linear-gradient(to top,rgba(14,14,17,.65),transparent 55%)}
-.marquee{background:rgba(26,26,30,.82)}
-.alt{background:rgba(20,20,24,.78)}
-#works{background:rgba(14,14,17,.8)}
-.work,.tip,.svc,.step,.gen,.idea,.ep-card,.figma-card,.gitem,.faq-item,.quote-card{background:rgba(26,26,30,.92)}
-footer{background:rgba(14,14,17,.88)}
-@media(max-width:820px){.site-bg .bg-sharp{width:100%;left:0;transform:none;object-fit:cover;-webkit-mask-image:none;mask-image:none}.site-bg .bg-blur{display:none}.site-bg-overlay{background:linear-gradient(to bottom,rgba(14,14,17,.5),rgba(14,14,17,.85) 60%,rgba(14,14,17,.92))}}
+.hero-overlay{background:linear-gradient(to left,rgba(14,14,17,.52),rgba(14,14,17,.12) 65%,rgba(14,14,17,.02)),linear-gradient(to top,rgba(14,14,17,.42),transparent 55%)}
+.hero-content{text-shadow:0 2px 18px rgba(0,0,0,.65)}
+.marquee{background:rgba(26,26,30,.72)}
+.alt{background:rgba(20,20,24,.38)}
+#works{background:rgba(14,14,17,.42)}
+.work,.tip,.svc,.step,.gen,.idea,.ep-card,.figma-card,.gitem,.faq-item,.quote-card{background:rgba(26,26,30,.94)}
+footer{background:rgba(14,14,17,.82)}
+h2,.lead{text-shadow:0 2px 14px rgba(0,0,0,.6)}
+@media(max-width:820px){.site-bg-overlay{background:linear-gradient(to bottom,rgba(14,14,17,.14),rgba(14,14,17,.36) 60%,rgba(14,14,17,.48))}}
 @media(prefers-reduced-motion:reduce){.site-bg video{display:none}}
 </style>
 </head>
 <body>
-<div class="site-bg" aria-hidden="true"><video class="bg-blur" autoplay muted loop playsinline preload="auto" poster="assets/a75.jpg"><source src="assets/a74.mp4" type="video/mp4"></video><video class="bg-sharp" id="bgVideo" autoplay muted loop playsinline preload="auto" poster="assets/a75.jpg"><source src="assets/a74.mp4" type="video/mp4"></video></div><div class="site-bg-overlay" aria-hidden="true"></div>
+<div class="site-bg" aria-hidden="true"><video id="bgVideo" autoplay muted loop playsinline preload="auto" poster="assets/a75.jpg"><source src="assets/a74.mp4" type="video/mp4"></video></div><div class="site-bg-overlay" aria-hidden="true"></div>
 
 
 <header>
@@ -1462,8 +1465,8 @@ footer{background:rgba(14,14,17,.88)}
 /* Asset loader: images/video live as base64 text files (assets/aN.b64) so the
    site can be hosted from git; they are decoded to blob URLs on load. */
 (function(){
-  var MIME = {"a1": "image/webp", "a2": "image/webp", "a3": "image/webp", "a4": "image/webp", "a6": "image/webp", "a7": "image/jpeg", "a8": "image/jpeg", "a9": "image/jpeg", "a10": "image/jpeg", "a11": "image/jpeg", "a12": "image/jpeg", "a13": "image/jpeg", "a14": "image/jpeg", "a15": "image/jpeg", "a16": "image/webp", "a17": "video/mp4", "a18": "image/webp", "a19": "image/jpeg", "a30": "image/jpeg", "a31": "image/jpeg", "a32": "image/webp", "a33": "image/webp", "a34": "image/webp", "a35": "image/webp", "a36": "image/webp", "a37": "image/webp", "a38": "image/webp", "a39": "image/webp", "a40": "image/jpeg", "a41": "image/jpeg", "a42": "image/webp", "a43": "video/mp4", "a44": "image/jpeg", "a50": "image/jpeg", "a51": "image/webp", "a52": "image/jpeg", "a53": "image/jpeg", "a54": "image/jpeg", "a55": "image/jpeg", "a56": "image/jpeg", "a57": "image/jpeg", "a58": "image/jpeg", "a59": "image/jpeg", "a60": "image/jpeg", "a71": "image/jpeg", "a72": "image/jpeg", "a73": "image/jpeg", "a74": "video/mp4", "a75": "image/jpeg", "a76": "image/jpeg"};
-  var SPLIT = {"a43": ["a45", "a46", "a47", "a48", "a49", "a61", "a62", "a63", "a64", "a65", "a66", "a67", "a68", "a69", "a70"]};
+  var MIME = {"a1": "image/webp", "a2": "image/webp", "a3": "image/webp", "a4": "image/webp", "a6": "image/webp", "a7": "image/jpeg", "a8": "image/jpeg", "a9": "image/jpeg", "a10": "image/jpeg", "a11": "image/jpeg", "a12": "image/jpeg", "a13": "image/jpeg", "a14": "image/jpeg", "a15": "image/jpeg", "a16": "image/webp", "a17": "video/mp4", "a18": "image/webp", "a19": "image/jpeg", "a30": "image/jpeg", "a31": "image/jpeg", "a32": "image/webp", "a33": "image/webp", "a34": "image/webp", "a35": "image/webp", "a36": "image/webp", "a37": "image/webp", "a38": "image/webp", "a39": "image/webp", "a40": "image/jpeg", "a41": "image/jpeg", "a42": "image/webp", "a44": "image/jpeg", "a50": "image/jpeg", "a51": "image/webp", "a52": "image/jpeg", "a53": "image/jpeg", "a54": "image/jpeg", "a55": "image/jpeg", "a56": "image/jpeg", "a57": "image/jpeg", "a58": "image/jpeg", "a59": "image/jpeg", "a60": "image/jpeg", "a71": "image/jpeg", "a72": "image/jpeg", "a73": "image/jpeg", "a74": "video/mp4", "a75": "image/jpeg", "a76": "image/jpeg"};
+  var SPLIT = {};
   var names = Object.keys(MIME).sort(function(a,b){ var pri={'a75':0,'a74':1,'a44':2}; return (pri[a]===undefined?9:pri[a])-(pri[b]===undefined?9:pri[b]); });
   var skipBg = (navigator.connection && navigator.connection.saveData) || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var urls = {};
@@ -1503,7 +1506,7 @@ footer{background:rgba(14,14,17,.88)}
       if (s) { dups[j].setAttribute('src', s); }
     }
   }
-  names.forEach(function(n){
+  function loadOne(n){
     if (n === 'a74' && skipBg) { --left; return; }
     var parts = SPLIT[n] || [n];
     var finished = false;
@@ -1517,7 +1520,13 @@ footer{background:rgba(14,14,17,.88)}
       urls['assets/' + n + '.' + MIME[n].split('/')[1].replace('jpeg','jpg')] = b64ToBlob(texts.join(''), MIME[n]);
       done();
     }).catch(function(e){ console.error('asset failed', n, e); done(); });
-  });
+  }
+  /* Background poster+video first, alone, so it starts fast; rest after. */
+  var first = names.filter(function(n){ return n==='a75' || n==='a74'; });
+  var rest = names.filter(function(n){ return first.indexOf(n)===-1 && n!=='a17'; });
+  first.forEach(loadOne);
+  setTimeout(function(){ rest.forEach(loadOne); }, 350);
+  setTimeout(function(){ if (MIME['a17']) loadOne('a17'); }, 4000);
 })();
 </script>
 
