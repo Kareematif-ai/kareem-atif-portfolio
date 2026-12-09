@@ -400,6 +400,41 @@ footer{background:rgba(14,14,17,.82)}
 h2,.lead{text-shadow:0 2px 14px rgba(0,0,0,.6)}
 @media(max-width:820px){.site-bg-overlay{background:linear-gradient(to bottom,rgba(14,14,17,.14),rgba(14,14,17,.36) 60%,rgba(14,14,17,.48))}}
 @media(prefers-reduced-motion:reduce){.site-bg video{display:none}}
+
+/* ===== Chic upgrades ===== */
+.hero-name .w,.hero-role .w{display:inline-block;opacity:0;transform:translateY(34px) rotate(1.2deg);filter:blur(6px);animation:wordIn .85s cubic-bezier(.2,.9,.25,1) forwards;animation-delay:calc(var(--i)*.14s)}
+@keyframes wordIn{to{opacity:1;transform:none;filter:none}}
+.hero .kicker,.hero p.lead,.hero-cta,.hero .chips{animation:fadeUp .9s ease both}
+.hero p.lead{animation-delay:.75s}.hero-cta{animation-delay:.95s}.hero .chips{animation-delay:1.15s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.stats-strip{position:relative;z-index:1;background:rgba(14,14,17,.55);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.stats-strip-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:26px 0}
+.stat{text-align:center;padding:6px 4px}
+.stat b{display:block;font-size:clamp(1.7rem,4.5vw,2.7rem);font-weight:900;line-height:1.15;color:#fff}
+.stat b .plus{color:var(--red)}
+.stat span{color:var(--muted);font-weight:700;font-size:.95rem}
+@media(max-width:640px){.stats-strip-grid{grid-template-columns:repeat(2,1fr);gap:18px 8px}}
+.marquee{mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent)}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.work{transition:transform .45s cubic-bezier(.2,.9,.25,1),border-color .25s ease,box-shadow .45s ease;transform-style:preserve-3d;will-change:transform}
+.work:hover{transform:translateY(-8px) scale(1.018);box-shadow:0 26px 54px rgba(0,0,0,.55),0 0 0 1px rgba(229,9,20,.35)}
+.work:active{transform:scale(.985)}
+.work .ph img{transition:transform .7s cubic-bezier(.2,.9,.25,1)}
+.work:hover .ph img{transform:scale(1.09)}
+.work .play{transition:transform .35s ease,background .35s ease}
+.work:hover .play{transform:scale(1.18)}
+.tip,.svc,.step,.ep-card{transition:transform .4s cubic-bezier(.2,.9,.25,1),border-color .25s ease,box-shadow .4s ease}
+.tip:hover,.svc:hover,.step:hover,.ep-card:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(0,0,0,.5)}
+.reveal{opacity:0;transform:translateY(38px);transition:opacity .85s ease,transform .85s cubic-bezier(.2,.9,.25,1)}
+.reveal.in{opacity:1;transform:none}
+.fab{width:auto;height:58px;border-radius:999px;padding:0 18px;gap:9px;display:flex;align-items:center;box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 0 2px rgba(255,255,255,.25)}
+.fab .fab-label{color:#06281A;font-weight:900;font-size:.98rem;white-space:nowrap}
+.fab::after{content:"";position:absolute;inset:0;border-radius:999px;border:2px solid rgba(37,211,102,.75);animation:fabPulse 2.2s ease-out infinite;pointer-events:none}
+@keyframes fabPulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.22,1.45);opacity:0}}
+.fab:hover{transform:translateY(-3px)}
+@media(max-width:640px){.fab .fab-label{display:none}.fab{width:58px;padding:0;justify-content:center}}
+.ba{box-shadow:0 26px 60px rgba(0,0,0,.55)}
+@media(prefers-reduced-motion:reduce){.hero-name .w,.hero-role .w,.hero .kicker,.hero p.lead,.hero-cta,.hero .chips{animation:none;opacity:1;transform:none;filter:none}.reveal{opacity:1;transform:none;transition:none}.fab::after{animation:none}.work,.tip,.svc,.step,.ep-card{transition:none}}
 </style>
 </head>
 <body>
@@ -467,6 +502,16 @@ h2,.lead{text-shadow:0 2px 14px rgba(0,0,0,.6)}
         <span>عبودة</span><i>◆</i>
         <span>TIMELESS Pyramids Tours</span><i>◆</i>
       </div>
+    </div>
+  </div>
+
+  <!-- STATS COUNTERS -->
+  <div class="stats-strip" aria-label="أرقام سريعة">
+    <div class="wrap stats-strip-grid">
+      <div class="stat"><b><span class="count" data-target="19">0</span></b><span>عمل في سابقة الأعمال</span></div>
+      <div class="stat"><b><span class="count" data-target="6">0</span></b><span>عملاء وبراندات اشتغلت معاهم</span></div>
+      <div class="stat"><b><span class="count" data-target="3400">0</span><span class="plus">+</span></b><span>مشاهدة على يوتيوب</span></div>
+      <div class="stat"><b><span class="count" data-target="3">0</span></b><span>منصات: إنستجرام ويوتيوب وفيسبوك</span></div>
     </div>
   </div>
 
@@ -1063,7 +1108,7 @@ h2,.lead{text-shadow:0 2px 14px rgba(0,0,0,.6)}
   </div>
 </footer>
 
-<a class="fab" href="https://wa.me/201276277587?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%83%D8%B1%D9%8A%D9%85%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%AA%D9%81%D9%88%D9%84%D9%8A%D9%88%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D9%84%D9%85%D9%86%D8%AA%D8%AC%D9%8A" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب">
+<a class="fab" href="https://wa.me/201276277587?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%83%D8%B1%D9%8A%D9%85%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%AA%D9%81%D9%88%D9%84%D9%8A%D9%88%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D9%84%D9%85%D9%86%D8%AA%D8%AC%D9%8A" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب"><span class="fab-label">كلمني واتساب</span>
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
 </a>
 
@@ -1684,6 +1729,51 @@ h2,.lead{text-shadow:0 2px 14px rgba(0,0,0,.6)}
     try{ sessionStorage.setItem('kiBannerDismissed','1'); }catch(e){}
     update();
   });
+})();
+</script>
+
+<script>
+(function(){
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Animated hero headline, word by word
+  if(!reduced){
+    document.querySelectorAll('.hero-name,.hero-role').forEach(function(el){
+      var words=el.textContent.trim().split(/\s+/);
+      el.innerHTML=words.map(function(w,i){return '<span class="w" style="--i:'+i+'">'+w+'</span>';}).join(' ');
+    });
+  }
+  // Smooth section reveal
+  var targets=document.querySelectorAll('main section .sec-head, main section .work, main section .tip, main section .svc, main section .step, main section .ep-card, .stats-strip .stat, .ba-grid, .gen, .faq-item');
+  if(!reduced && 'IntersectionObserver' in window){
+    targets.forEach(function(el,i){ el.classList.add('reveal'); el.style.transitionDelay=((i%4)*70)+'ms'; });
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+    targets.forEach(function(el){io.observe(el);});
+  }
+  // Animated counters (verified numbers only)
+  function animateCount(el){
+    var target=+el.dataset.target, t0=null;
+    if(reduced){ el.textContent=target.toLocaleString('ar-EG'); return; }
+    function step(t){ if(!t0)t0=t; var p=Math.min((t-t0)/1600,1); var e=1-Math.pow(1-p,3);
+      el.textContent=Math.round(target*e).toLocaleString('ar-EG');
+      if(p<1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  var counters=document.querySelectorAll('.count');
+  if('IntersectionObserver' in window){
+    var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){animateCount(e.target);cio.unobserve(e.target);}});},{threshold:.4});
+    counters.forEach(function(el){cio.observe(el);});
+  } else counters.forEach(animateCount);
+  // Work-card tilt following pointer (desktop)
+  if(!reduced && window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+    document.querySelectorAll('.work').forEach(function(card){
+      card.addEventListener('pointermove',function(ev){
+        var r=card.getBoundingClientRect();
+        var x=(ev.clientX-r.left)/r.width-.5, y=(ev.clientY-r.top)/r.height-.5;
+        card.style.transform='perspective(900px) translateY(-8px) scale(1.018) rotateY('+(x*5)+'deg) rotateX('+(-y*5)+'deg)';
+      });
+      card.addEventListener('pointerleave',function(){ card.style.transform=''; });
+    });
+  }
 })();
 </script>
 </body>
