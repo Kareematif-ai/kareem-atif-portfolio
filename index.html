@@ -269,6 +269,13 @@ footer{border-top:1px solid var(--red);padding:28px 0 90px;color:var(--faint);fo
 .owner-stats h3{margin:0 0 8px;font-size:1.1rem}
 .owner-stats .num{font-size:2.6rem;font-weight:800;color:#E50914;line-height:1.1}
 .owner-stats p{margin:6px 0 0;color:#9CA3AF;font-size:.9rem}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:18px;text-align:right}
+.stat-box{background:#111114;border:1px solid #2A2A30;border-radius:12px;padding:14px 16px}
+.stat-box h4{margin:0 0 10px;font-size:.95rem;color:#F4F4F5}
+.stat-box ul{list-style:none;margin:0;padding:0}
+.stat-box li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid #232329;color:#D6D6DB;font-size:.9rem}
+.stat-box li:last-child{border-bottom:none}
+.stat-box li b{color:#fff}
 .addwork .gen-fields{grid-template-columns:1fr 1fr}
 @media(max-width:640px){.addwork .gen-fields{grid-template-columns:1fr}}
 .addwork input[type="file"]{padding:10px 14px}
@@ -507,9 +514,15 @@ body.modal-open{overflow:hidden}
       </div>
 
       <div class="owner-stats" id="ownerStats" hidden>
-        <h3>زيارات الموقع</h3>
+        <h3>إحصائيات الموقع</h3>
         <div class="num" id="visitCount">…</div>
-        <p id="visitNote">إجمالي عدد مرات فتح الموقع</p>
+        <p id="visitNote">إجمالي زيارات الموقع</p>
+        <div class="stats-grid">
+          <div class="stat-box"><h4>مصدر الزيارات</h4><ul id="statSources"><li>…</li></ul></div>
+          <div class="stat-box"><h4>نوع الجهاز</h4><ul id="statDevices"><li>…</li></ul></div>
+          <div class="stat-box"><h4>أكتر أعمال اتضغط عليها</h4><ul id="statWorks"><li>…</li></ul></div>
+          <div class="stat-box"><h4>طلبات التواصل</h4><ul id="statCta"><li>…</li></ul></div>
+        </div>
       </div>
 
       <form class="gen addwork" id="addWorkForm" novalidate hidden>
@@ -1417,16 +1430,7 @@ body.modal-open{overflow:hidden}
           var stats = document.getElementById('ownerStats');
           if (stats) {
             stats.hidden = false;
-            fetch('https://abacus.jasoncameron.dev/get/kareematif-ai-portfolio/visits')
-              .then(function(r){ return r.json(); })
-              .then(function(d){
-                document.getElementById('visitCount').textContent =
-                  (d && typeof d.value === 'number') ? d.value.toLocaleString('ar-EG') : '—';
-              })
-              .catch(function(){
-                document.getElementById('visitCount').textContent = '—';
-                document.getElementById('visitNote').textContent = 'تعذر جلب العدد دلوقتي — جرّب تاني بعد شوية';
-              });
+            if (window.__kaLoadStats) window.__kaLoadStats();
           }
           form.scrollIntoView({behavior:'smooth', block:'center'});
         }
@@ -1437,11 +1441,89 @@ body.modal-open{overflow:hidden}
 </script>
 <script>
 (function(){
+  var NS = 'https://abacus.jasoncameron.dev';
+  var WORK_TITLES = ["يوم النهاية", "قصة عبودة", "NINO Chicken", "BLACK REDUJA", "تحوّل الشخصية", "حماتي النكدية", "داخل المعبد", "TIMELESS PYRAMIDS", "Egy Pants", "إعلان دكتور مصطفى جمال — نساء وتوليد", "TIMELESS PYRAMIDS — التاكسي الإيطالي", "سُكّر سويت | إعلان كارتون 3D", "توليب كافيه | إعلان سينمائي", "إعلان جهينة — عصير برتقال", "إعلان فودافون — مع بعض أقوى", "لما الكرتون يقابل الحقيقة", "إعلان نتفليكس — شاشة واحدة، ألف حكاية", "اللي محدش بيقولهولك عن فيديو الـ AI"];
+  function hit(key){ try { fetch(NS + '/hit/kareematif-ai-portfolio/' + key).catch(function(){}); } catch(e){} }
+  function get(key){
+    return fetch(NS + '/get/kareematif-ai-portfolio/' + key)
+      .then(function(r){ return r.json(); })
+      .then(function(d){ return (d && typeof d.value === 'number') ? d.value : 0; })
+      .catch(function(){ return null; });
+  }
+  /* Visit + source + device, once per session */
   try {
-    if (sessionStorage.getItem('ka_visit_counted')) return;
-    sessionStorage.setItem('ka_visit_counted','1');
-    fetch('https://abacus.jasoncameron.dev/hit/kareematif-ai-portfolio/visits').catch(function(){});
+    if (!sessionStorage.getItem('ka_visit_counted')) {
+      sessionStorage.setItem('ka_visit_counted','1');
+      hit('visits');
+      var utm = '';
+      try { utm = (new URLSearchParams(location.search).get('utm_source') || '').toLowerCase(); } catch(e){}
+      var ref = (document.referrer || '').toLowerCase();
+      var src = 'direct';
+      if (utm.indexOf('instagram') > -1 || ref.indexOf('instagram.') > -1) src = 'instagram';
+      else if (utm.indexOf('whatsapp') > -1 || ref.indexOf('whatsapp.') > -1 || ref.indexOf('wa.me') > -1) src = 'whatsapp';
+      else if (utm.indexOf('google') > -1 || ref.indexOf('google.') > -1) src = 'google';
+      else if (utm.indexOf('facebook') > -1 || ref.indexOf('facebook.') > -1 || ref.indexOf('fb.') > -1) src = 'facebook';
+      else if (utm.indexOf('youtube') > -1 || ref.indexOf('youtube.') > -1 || ref.indexOf('youtu.be') > -1) src = 'youtube';
+      hit('src-' + src);
+      var mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (window.innerWidth && window.innerWidth < 820);
+      hit(mobile ? 'dev-mobile' : 'dev-desktop');
+    }
   } catch(e) {}
+  /* Work-card clicks */
+  try {
+    var cards = document.querySelectorAll('article.work');
+    cards.forEach(function(card, i){
+      card.addEventListener('click', function(){ hit('work-' + (i + 1)); });
+    });
+  } catch(e) {}
+  /* WhatsApp CTA clicks */
+  try {
+    document.querySelectorAll('a[href*="wa.me"]').forEach(function(a){
+      a.addEventListener('click', function(){ hit('wa-clicks'); });
+    });
+  } catch(e) {}
+  /* Contact-form submits (valid only) */
+  try {
+    var cf = document.getElementById('contactForm');
+    if (cf) cf.addEventListener('submit', function(){
+      var ok = ['cfName','cfType','cfMsg'].every(function(id){
+        var el = document.getElementById(id); return el && el.value.trim();
+      });
+      if (ok) hit('form-submits');
+    });
+  } catch(e) {}
+  /* Owner panel loader */
+  function fmt(n){ return n === null ? '—' : n.toLocaleString('ar-EG'); }
+  function rows(elId, pairs){
+    var el = document.getElementById(elId); if (!el) return;
+    el.innerHTML = pairs.map(function(pr){
+      return '<li><span>' + pr[0] + '</span><b>' + fmt(pr[1]) + '</b></li>';
+    }).join('');
+  }
+  window.__kaLoadStats = function(){
+    var keys = ['visits','src-instagram','src-whatsapp','src-google','src-facebook','src-youtube','src-direct',
+      'dev-mobile','dev-desktop','wa-clicks','form-submits'];
+    for (var i = 1; i <= WORK_TITLES.length; i++) keys.push('work-' + i);
+    Promise.all(keys.map(get)).then(function(vals){
+      var m = {}; keys.forEach(function(k, i){ m[k] = vals[i]; });
+      if (vals.every(function(v){ return v === null; })) {
+        document.getElementById('visitCount').textContent = '—';
+        document.getElementById('visitNote').textContent = 'تعذر جلب العدد دلوقتي — جرّب تاني بعد شوية';
+        return;
+      }
+      document.getElementById('visitCount').textContent = fmt(m['visits']);
+      rows('statSources', [['إنستجرام', m['src-instagram']], ['واتساب', m['src-whatsapp']],
+        ['جوجل', m['src-google']], ['فيسبوك', m['src-facebook']],
+        ['يوتيوب', m['src-youtube']], ['مباشر / أخرى', m['src-direct']]]);
+      rows('statDevices', [['موبايل', m['dev-mobile']], ['كمبيوتر', m['dev-desktop']]]);
+      var works = WORK_TITLES.map(function(t, i){ return [t, m['work-' + (i + 1)] || 0]; })
+        .sort(function(a, b){ return b[1] - a[1]; }).slice(0, 5);
+      rows('statWorks', works);
+      rows('statCta', [['ضغطات واتساب', m['wa-clicks']], ['طلبات فورم التواصل', m['form-submits']]]);
+    }).catch(function(){
+      document.getElementById('visitNote').textContent = 'تعذر جلب العدد دلوقتي — جرّب تاني بعد شوية';
+    });
+  };
 })();
 </script>
 </body>
