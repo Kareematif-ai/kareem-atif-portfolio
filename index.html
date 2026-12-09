@@ -264,6 +264,7 @@ footer{border-top:1px solid var(--red);padding:28px 0 90px;color:var(--faint);fo
 
 /* Add work form */
 .addwork{margin-top:30px}
+#addWorkForm[hidden]{display:none!important}
 .addwork .gen-fields{grid-template-columns:1fr 1fr}
 @media(max-width:640px){.addwork .gen-fields{grid-template-columns:1fr}}
 .addwork input[type="file"]{padding:10px 14px}
@@ -501,7 +502,7 @@ body.modal-open{overflow:hidden}
 
       </div>
 
-      <form class="gen addwork" id="addWorkForm" novalidate>
+      <form class="gen addwork" id="addWorkForm" novalidate hidden>
         <div class="sec-head" style="margin-bottom:18px">
           <h2 style="font-size:1.35rem">أضف عمل جديد <span class="gold">بنفسك</span></h2>
           <p>اكتب اسم العمل وحط صورته ولينكه — وهيظهر فورًا كبطاقة جديدة في الشبكة اللي فوق، بنفس شكل باقي الأعمال وفلترتها.</p>
@@ -1379,6 +1380,34 @@ body.modal-open{overflow:hidden}
       urls['assets/' + n + '.' + MIME[n].split('/')[1].replace('jpeg','jpg')] = b64ToBlob(texts.join(''), MIME[n]);
       done();
     }).catch(function(e){ console.error('asset failed', n, e); done(); });
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var HASH = 'b58ed2bff57b40c9109cc5d73e89758c3e5b923f5c282c75b8bbfc6e727e6544';
+  var brand = document.querySelector('.brand');
+  var form = document.getElementById('addWorkForm');
+  if (!brand || !form) return;
+  var taps = 0, timer = null;
+  brand.addEventListener('click', function(e){
+    taps++;
+    clearTimeout(timer);
+    timer = setTimeout(function(){ taps = 0; }, 3000);
+    if (taps >= 5) {
+      taps = 0;
+      e.preventDefault();
+      var pw = window.prompt('كلمة السر');
+      if (!pw || !window.crypto || !crypto.subtle) return;
+      crypto.subtle.digest('SHA-256', new TextEncoder().encode(pw.trim())).then(function(buf){
+        var hex = Array.from(new Uint8Array(buf)).map(function(b){ return b.toString(16).padStart(2,'0'); }).join('');
+        if (hex === HASH) {
+          form.hidden = false;
+          form.scrollIntoView({behavior:'smooth', block:'center'});
+        }
+      }).catch(function(){});
+    }
   });
 })();
 </script>
