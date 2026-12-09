@@ -337,33 +337,48 @@ body.modal-open{overflow:hidden}
 .cform textarea:focus{outline:2px solid var(--red);outline-offset:1px;border-color:transparent}
 .cform .err{border-color:#F87171!important}
 
-/* Ki promo — bright billboard at the very top */
-.ki-promo{padding:26px 0 34px;background:linear-gradient(135deg,#FFF7D6 0%,#FFE3EC 38%,#D9F2FF 72%,#E4FFE9 100%);color:#14141A;position:relative;overflow:hidden}
-.ki-promo::before,.ki-promo::after{content:"";position:absolute;border-radius:50%;filter:blur(2px);opacity:.55}
-.ki-promo::before{width:340px;height:340px;background:#FFD60A;top:-170px;inset-inline-start:-90px}
-.ki-promo::after{width:300px;height:300px;background:#00C2FF;bottom:-180px;inset-inline-end:-70px}
-.ki-promo .wrap{position:relative;z-index:1}
-.ki-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
-.ki-head h2{font-size:clamp(1.5rem,3.6vw,2.3rem);font-weight:900;color:#14141A}
-.ki-head h2 .ki-name{color:#E50914}
-.ki-head p{margin:2px 0 0;color:#3F3F4A;font-weight:700}
-.ki-badge{background:#14141A;color:#FFD60A;font-weight:900;border-radius:999px;padding:7px 16px;font-size:.9rem;transform:rotate(-2deg)}
-.ki-slider{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 24px 60px rgba(20,20,40,.35);border:4px solid #fff;background:#111}
-.ki-slide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;pointer-events:none}
-.ki-slide.active{position:relative;opacity:1;pointer-events:auto}
-.ki-slide img{width:100%;height:auto;display:block}
-.ki-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:46px;height:46px;border-radius:50%;border:none;background:rgba(20,20,26,.72);color:#fff;font-size:1.35rem;font-weight:900;cursor:pointer;display:grid;place-items:center}
-.ki-arrow:hover{background:#E50914}
-.ki-prev{inset-inline-start:12px}.ki-next{inset-inline-end:12px}
-.ki-dots{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:3;display:flex;gap:8px}
-.ki-dot{width:13px;height:13px;border-radius:50%;border:2px solid #fff;background:rgba(255,255,255,.35);cursor:pointer;padding:0;min-height:13px}
-.ki-dot.active{background:#FFD60A;transform:scale(1.25)}
-.ki-cta-row{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:20px}
-.btn-ki{background:linear-gradient(90deg,#E50914,#FF7A00);color:#fff;font-size:1.2rem;padding:16px 38px;border-radius:999px;box-shadow:0 14px 34px rgba(229,9,20,.4)}
-.btn-ki:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(229,9,20,.5)}
-.ki-note{font-weight:800;color:#3F3F4A}
-@media(max-width:680px){.ki-promo{padding:18px 0 26px}.ki-arrow{width:38px;height:38px;font-size:1.1rem}.btn-ki{width:100%;font-size:1.1rem}}
-@media (prefers-reduced-motion: reduce){.ki-slide{transition:none}}
+
+/* Ki vertical banner (desktop) + mobile section */
+.btn-ki{background:linear-gradient(90deg,#E50914,#FF7A00);color:#fff;font-size:1.15rem;padding:15px 30px;border-radius:999px;box-shadow:0 14px 34px rgba(229,9,20,.45);width:100%}
+.btn-ki:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(229,9,20,.55)}
+.ki-banner{display:none}
+.ki-mobile{display:none}
+@media(min-width:1024px){
+  body{transition:padding-left .45s ease}
+  body.ki-on{padding-left:304px}
+  body.ki-on header .nav{padding-left:20px;padding-right:20px}
+  .ki-banner{display:block;position:fixed;left:16px;top:86px;bottom:16px;width:272px;z-index:55;border-radius:24px;overflow:hidden;background:linear-gradient(170deg,#FFF3C4 0%,#FFE0EC 34%,#D6F0FF 68%,#DFFFE6 100%);color:#14141A;box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 3px #fff,0 0 42px rgba(255,180,0,.35);transform:translateX(-115%);opacity:0;pointer-events:none;transition:transform .5s cubic-bezier(.2,.9,.25,1),opacity .4s ease}
+  body.ki-on .ki-banner{transform:none;opacity:1;pointer-events:auto}
+  .ki-banner-inner{height:100%;display:flex;flex-direction:column;padding:16px;overflow-y:auto;scrollbar-width:none}
+  .ki-banner-inner::-webkit-scrollbar{display:none}
+  .ki-b-badge{align-self:flex-start;background:#14141A;color:#FFD60A;font-weight:900;border-radius:999px;padding:5px 14px;font-size:.85rem;transform:rotate(-2deg);margin-bottom:12px}
+  .ki-b-media{position:relative;border-radius:16px;overflow:hidden;border:3px solid #fff;box-shadow:0 16px 36px rgba(20,20,40,.35);aspect-ratio:16/10.5;background:#111;flex:none}
+  .ki-b-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
+  .ki-b-media img.active{opacity:1}
+  .ki-banner h2{font-size:1.65rem;font-weight:900;line-height:1.35;margin:16px 0 6px;color:#14141A}
+  .ki-banner h2 .ki-name{color:#E50914}
+  .ki-banner p{margin:0 0 14px;color:#33333E;font-weight:700;line-height:1.7;font-size:.98rem}
+  .ki-b-feats{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px;font-weight:800;color:#14141A;font-size:.95rem}
+  .ki-b-feats li{background:rgba(255,255,255,.72);border:1px solid rgba(20,20,26,.08);border-radius:12px;padding:8px 12px}
+  .ki-b-cta{margin-top:auto}
+  .ki-b-note{display:block;text-align:center;margin-top:10px;font-weight:800;color:#3F3F4A;font-size:.88rem}
+  .ki-b-close{position:absolute;top:10px;left:10px;z-index:3;width:36px;height:36px;min-height:36px;border-radius:50%;border:none;background:rgba(20,20,26,.78);color:#fff;font-size:1.05rem;font-weight:900;cursor:pointer;display:grid;place-items:center}
+  .ki-b-close:hover{background:#E50914}
+}
+@media(max-width:1023px){
+  .ki-mobile{display:block;padding:44px 0;background:linear-gradient(135deg,#FFF7D6 0%,#FFE3EC 38%,#D9F2FF 72%,#E4FFE9 100%);color:#14141A;position:relative;overflow:hidden}
+  .ki-mobile .ki-m-badge{display:inline-block;background:#14141A;color:#FFD60A;font-weight:900;border-radius:999px;padding:6px 16px;font-size:.9rem;transform:rotate(-2deg);margin-bottom:14px}
+  .ki-mobile h2{font-size:clamp(1.7rem,7vw,2.3rem);font-weight:900;color:#14141A;line-height:1.35}
+  .ki-mobile h2 .ki-name{color:#E50914}
+  .ki-mobile p{color:#33333E;font-weight:700;margin:8px 0 18px}
+  .ki-m-media{position:relative;border-radius:20px;overflow:hidden;border:4px solid #fff;box-shadow:0 24px 54px rgba(20,20,40,.35);aspect-ratio:16/9;background:#111}
+  .ki-m-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
+  .ki-m-media img.active{opacity:1}
+  .ki-m-feats{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
+  .ki-m-feats span{background:rgba(255,255,255,.78);border:1px solid rgba(20,20,26,.08);border-radius:999px;padding:7px 14px;font-weight:800;font-size:.92rem}
+  .ki-m-note{display:block;text-align:center;margin-top:10px;font-weight:800;color:#3F3F4A}
+}
+@media (prefers-reduced-motion: reduce){.ki-banner,.ki-b-media img,.ki-m-media img,body{transition:none}}
 </style>
 </head>
 <body>
@@ -384,32 +399,6 @@ body.modal-open{overflow:hidden}
 <main id="top">
 
 
-  <!-- KI PROMO -->
-  <section class="ki-promo" aria-label="تطبيق Ki">
-    <div class="wrap">
-      <div class="ki-head">
-        <div>
-          <h2>برنامج <span class="ki-name">Ki</span> وصل! 🚀</h2>
-          <p>عقلك الصناعي اللي بيتكلم مصري — شات وفويس وصور وتعديل، كل ده مجاناً</p>
-        </div>
-        <span class="ki-badge">جديد من كريم عاطف ✨</span>
-      </div>
-      <div class="ki-slider" id="kiSlider">
-        <div class="ki-slide active"><img src="assets/a71.jpg" alt="إعلان تطبيق Ki — كل أفكارك في مكان واحد" fetchpriority="high"></div>
-        <div class="ki-slide"><img src="assets/a72.jpg" alt="إعلان تطبيق Ki — مفيش حدود لخيالك" loading="lazy"></div>
-        <button class="ki-arrow ki-prev" type="button" aria-label="الصورة السابقة">‹</button>
-        <button class="ki-arrow ki-next" type="button" aria-label="الصورة التالية">›</button>
-        <div class="ki-dots" role="tablist" aria-label="صور إعلان Ki">
-          <button class="ki-dot active" type="button" aria-label="الصورة الأولى"></button>
-          <button class="ki-dot" type="button" aria-label="الصورة التانية"></button>
-        </div>
-      </div>
-      <div class="ki-cta-row">
-        <a class="btn btn-ki ki-download" href="https://drive.google.com/file/d/1pE8kvfrSGsrRAgWojZz4MN7MeYbjruQo/view?usp=drivesdk" target="_blank" rel="noopener">⬇ حمّل Ki مجاناً</a>
-        <span class="ki-note">للأندرويد • من غير أكواد ولا تسجيل</span>
-      </div>
-    </div>
-  </section>
 
   <!-- HERO -->
   <section class="hero">
@@ -617,6 +606,22 @@ body.modal-open{overflow:hidden}
         <p class="gen-error" id="awError" hidden></p>
         <p class="added-note" id="awDone" hidden></p>
       </form>
+    </div>
+  </section>
+
+  <!-- KI MOBILE PROMO (after works, before podcast) -->
+  <section class="ki-mobile" aria-label="تطبيق Ki">
+    <div class="wrap">
+      <span class="ki-m-badge">جديد من كريم عاطف ✨</span>
+      <h2>برنامج <span class="ki-name">Ki</span> وصل! 🚀</h2>
+      <p>عقلك الصناعي اللي بيتكلم مصري — شات وفويس وصور وتعديل، كل ده مجاناً</p>
+      <div class="ki-m-media ki-rotator">
+        <img class="active" src="assets/a71.jpg" alt="إعلان تطبيق Ki — كل أفكارك في مكان واحد" loading="lazy">
+        <img src="assets/a72.jpg" alt="إعلان تطبيق Ki — مفيش حدود لخيالك" loading="lazy">
+      </div>
+      <div class="ki-m-feats"><span>🎙️ فويس بالعامية</span><span>🖼️ ١٠ صور مجانية كل يوم</span><span>✨ تعديل صورتك بضغطة</span><span>💬 شات بلا حدود</span></div>
+      <a class="btn btn-ki ki-download" href="https://drive.google.com/file/d/1pE8kvfrSGsrRAgWojZz4MN7MeYbjruQo/view?usp=drivesdk" target="_blank" rel="noopener">⬇ حمّل Ki مجاناً</a>
+      <span class="ki-m-note">للأندرويد • من غير أكواد ولا تسجيل</span>
     </div>
   </section>
 
@@ -993,6 +998,31 @@ body.modal-open{overflow:hidden}
   </section>
 
 </main>
+
+<!-- KI VERTICAL BANNER (desktop, left, after hero) -->
+<aside class="ki-banner" id="kiBanner" aria-label="تطبيق Ki">
+  <button class="ki-b-close" id="kiBannerClose" type="button" aria-label="إغلاق إعلان Ki">✕</button>
+  <div class="ki-banner-inner">
+    <span class="ki-b-badge">جديد من كريم عاطف ✨</span>
+    <div class="ki-b-media ki-rotator">
+      <img class="active" src="assets/a71.jpg" alt="إعلان تطبيق Ki — كل أفكارك في مكان واحد" loading="lazy">
+      <img src="assets/a72.jpg" alt="إعلان تطبيق Ki — مفيش حدود لخيالك" loading="lazy">
+    </div>
+    <h2>برنامج <span class="ki-name">Ki</span> وصل! 🚀</h2>
+    <p>عقلك الصناعي اللي بيتكلم مصري وبيرد عليك فويس، وبيصمم ويعدّل صورك — كل ده مجاناً ومن غير أكواد.</p>
+    <ul class="ki-b-feats">
+      <li>🎙️ ابعت فويس… يرد عليك فويس</li>
+      <li>🖼️ ١٠ صور مجانية كل يوم</li>
+      <li>✨ عدّل صورتك لأي مكان في العالم</li>
+      <li>💬 شات وفويس بلا حدود</li>
+    </ul>
+    <div class="ki-b-cta">
+      <a class="btn btn-ki ki-download" href="https://drive.google.com/file/d/1pE8kvfrSGsrRAgWojZz4MN7MeYbjruQo/view?usp=drivesdk" target="_blank" rel="noopener">⬇ حمّل Ki مجاناً</a>
+      <span class="ki-b-note">للأندرويد • من غير تسجيل</span>
+    </div>
+  </div>
+</aside>
+
 
 <footer>
   <div class="wrap foot">
@@ -1591,28 +1621,31 @@ body.modal-open{overflow:hidden}
 
 <script>
 (function(){
-  var slides=document.querySelectorAll('#kiSlider .ki-slide');
-  var dots=document.querySelectorAll('#kiSlider .ki-dot');
-  if(slides.length<2) return;
-  var i=0, timer=null;
-  function show(n){
-    i=(n+slides.length)%slides.length;
-    slides.forEach(function(s,k){s.classList.toggle('active',k===i);});
-    dots.forEach(function(d,k){d.classList.toggle('active',k===i);});
+  // Rotate Ki ad images (banner + mobile)
+  document.querySelectorAll('.ki-rotator').forEach(function(box){
+    var imgs=box.querySelectorAll('img'); if(imgs.length<2) return;
+    var i=0;
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    setInterval(function(){ imgs[i].classList.remove('active'); i=(i+1)%imgs.length; imgs[i].classList.add('active'); },4500);
+  });
+  // Desktop vertical banner: appears after hero/showreel, sticky while browsing
+  var banner=document.getElementById('kiBanner');
+  var hero=document.querySelector('.hero');
+  if(!banner||!hero) return;
+  var dismissed=false;
+  try{ dismissed=sessionStorage.getItem('kiBannerDismissed')==='1'; }catch(e){}
+  function update(){
+    var pastHero=window.scrollY > hero.offsetTop + hero.offsetHeight - 140;
+    document.body.classList.toggle('ki-on', pastHero && !dismissed && window.innerWidth>=1024);
   }
-  function auto(){ clearInterval(timer); timer=setInterval(function(){show(i+1);},4500); }
-  document.querySelector('#kiSlider .ki-next').addEventListener('click',function(){show(i+1);auto();});
-  document.querySelector('#kiSlider .ki-prev').addEventListener('click',function(){show(i-1);auto();});
-  dots.forEach(function(d,k){d.addEventListener('click',function(){show(k);auto();});});
-  var slider=document.getElementById('kiSlider'), startX=null;
-  slider.addEventListener('touchstart',function(e){startX=e.touches[0].clientX;},{passive:true});
-  slider.addEventListener('touchend',function(e){
-    if(startX===null) return;
-    var dx=e.changedTouches[0].clientX-startX;
-    if(Math.abs(dx)>40){ show(dx>0?i-1:i+1); auto(); }
-    startX=null;
-  },{passive:true});
-  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches) auto();
+  window.addEventListener('scroll',update,{passive:true});
+  window.addEventListener('resize',update);
+  update();
+  document.getElementById('kiBannerClose').addEventListener('click',function(){
+    dismissed=true;
+    try{ sessionStorage.setItem('kiBannerDismissed','1'); }catch(e){}
+    update();
+  });
 })();
 </script>
 </body>
