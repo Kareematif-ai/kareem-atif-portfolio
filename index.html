@@ -264,7 +264,11 @@ footer{border-top:1px solid var(--red);padding:28px 0 90px;color:var(--faint);fo
 
 /* Add work form */
 .addwork{margin-top:30px}
-#addWorkForm[hidden]{display:none!important}
+#addWorkForm[hidden],#ownerStats[hidden]{display:none!important}
+.owner-stats{background:#1A1A1E;border:1px solid #2A2A30;border-radius:16px;padding:22px;margin:0 0 22px;text-align:center}
+.owner-stats h3{margin:0 0 8px;font-size:1.1rem}
+.owner-stats .num{font-size:2.6rem;font-weight:800;color:#E50914;line-height:1.1}
+.owner-stats p{margin:6px 0 0;color:#9CA3AF;font-size:.9rem}
 .addwork .gen-fields{grid-template-columns:1fr 1fr}
 @media(max-width:640px){.addwork .gen-fields{grid-template-columns:1fr}}
 .addwork input[type="file"]{padding:10px 14px}
@@ -500,6 +504,12 @@ body.modal-open{overflow:hidden}
 
 
 
+      </div>
+
+      <div class="owner-stats" id="ownerStats" hidden>
+        <h3>زيارات الموقع</h3>
+        <div class="num" id="visitCount">…</div>
+        <p id="visitNote">إجمالي عدد مرات فتح الموقع</p>
       </div>
 
       <form class="gen addwork" id="addWorkForm" novalidate hidden>
@@ -1404,11 +1414,34 @@ body.modal-open{overflow:hidden}
         var hex = Array.from(new Uint8Array(buf)).map(function(b){ return b.toString(16).padStart(2,'0'); }).join('');
         if (hex === HASH) {
           form.hidden = false;
+          var stats = document.getElementById('ownerStats');
+          if (stats) {
+            stats.hidden = false;
+            fetch('https://abacus.jasoncameron.dev/get/kareematif-ai-portfolio/visits')
+              .then(function(r){ return r.json(); })
+              .then(function(d){
+                document.getElementById('visitCount').textContent =
+                  (d && typeof d.value === 'number') ? d.value.toLocaleString('ar-EG') : '—';
+              })
+              .catch(function(){
+                document.getElementById('visitCount').textContent = '—';
+                document.getElementById('visitNote').textContent = 'تعذر جلب العدد دلوقتي — جرّب تاني بعد شوية';
+              });
+          }
           form.scrollIntoView({behavior:'smooth', block:'center'});
         }
       }).catch(function(){});
     }
   });
+})();
+</script>
+<script>
+(function(){
+  try {
+    if (sessionStorage.getItem('ka_visit_counted')) return;
+    sessionStorage.setItem('ka_visit_counted','1');
+    fetch('https://abacus.jasoncameron.dev/hit/kareematif-ai-portfolio/visits').catch(function(){});
+  } catch(e) {}
 })();
 </script>
 </body>
