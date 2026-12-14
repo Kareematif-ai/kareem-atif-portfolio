@@ -338,54 +338,12 @@ body.modal-open{overflow:hidden}
 .cform .err{border-color:#F87171!important}
 
 
-/* Ki vertical banner (desktop) + mobile section */
-.btn-ki{background:linear-gradient(90deg,#E50914,#FF7A00);color:#fff;font-size:1.15rem;padding:15px 30px;border-radius:999px;box-shadow:0 14px 34px rgba(229,9,20,.45);width:100%}
-.btn-ki:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(229,9,20,.55)}
-.ki-banner{display:none}
-.ki-mobile{display:none}
-@media(min-width:1024px){
-  body{transition:padding-left .45s ease}
-  body.ki-on{padding-left:304px}
-  body.ki-on header .nav{padding-left:20px;padding-right:20px}
-  .ki-banner{display:block;position:fixed;left:16px;top:86px;bottom:16px;width:272px;z-index:55;border-radius:24px;overflow:hidden;background:linear-gradient(170deg,#FFF3C4 0%,#FFE0EC 34%,#D6F0FF 68%,#DFFFE6 100%);color:#14141A;box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 3px #fff,0 0 42px rgba(255,180,0,.35);transform:translateX(-115%);opacity:0;pointer-events:none;transition:transform .5s cubic-bezier(.2,.9,.25,1),opacity .4s ease}
-  body.ki-on .ki-banner{transform:none;opacity:1;pointer-events:auto}
-  .ki-banner-inner{height:100%;display:flex;flex-direction:column;padding:16px;overflow-y:auto;scrollbar-width:none}
-  .ki-banner-inner::-webkit-scrollbar{display:none}
-  .ki-b-badge{align-self:flex-start;background:#14141A;color:#FFD60A;font-weight:900;border-radius:999px;padding:5px 14px;font-size:.85rem;transform:rotate(-2deg);margin-bottom:12px}
-  .ki-b-media{position:relative;border-radius:16px;overflow:hidden;border:3px solid #fff;box-shadow:0 16px 36px rgba(20,20,40,.35);aspect-ratio:16/10.5;background:#111;flex:none}
-  .ki-b-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
-  .ki-b-media img.active{opacity:1}
-  .ki-banner h2{font-size:1.65rem;font-weight:900;line-height:1.35;margin:16px 0 6px;color:#14141A}
-  .ki-banner h2 .ki-name{color:#E50914}
-  .ki-banner p{margin:0 0 14px;color:#33333E;font-weight:700;line-height:1.7;font-size:.98rem}
-  .ki-b-feats{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px;font-weight:800;color:#14141A;font-size:.95rem}
-  .ki-b-feats li{background:rgba(255,255,255,.72);border:1px solid rgba(20,20,26,.08);border-radius:12px;padding:8px 12px}
-  .ki-b-cta{margin-top:auto}
-  .ki-b-note{display:block;text-align:center;margin-top:10px;font-weight:800;color:#3F3F4A;font-size:.88rem}
-  .ki-b-close{position:absolute;top:10px;left:10px;z-index:3;width:36px;height:36px;min-height:36px;border-radius:50%;border:none;background:rgba(20,20,26,.78);color:#fff;font-size:1.05rem;font-weight:900;cursor:pointer;display:grid;place-items:center}
-  .ki-b-close:hover{background:#E50914}
-}
-@media(max-width:1023px){
-  .ki-mobile{display:block;padding:44px 0;background:linear-gradient(135deg,#FFF7D6 0%,#FFE3EC 38%,#D9F2FF 72%,#E4FFE9 100%);color:#14141A;position:relative;overflow:hidden}
-  .ki-mobile .ki-m-badge{display:inline-block;background:#14141A;color:#FFD60A;font-weight:900;border-radius:999px;padding:6px 16px;font-size:.9rem;transform:rotate(-2deg);margin-bottom:14px}
-  .ki-mobile h2{font-size:clamp(1.7rem,7vw,2.3rem);font-weight:900;color:#14141A;line-height:1.35}
-  .ki-mobile h2 .ki-name{color:#E50914}
-  .ki-mobile p{color:#33333E;font-weight:700;margin:8px 0 18px}
-  .ki-m-media{position:relative;border-radius:20px;overflow:hidden;border:4px solid #fff;box-shadow:0 24px 54px rgba(20,20,40,.35);aspect-ratio:16/9;background:#111}
-  .ki-m-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
-  .ki-m-media img.active{opacity:1}
-  .ki-m-feats{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
-  .ki-m-feats span{background:rgba(255,255,255,.78);border:1px solid rgba(20,20,26,.08);border-radius:999px;padding:7px 14px;font-weight:800;font-size:.92rem}
-  .ki-m-note{display:block;text-align:center;margin-top:10px;font-weight:800;color:#3F3F4A}
-}
-@media (prefers-reduced-motion: reduce){.ki-banner,.ki-b-media img,.ki-m-media img,body{transition:none}}
-
-/* Full-site video background (character transformation) */
+/* Full-site video background (After Sunset invasion) */ (character transformation) */
 html{background:#0E0E11}
 body{background:transparent}
 .site-bg{position:fixed;inset:0;height:100lvh;z-index:0;overflow:hidden;background:#0E0E11 url("assets/a75.jpg") center 18%/cover no-repeat}
-.site-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%;pointer-events:none;filter:brightness(1.06) saturate(1.12)}
-.site-bg-overlay{position:fixed;inset:0;height:100lvh;z-index:0;pointer-events:none;background:linear-gradient(to bottom,rgba(14,14,17,.16),rgba(14,14,17,.34) 55%,rgba(14,14,17,.44))}
+.site-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none;filter:brightness(1.12) saturate(1.18) contrast(1.05)}
+.site-bg-overlay{position:fixed;inset:0;height:100lvh;z-index:0;pointer-events:none;background:linear-gradient(to bottom,rgba(14,14,17,.08),rgba(14,14,17,.22) 60%,rgba(14,14,17,.34))}
 header{z-index:50}
 main,footer{position:relative;z-index:1}
 main,section{background:transparent}
@@ -399,7 +357,7 @@ main,section{background:transparent}
 footer{background:rgba(14,14,17,.82)}
 h2,.lead{text-shadow:0 2px 14px rgba(0,0,0,.6)}
 @media(max-width:820px){.site-bg-overlay{background:linear-gradient(to bottom,rgba(14,14,17,.14),rgba(14,14,17,.36) 60%,rgba(14,14,17,.48))}}
-@media(prefers-reduced-motion:reduce){.site-bg video{display:none}}
+
 
 /* ===== Chic upgrades ===== */
 .hero-name .w,.hero-role .w{display:inline-block;opacity:0;transform:translateY(34px) rotate(1.2deg);filter:blur(6px);animation:wordIn .85s cubic-bezier(.2,.9,.25,1) forwards;animation-delay:calc(var(--i)*.14s)}
@@ -520,7 +478,7 @@ h2,.lead,.sec-head p,.hero-content{text-shadow:0 2px 16px rgba(0,0,0,.85),0 1px 
   <!-- STATS COUNTERS -->
   <div class="stats-strip" aria-label="أرقام سريعة">
     <div class="wrap stats-strip-grid">
-      <div class="stat"><b><span class="count" data-target="19">0</span></b><span>عمل في سابقة الأعمال</span></div>
+      <div class="stat"><b><span class="count" data-target="22">0</span></b><span>عمل في سابقة الأعمال</span></div>
       <div class="stat"><b><span class="count" data-target="6">0</span></b><span>عملاء وبراندات اشتغلت معاهم</span></div>
       <div class="stat"><b><span class="count" data-target="3400">0</span><span class="plus">+</span></b><span>مشاهدة على يوتيوب</span></div>
       <div class="stat"><b><span class="count" data-target="3">0</span></b><span>منصات: إنستجرام ويوتيوب وفيسبوك</span></div>
@@ -531,8 +489,8 @@ h2,.lead,.sec-head p,.hero-content{text-shadow:0 2px 16px rgba(0,0,0,.85),0 1px 
   <section id="works">
     <div class="wrap">
       <div class="sec-head">
-        <h2>سابقة <span class="gold">أعمال</span> — <span class="gold">19 عمل</span></h2>
-        <p>كل عمل هنا اتبنى من الصفر: فكرة، سيناريو، شخصيات، إخراج ومونتاج — واضغط على أي عمل عشان تشوفه على إنستجرام.</p>
+        <h2>سابقة <span class="gold">أعمال</span> — <span class="gold">22 عمل</span></h2>
+        <p>كل عمل هنا اتبنى من الصفر: فكرة، سيناريو، شخصيات، إخراج ومونتاج — واضغط على أي عمل عشان تشوفه.</p>
       </div>
       <div class="filters" role="group" aria-label="تصفية الأعمال">
         <button class="chipbtn" data-filter="all" aria-pressed="true">الكل</button>
@@ -541,10 +499,21 @@ h2,.lead,.sec-head p,.hero-content{text-shadow:0 2px 16px rgba(0,0,0,.85),0 1px 
         <button class="chipbtn" data-filter="cartoon" aria-pressed="false">كارتون وشخصيات</button>
       </div>
       <div class="works" id="worksGrid">
-
         <article class="work" data-cat="film">
-          <div class="ph"><img src="assets/a7.jpg" alt="برج القاهرة مشتعلًا في مشهد من تريلر يوم النهاية" loading="lazy"><span class="cat">فيلم قصير</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
-          <div class="body"><h3>يوم النهاية</h3><p>تريلر سينمائي لخيال علمي مصري: القاهرة في لحظة انهيار، مبني كله بمشاهد مولّدة ومونتاج مشحون بالتوتر من أول ثانية.</p><a class="watch" href="https://www.instagram.com/p/18027823613954688/" target="_blank" rel="noopener">شاهد على إنستجرام ←</a></div>
+          <div class="ph"><img src="assets/a77.jpg" alt="بوستر فيلم بعد الغروب — غزو فضائي للقاهرة" loading="lazy"><span class="cat">فيلم قصير</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
+          <div class="body"><h3>بعد الغروب</h3><p>لو الفضائيين نزلوا التحرير.. هتستخبى فين؟ فيلم غزو فضائي للقاهرة من التحرير والأهرامات لحد الكرنك والسد العالي، وآخر رسالة: «إحنا لسه هنا».</p><a class="watch" href="https://youtube.com/shorts/56EsimUXuMo" target="_blank" rel="noopener">شاهد على يوتيوب ←</a></div>
+        </article>
+        <article class="work" data-cat="film">
+          <div class="ph"><img src="assets/a78.jpg" alt="غلاف فيديو هشدك في ٣ ثواني" loading="lazy"><span class="cat">صناعة محتوى</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
+          <div class="body"><h3>هشدّك في ٣ ثواني!</h3><p>٣ أجزاء لهوك فيرال يخلي المشاهد يكمل الفيديو، بأداء تمثيلي وكلمات مفتاحية بتظهر في لحظتها.</p><a class="watch" href="https://www.instagram.com/reel/Dg5l9w1Md6f/" target="_blank" rel="noopener">شاهد على إنستجرام ←</a></div>
+        </article>
+        <article class="work" data-cat="ad">
+          <div class="ph"><img src="assets/a79.jpg" alt="فيل واقف على سرير خشب عجب" loading="lazy"><span class="cat">إعلان أثاث فاخر</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
+          <div class="body"><h3>سرير يشيل فيل.. ومايتكسرش؟</h3><p>إعلان خشب عجب: فيل يدخل المعرض ويقف على السرير، قوة تتحمل وجمال يدوم.</p><a class="watch" href="https://youtube.com/shorts/jax7Zk2F2mk" target="_blank" rel="noopener">شاهد على يوتيوب ←</a></div>
+        </article>
+        <article class="work" data-cat="ad">
+          <div class="ph"><img src="assets/a80.jpg" alt="دكتور مصطفى جمال أمام برج إيفل في إعلان تأخر الحمل" loading="lazy"><span class="cat">إعلان طبي</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
+          <div class="body"><h3>سنين بتتعالج.. والمشكلة مش عندها!</h3><p>إعلان دكتور مصطفى جمال عن تأخر الحمل، رحلة حول العالم من غير ما الدكتور يسيب مكانه.</p><a class="watch" href="https://www.instagram.com/reel/DgxluLYuE8c/" target="_blank" rel="noopener">شاهد على إنستجرام ←</a></div>
         </article>
 
         <article class="work" data-cat="film">
@@ -694,23 +663,6 @@ h2,.lead,.sec-head p,.hero-content{text-shadow:0 2px 16px rgba(0,0,0,.85),0 1px 
       </form>
     </div>
   </section>
-
-  <!-- KI MOBILE PROMO (after works, before podcast) -->
-  <section class="ki-mobile" aria-label="تطبيق Ki">
-    <div class="wrap">
-      <span class="ki-m-badge">جديد من كريم عاطف ✨</span>
-      <h2>برنامج <span class="ki-name">Ki</span> وصل! 🚀</h2>
-      <p>عقلك الصناعي اللي بيفهمك بسرعة ودقة — ابعت فويس أو اكتب، ويرد عليك كتابة في ثواني، ويصمم ويعدّل صورك مجاناً</p>
-      <div class="ki-m-media ki-rotator">
-        <img class="active" src="assets/a71.jpg" alt="إعلان تطبيق Ki — كل أفكارك في مكان واحد" loading="lazy">
-        <img src="assets/a72.jpg" alt="إعلان تطبيق Ki — مفيش حدود لخيالك" loading="lazy">
-      </div>
-      <div class="ki-m-feats"><span>⚡ رد سريع ودقيق</span><span>🖼️ ١٠ صور مجانية كل يوم</span><span>✨ تعديل صورتك بضغطة</span><span>💬 شات بلا حدود</span></div>
-      <a class="btn btn-ki ki-download" href="https://drive.google.com/uc?id=1pE8kvfrSGsrRAgWojZz4MN7MeYbjruQo&export=download" target="_blank" rel="noopener">⬇ حمّل Ki مجاناً</a>
-      <span class="ki-m-note">للأندرويد • من غير أكواد ولا تسجيل</span>
-    </div>
-  </section>
-
   <!-- PODCAST -->
   <section id="podcast">
     <div class="wrap">
@@ -1084,32 +1036,6 @@ h2,.lead,.sec-head p,.hero-content{text-shadow:0 2px 16px rgba(0,0,0,.85),0 1px 
   </section>
 
 </main>
-
-<!-- KI VERTICAL BANNER (desktop, left, after hero) -->
-<aside class="ki-banner" id="kiBanner" aria-label="تطبيق Ki">
-  <button class="ki-b-close" id="kiBannerClose" type="button" aria-label="إغلاق إعلان Ki">✕</button>
-  <div class="ki-banner-inner">
-    <span class="ki-b-badge">جديد من كريم عاطف ✨</span>
-    <div class="ki-b-media ki-rotator">
-      <img class="active" src="assets/a71.jpg" alt="إعلان تطبيق Ki — كل أفكارك في مكان واحد" loading="lazy">
-      <img src="assets/a72.jpg" alt="إعلان تطبيق Ki — مفيش حدود لخيالك" loading="lazy">
-    </div>
-    <h2>برنامج <span class="ki-name">Ki</span> وصل! 🚀</h2>
-    <p>عقلك الصناعي اللي بيفهمك بسرعة ودقة — ابعت فويس أو اكتب، ويرد عليك كتابة في ثواني، وبيصمم ويعدّل صورك مجاناً ومن غير أكواد.</p>
-    <ul class="ki-b-feats">
-      <li>🎙️ ابعت فويس… يرد كتابة بسرعة</li>
-      <li>🖼️ ١٠ صور مجانية كل يوم</li>
-      <li>✨ عدّل صورتك لأي مكان في العالم</li>
-      <li>💬 شات بلا حدود</li>
-    </ul>
-    <div class="ki-b-cta">
-      <a class="btn btn-ki ki-download" href="https://drive.google.com/uc?id=1pE8kvfrSGsrRAgWojZz4MN7MeYbjruQo&export=download" target="_blank" rel="noopener">⬇ حمّل Ki مجاناً</a>
-      <span class="ki-b-note">للأندرويد • من غير تسجيل</span>
-    </div>
-  </div>
-</aside>
-
-
 <footer>
   <div class="wrap foot">
     <span>© كريم عاطف — مخرج فيديو بالذكاء الاصطناعي</span>
@@ -1522,10 +1448,10 @@ h2,.lead,.sec-head p,.hero-content{text-shadow:0 2px 16px rgba(0,0,0,.85),0 1px 
 /* Asset loader: images/video live as base64 text files (assets/aN.b64) so the
    site can be hosted from git; they are decoded to blob URLs on load. */
 (function(){
-  var MIME = {"a1": "image/webp", "a2": "image/webp", "a3": "image/webp", "a4": "image/webp", "a6": "image/webp", "a7": "image/jpeg", "a8": "image/jpeg", "a9": "image/jpeg", "a10": "image/jpeg", "a11": "image/jpeg", "a12": "image/jpeg", "a13": "image/jpeg", "a14": "image/jpeg", "a15": "image/jpeg", "a16": "image/webp", "a17": "video/mp4", "a18": "image/webp", "a19": "image/jpeg", "a30": "image/jpeg", "a31": "image/jpeg", "a32": "image/webp", "a33": "image/webp", "a34": "image/webp", "a35": "image/webp", "a36": "image/webp", "a37": "image/webp", "a38": "image/webp", "a39": "image/webp", "a40": "image/jpeg", "a41": "image/jpeg", "a42": "image/webp", "a44": "image/jpeg", "a50": "image/jpeg", "a51": "image/webp", "a52": "image/jpeg", "a53": "image/jpeg", "a54": "image/jpeg", "a55": "image/jpeg", "a56": "image/jpeg", "a57": "image/jpeg", "a58": "image/jpeg", "a59": "image/jpeg", "a60": "image/jpeg", "a71": "image/jpeg", "a72": "image/jpeg", "a73": "image/jpeg", "a74": "video/mp4", "a75": "image/jpeg", "a76": "image/jpeg"};
-  var SPLIT = {};
+  var MIME = {"a1": "image/webp", "a2": "image/webp", "a3": "image/webp", "a4": "image/webp", "a6": "image/webp", "a7": "image/jpeg", "a8": "image/jpeg", "a9": "image/jpeg", "a10": "image/jpeg", "a11": "image/jpeg", "a12": "image/jpeg", "a13": "image/jpeg", "a14": "image/jpeg", "a15": "image/jpeg", "a16": "image/webp", "a17": "video/mp4", "a18": "image/webp", "a19": "image/jpeg", "a30": "image/jpeg", "a31": "image/jpeg", "a32": "image/webp", "a33": "image/webp", "a34": "image/webp", "a35": "image/webp", "a36": "image/webp", "a37": "image/webp", "a38": "image/webp", "a39": "image/webp", "a40": "image/jpeg", "a41": "image/jpeg", "a42": "image/webp", "a44": "image/jpeg", "a50": "image/jpeg", "a51": "image/webp", "a52": "image/jpeg", "a53": "image/jpeg", "a54": "image/jpeg", "a55": "image/jpeg", "a56": "image/jpeg", "a57": "image/jpeg", "a58": "image/jpeg", "a59": "image/jpeg", "a60": "image/jpeg", "a73": "image/jpeg", "a74": "video/mp4", "a75": "image/jpeg", "a76": "image/jpeg", "a77": "image/jpeg", "a78": "image/jpeg", "a79": "image/jpeg", "a80": "image/jpeg"};
+  var SPLIT = {'a74':['a81','a82','a83','a84']};
   var names = Object.keys(MIME).sort(function(a,b){ var pri={'a75':0,'a74':1,'a44':2}; return (pri[a]===undefined?9:pri[a])-(pri[b]===undefined?9:pri[b]); });
-  var skipBg = (navigator.connection && navigator.connection.saveData) || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var skipBg = false;
   var urls = {};
   var left = names.length;
   function b64ToBlob(b64, type){
@@ -1623,7 +1549,7 @@ h2,.lead,.sec-head p,.hero-content{text-shadow:0 2px 16px rgba(0,0,0,.85),0 1px 
 <script>
 (function(){
   var NS = 'https://abacus.jasoncameron.dev';
-  var WORK_TITLES = ["يوم النهاية", "قصة عبودة", "NINO Chicken", "BLACK REDUJA", "تحوّل الشخصية", "حماتي النكدية", "داخل المعبد", "TIMELESS PYRAMIDS", "Egy Pants", "إعلان دكتور مصطفى جمال — نساء وتوليد", "TIMELESS PYRAMIDS — التاكسي الإيطالي", "سُكّر سويت | إعلان كارتون 3D", "توليب كافيه | إعلان سينمائي", "إعلان جهينة — عصير برتقال", "إعلان فودافون — مع بعض أقوى", "لما الكرتون يقابل الحقيقة", "إعلان نتفليكس — شاشة واحدة، ألف حكاية", "اللي محدش بيقولهولك عن فيديو الـ AI", "ازاى وشك يمثل من غير ما يتغير؟"];
+  var WORK_TITLES = ["بعد الغروب", "هشدّك في ٣ ثواني!", "سرير يشيل فيل.. ومايتكسرش؟", "سنين بتتعالج.. والمشكلة مش عندها!", "قصة عبودة", "NINO Chicken", "BLACK REDUJA", "تحوّل الشخصية", "حماتي النكدية", "داخل المعبد", "TIMELESS PYRAMIDS", "Egy Pants", "إعلان دكتور مصطفى جمال — نساء وتوليد", "TIMELESS PYRAMIDS — التاكسي الإيطالي", "سُكّر سويت | إعلان كارتون 3D", "توليب كافيه | إعلان سينمائي", "إعلان جهينة — عصير برتقال", "إعلان فودافون — مع بعض أقوى", "لما الكرتون يقابل الحقيقة", "إعلان نتفليكس — شاشة واحدة، ألف حكاية", "اللي محدش بيقولهولك عن فيديو الـ AI", "ازاى وشك يمثل من غير ما يتغير؟"];
   function hit(key){ try { fetch(NS + '/hit/kareematif-ai-portfolio/' + key).catch(function(){}); } catch(e){} }
   function get(key){
     return fetch(NS + '/get/kareematif-ai-portfolio/' + key)
@@ -1663,12 +1589,6 @@ h2,.lead,.sec-head p,.hero-content{text-shadow:0 2px 16px rgba(0,0,0,.85),0 1px 
       a.addEventListener('click', function(){ hit('wa-clicks'); });
     });
   } catch(e) {}
-  /* Ki download clicks */
-  try {
-    document.querySelectorAll('a.ki-download').forEach(function(a){
-      a.addEventListener('click', function(){ hit('ki-downloads'); });
-    });
-  } catch(e) {}
   /* Contact-form submits (valid only) */
   try {
     var cf = document.getElementById('contactForm');
@@ -1689,7 +1609,7 @@ h2,.lead,.sec-head p,.hero-content{text-shadow:0 2px 16px rgba(0,0,0,.85),0 1px 
   }
   window.__kaLoadStats = function(){
     var keys = ['visits','src-instagram','src-whatsapp','src-google','src-facebook','src-youtube','src-direct',
-      'dev-mobile','dev-desktop','wa-clicks','form-submits','ki-downloads'];
+      'dev-mobile','dev-desktop','wa-clicks','form-submits'];
     for (var i = 1; i <= WORK_TITLES.length; i++) keys.push('work-' + i);
     Promise.all(keys.map(get)).then(function(vals){
       var m = {}; keys.forEach(function(k, i){ m[k] = vals[i]; });
@@ -1706,41 +1626,11 @@ h2,.lead,.sec-head p,.hero-content{text-shadow:0 2px 16px rgba(0,0,0,.85),0 1px 
       var works = WORK_TITLES.map(function(t, i){ return [t, m['work-' + (i + 1)] || 0]; })
         .sort(function(a, b){ return b[1] - a[1]; }).slice(0, 5);
       rows('statWorks', works);
-      rows('statCta', [['ضغطات واتساب', m['wa-clicks']], ['طلبات فورم التواصل', m['form-submits']], ['ضغطات تحميل Ki', m['ki-downloads']]]);
+      rows('statCta', [['ضغطات واتساب', m['wa-clicks']], ['طلبات فورم التواصل', m['form-submits']]]);
     }).catch(function(){
       document.getElementById('visitNote').textContent = 'تعذر جلب العدد دلوقتي — جرّب تاني بعد شوية';
     });
   };
-})();
-</script>
-
-<script>
-(function(){
-  // Rotate Ki ad images (banner + mobile)
-  document.querySelectorAll('.ki-rotator').forEach(function(box){
-    var imgs=box.querySelectorAll('img'); if(imgs.length<2) return;
-    var i=0;
-    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    setInterval(function(){ imgs[i].classList.remove('active'); i=(i+1)%imgs.length; imgs[i].classList.add('active'); },4500);
-  });
-  // Desktop vertical banner: appears after hero/showreel, sticky while browsing
-  var banner=document.getElementById('kiBanner');
-  var hero=document.querySelector('.hero');
-  if(!banner||!hero) return;
-  var dismissed=false;
-  try{ dismissed=sessionStorage.getItem('kiBannerDismissed')==='1'; }catch(e){}
-  function update(){
-    var pastHero=window.scrollY > hero.offsetTop + hero.offsetHeight - 140;
-    document.body.classList.toggle('ki-on', pastHero && !dismissed && window.innerWidth>=1024);
-  }
-  window.addEventListener('scroll',update,{passive:true});
-  window.addEventListener('resize',update);
-  update();
-  document.getElementById('kiBannerClose').addEventListener('click',function(){
-    dismissed=true;
-    try{ sessionStorage.setItem('kiBannerDismissed','1'); }catch(e){}
-    update();
-  });
 })();
 </script>
 
