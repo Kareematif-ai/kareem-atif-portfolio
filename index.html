@@ -338,7 +338,7 @@ body.modal-open{overflow:hidden}
 .cform .err{border-color:#FF9A66!important}
 
 
-/* Full-site video background (After Sunset invasion) */ (character transformation) */
+/* Full-site video background (character transformation showreel) */
 html{background:#0E0E11}
 body{background:transparent}
 .site-bg{position:fixed;inset:0;height:100lvh;z-index:0;overflow:hidden;background:#11100F}
@@ -527,8 +527,7 @@ h1,h2{letter-spacing:-.01em}
 </head>
 <body>
 <div class="site-bg" aria-hidden="true"><video id="bgVideo" autoplay muted loop playsinline preload="auto" fetchpriority="high"><source src="assets/a74.mp4" type="video/mp4"></video></div>
-<script>/* Start fetching the background invasion video immediately, before the rest of the page/assets. */
-window.__bgVideoParts=["a81","a82","a83","a84"].map(function(p){return fetch("assets/"+p+".b64").then(function(r){if(!r.ok)throw new Error("HTTP "+r.status+" "+p);return r.text();});});</script><div class="site-bg-overlay" aria-hidden="true"></div>
+<div class="site-bg-overlay" aria-hidden="true"></div>
 
 
 <header>
@@ -621,7 +620,7 @@ window.__bgVideoParts=["a81","a82","a83","a84"].map(function(p){return fetch("as
       <div class="works" id="worksGrid">
         <article class="work" data-cat="film">
           <div class="ph"><img src="assets/a77.jpg" alt="بوستر فيلم بعد الغروب — غزو فضائي للقاهرة" loading="lazy"><span class="cat">فيلم قصير</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
-          <div class="body"><h3>بعد الغروب</h3><p>لو الفضائيين نزلوا التحرير.. هتستخبى فين؟ فيلم غزو فضائي للقاهرة من التحرير والأهرامات لحد الكرنك والسد العالي، وآخر رسالة: «إحنا لسه هنا».</p><a class="watch" href="https://youtube.com/shorts/56EsimUXuMo" target="_blank" rel="noopener">شاهد على يوتيوب <svg class="arr-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a></div>
+          <div class="body"><h3>بعد الغروب</h3><p>لو الفضائيين نزلوا التحرير.. هتستخبى فين؟ فيلم غزو فضائي للقاهرة من التحرير والأهرامات لحد الكرنك والسد العالي، وآخر رسالة: «إحنا لسه هنا».</p><a class="watch" href="https://youtube.com/shorts/Ldr8JJ25fDQ" target="_blank" rel="noopener">شاهد على يوتيوب <svg class="arr-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a></div>
         </article>
         <article class="work" data-cat="film">
           <div class="ph"><img src="assets/a78.jpg" alt="غلاف فيديو هشدك في ٣ ثواني" loading="lazy"><span class="cat">صناعة محتوى</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
@@ -1577,7 +1576,7 @@ window.__bgVideoParts=["a81","a82","a83","a84"].map(function(p){return fetch("as
    site can be hosted from git; they are decoded to blob URLs on load. */
 (function(){
   var MIME = {"a1": "image/webp", "a2": "image/webp", "a3": "image/webp", "a4": "image/webp", "a6": "image/webp", "a7": "image/jpeg", "a8": "image/jpeg", "a9": "image/jpeg", "a10": "image/jpeg", "a11": "image/jpeg", "a12": "image/jpeg", "a13": "image/jpeg", "a14": "image/jpeg", "a15": "image/jpeg", "a16": "image/webp", "a17": "video/mp4", "a18": "image/webp", "a19": "image/jpeg", "a30": "image/jpeg", "a31": "image/jpeg", "a32": "image/webp", "a33": "image/webp", "a34": "image/webp", "a35": "image/webp", "a36": "image/webp", "a37": "image/webp", "a38": "image/webp", "a39": "image/webp", "a40": "image/jpeg", "a41": "image/jpeg", "a42": "image/webp", "a44": "image/jpeg", "a50": "image/jpeg", "a51": "image/webp", "a52": "image/jpeg", "a53": "image/jpeg", "a54": "image/jpeg", "a55": "image/jpeg", "a56": "image/jpeg", "a57": "image/jpeg", "a58": "image/jpeg", "a59": "image/jpeg", "a60": "image/jpeg", "a73": "image/jpeg", "a74": "video/mp4", "a76": "image/jpeg", "a77": "image/jpeg", "a78": "image/jpeg", "a79": "image/jpeg", "a80": "image/jpeg"};
-  var SPLIT = {'a74':['a81','a82','a83','a84']};
+  var SPLIT = {"a74": ["a85","a86","a87","a88","a89"]};
   var names = Object.keys(MIME).sort(function(a,b){ var pri={'a74':0,'a44':1}; return (pri[a]===undefined?9:pri[a])-(pri[b]===undefined?9:pri[b]); });
   var skipBg = false;
   var urls = {};
@@ -1633,7 +1632,7 @@ window.__bgVideoParts=["a81","a82","a83","a84"].map(function(p){return fetch("as
       done();
     }).catch(function(e){ console.error('asset failed', n, e); done(); });
   }
-  /* Background invasion video first, alone with no poster, so it starts immediately; rest after it. */
+  /* Background showreel first; rest after it. */
   var rest = names.filter(function(n){ return n!=='a74' && n!=='a17'; });
   var restStarted = false;
   function startRest(){
