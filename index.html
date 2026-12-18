@@ -579,12 +579,21 @@ a[href*="wa.me"] svg{filter:drop-shadow(0 0 7px rgba(37,211,102,.95)) drop-shado
 @media(max-width:640px){#spotlight{width:300px;height:300px}#timecode{font-size:10px;bottom:84px}.lens-wrap{width:128px;height:128px}}
 @media(prefers-reduced-motion:reduce){#clapperIntro{display:none}.film-track{animation:none}}
 </style>
-</head>
+
+<style id="showreel-20261218">
+.hero-showreel{position:absolute;inset:0;overflow:hidden;z-index:0;background:#0b0b0f}
+.hero-showreel iframe{position:absolute;top:50%;left:50%;width:177.78vh;height:56.25vw;min-width:100%;min-height:100%;transform:translate(-50%,-50%);border:0;pointer-events:none}
+.hero .hero-overlay{z-index:1}.hero-content{z-index:2}
+#showreel{padding:64px 0}
+.showreel-frame{max-width:420px;margin:0 auto;aspect-ratio:9/16;border-radius:22px;overflow:hidden;border:3px solid rgba(229,194,135,.5);box-shadow:0 0 36px rgba(229,194,135,.35),0 24px 60px rgba(0,0,0,.55);background:#000}
+.showreel-frame iframe{width:100%;height:100%;border:0;display:block}
+.showreel-note{text-align:center;color:#cfc4b2;margin-top:16px}
+</style></head>
 <body>
 <div id="clapperIntro" aria-hidden="true"><div class="clap"><div class="stick"></div><div class="board"><small>KA STUDIO • SCENE 01 • TAKE 01</small><h2>KAREEM ATIF</h2><p>AI Video Director 🎬</p></div></div></div>
 <div id="spotlight" aria-hidden="true"></div><div id="timecode" aria-hidden="true">00:00:00:00</div>
 
-<div class="site-bg" aria-hidden="true"><video id="bgVideo" autoplay muted loop playsinline preload="auto" fetchpriority="high"><source src="assets/a74.mp4" type="video/mp4"></video></div>
+<div class="site-bg" aria-hidden="true"><video id="bgVideo" muted loop playsinline preload="none" aria-hidden="true"></video></div>
 <div class="site-bg-overlay" aria-hidden="true"></div>
 
 
@@ -606,7 +615,7 @@ a[href*="wa.me"] svg{filter:drop-shadow(0 0 7px rgba(37,211,102,.95)) drop-shado
 
 
   <!-- HERO -->
-  <section class="hero">
+  <section class="hero"><div class="hero-showreel" aria-hidden="true"><iframe src="https://www.youtube-nocookie.com/embed/WkILivha6jQ?autoplay=1&mute=1&loop=1&playlist=WkILivha6jQ&controls=0&playsinline=1&rel=0&modestbranding=1" title="Showreel" allow="autoplay; encrypted-media" loading="eager"></iframe></div>
     
     <div class="hero-overlay" aria-hidden="true"></div>
     <div class="wrap hero-content">
@@ -662,6 +671,15 @@ a[href*="wa.me"] svg{filter:drop-shadow(0 0 7px rgba(37,211,102,.95)) drop-shado
     </div>
   </div>
 
+  
+  <!-- SHOWREEL -->
+  <section id="showreel">
+    <div class="wrap">
+      <div class="sec-head"><h2>🎬 <span class="gold">Showreel</span></h2><p>أقوى وأحدث شغل — بيشتغل لوحده، وكمّل في القايمة لأقوى الفيديوهات.</p></div>
+      <div class="showreel-frame"><iframe src="https://www.youtube-nocookie.com/embed/WkILivha6jQ?autoplay=1&mute=1&loop=1&playlist=WkILivha6jQ,jax7Zk2F2mk,jh7y4Hw82Eo,NX_xyGAkoT0,f7MwBZB4KuA,5Eqgw_qZ7MA,TEg5KV9oQ58,Ldr8JJ25fDQ,53N1M0ivZlk&playsinline=1&rel=0" title="Kareem Atif Showreel" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+      <p class="showreel-note">الهرم وقف على كارت بـ50 جنيه! — وبعده أقوى الأعمال بالترتيب.</p>
+    </div>
+  </section>
   <!-- WORKS -->
   <section id="works">
     <div class="wrap">
