@@ -623,6 +623,14 @@ body.cinema #spotlight{width:640px;height:640px;background:radial-gradient(circl
 .btn::before,.btn::after{content:"";position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:#0b0b0f;transform:translateY(-50%)}
 .btn::before{left:-8px}.btn::after{right:-8px}
 .scene-label{display:inline-block;font-family:ui-monospace,monospace;letter-spacing:4px;color:#0b0b0f;background:linear-gradient(90deg,#e5c287,#f7e3ae);padding:7px 18px;border-radius:6px;font-weight:900;margin-bottom:14px;box-shadow:0 0 20px rgba(229,194,135,.55);direction:ltr}
+</style>
+<style id="soft-polish-20261218">
+.work .ph,.showreel-frame,.film-strip{box-shadow:0 0 28px rgba(255,214,150,.28),0 0 64px rgba(255,190,110,.16)}
+.work:hover .ph{box-shadow:0 0 36px rgba(255,214,150,.45),0 0 80px rgba(255,190,110,.25)}
+.hero-showreel::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,transparent 40%,rgba(255,205,130,.10) 72%,rgba(0,0,0,.28));pointer-events:none}
+.sec-head h2,.the-end h2{opacity:0;transform:translateY(26px);filter:blur(5px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.9,.25,1),filter .9s ease}
+.sec-head h2.in,.the-end h2.in{opacity:1;transform:none;filter:none}
+@media(prefers-reduced-motion:reduce){.sec-head h2,.the-end h2{opacity:1;transform:none;filter:none;transition:none}}
 </style></head>
 <body>
 <div id="clapperIntro" aria-hidden="true"><div class="clap"><div class="stick"></div><div class="board"><small>KA STUDIO • SCENE 01 • TAKE 01</small><h2>KAREEM ATIF</h2><p>AI Video Director 🎬</p></div></div></div>
@@ -1976,5 +1984,11 @@ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([v],{type:
 <script id="ticket-scene-js">
 (function(){var scenes=[['showreel','SCENE 01'],['works','SCENE 02'],['tips','SCENE 03'],['before-after','SCENE 04'],['services','SCENE 05'],['digital-card','SCENE 06'],['contact-form','FINAL SCENE']];
 scenes.forEach(function(x){var sec=document.getElementById(x[0]);if(!sec)return;var head=sec.querySelector('.sec-head')||sec;var l=document.createElement('span');l.className='scene-label';l.textContent='🎬 '+x[1];head.prepend(l);});})();
+</script>
+<script id="soft-polish-js">
+(function(){var els=document.querySelectorAll('.sec-head h2,.the-end h2');
+if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.25});
+els.forEach(function(e){io.observe(e);});})();
 </script></body>
 </html>
