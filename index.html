@@ -547,8 +547,43 @@ a[href*="facebook.com/KAStudi0"] svg{filter:drop-shadow(0 0 7px rgba(24,119,242,
 a[href*="wa.me"] svg{filter:drop-shadow(0 0 7px rgba(37,211,102,.95)) drop-shadow(0 0 18px rgba(37,211,102,.7))!important}
 .fab{box-shadow:0 0 24px rgba(37,211,102,.75),0 0 54px rgba(37,211,102,.4)!important}
 </style>
+
+<style id="director-touches-20261218">
+#clapperIntro{position:fixed;inset:0;z-index:9999;background:#070709;display:flex;align-items:center;justify-content:center;animation:clapOut .5s ease 1.9s forwards;cursor:pointer}
+#clapperIntro .clap{width:min(480px,90vw);filter:drop-shadow(0 24px 50px rgba(0,0,0,.7))}
+#clapperIntro .stick{height:52px;background:repeating-linear-gradient(115deg,#111 0 40px,#f5f0e6 40px 80px);border:4px solid #26262e;border-radius:10px 10px 0 0;transform-origin:0 100%;animation:stickClap 1.5s ease both}
+#clapperIntro .board{background:#15151c;border:4px solid #26262e;border-top:none;border-radius:0 0 14px 14px;padding:24px;text-align:center;color:#fff}
+#clapperIntro small{letter-spacing:3px;color:#e5c287}#clapperIntro h2{font-size:clamp(32px,8vw,52px);margin:8px 0}
+@keyframes stickClap{0%,40%{transform:rotate(-22deg)}60%,100%{transform:rotate(0)}}
+@keyframes clapOut{to{opacity:0;visibility:hidden}}
+#spotlight{position:fixed;width:440px;height:440px;border-radius:50%;pointer-events:none;z-index:60;background:radial-gradient(circle,rgba(255,214,140,.20),rgba(255,180,80,.07) 45%,transparent 70%);transform:translate(-50%,-50%);left:50%;top:30%;mix-blend-mode:screen}
+#timecode{position:fixed;bottom:14px;left:14px;z-index:70;font-family:ui-monospace,monospace;font-size:12px;letter-spacing:2px;color:#e5c287;background:rgba(0,0,0,.55);border:1px solid rgba(229,194,135,.4);padding:5px 9px;border-radius:7px;direction:ltr}
+.btn-action{background:linear-gradient(145deg,#c0392b,#e67e22)!important;color:#fff!important;box-shadow:0 0 22px rgba(230,126,34,.75),0 0 48px rgba(192,57,43,.45)!important;font-weight:900;letter-spacing:1px}
+.film-strip{background:#050507;border-top:14px dotted #2c2c34;border-bottom:14px dotted #2c2c34;padding:10px 0;overflow:hidden}
+.film-track{display:flex;gap:10px;width:max-content;animation:filmMove 30s linear infinite}
+.film-track img{width:128px;height:176px;object-fit:cover;border-radius:6px}
+@keyframes filmMove{to{transform:translateX(50%)}}
+.lens-wrap{width:158px;height:158px;border-radius:50%;margin:22px 0;position:relative;overflow:hidden;border:6px solid #26262e;box-shadow:0 0 0 3px rgba(229,194,135,.55),0 0 34px rgba(229,194,135,.45)}
+.lens-wrap img{width:100%;height:100%;object-fit:cover;animation:lensZoom 2.4s ease both}
+.lens-wrap::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(0,0,0,.85) 0 12%,transparent 12% 25%,rgba(0,0,0,.85) 25% 37%,transparent 37% 50%,rgba(0,0,0,.85) 50% 62%,transparent 62% 75%,rgba(0,0,0,.85) 75% 87%,transparent 87%);animation:aperture 2.4s ease both}
+@keyframes aperture{from{transform:rotate(0) scale(1);opacity:1}to{transform:rotate(70deg) scale(1.9);opacity:0}}
+@keyframes lensZoom{from{transform:scale(1.35)}to{transform:scale(1)}}
+.director-chair{max-width:520px;margin:0 auto;text-align:center}
+.chair-back{background:linear-gradient(180deg,#1d1d24,#121218);border:3px solid #3a2f18;border-radius:16px;padding:30px 18px;box-shadow:0 0 34px rgba(229,194,135,.28)}
+.chair-back b{display:block;font-size:clamp(28px,7vw,44px);letter-spacing:3px;color:#fff}
+.chair-back span{color:#e5c287;letter-spacing:6px;font-weight:800}
+.chair-legs{display:flex;justify-content:space-between;padding:0 46px}.chair-legs i{display:block;width:10px;height:74px;background:#3a2f18;transform:rotate(9deg)}.chair-legs i:last-child{transform:rotate(-9deg)}
+.the-end{text-align:center;padding:56px 16px 8px}
+.the-end h2{font-size:clamp(44px,11vw,84px);letter-spacing:8px;margin:0;color:#fff;text-shadow:0 0 26px rgba(229,194,135,.55)}
+.the-end p{color:#e5c287;font-size:1.15rem}
+@media(max-width:640px){#spotlight{width:300px;height:300px}#timecode{font-size:10px;bottom:84px}.lens-wrap{width:128px;height:128px}}
+@media(prefers-reduced-motion:reduce){#clapperIntro{display:none}.film-track{animation:none}}
+</style>
 </head>
 <body>
+<div id="clapperIntro" aria-hidden="true"><div class="clap"><div class="stick"></div><div class="board"><small>KA STUDIO • SCENE 01 • TAKE 01</small><h2>KAREEM ATIF</h2><p>AI Video Director 🎬</p></div></div></div>
+<div id="spotlight" aria-hidden="true"></div><div id="timecode" aria-hidden="true">00:00:00:00</div>
+
 <div class="site-bg" aria-hidden="true"><video id="bgVideo" autoplay muted loop playsinline preload="auto" fetchpriority="high"><source src="assets/a74.mp4" type="video/mp4"></video></div>
 <div class="site-bg-overlay" aria-hidden="true"></div>
 
@@ -1809,5 +1844,31 @@ a[href*="wa.me"] svg{filter:drop-shadow(0 0 7px rgba(37,211,102,.95)) drop-shado
 })();
 </script>
 
+
+<script id="director-touches-js">
+(function(){
+var intro=document.getElementById('clapperIntro'); if(intro){intro.addEventListener('click',function(){intro.remove()}); setTimeout(function(){intro.remove()},2600);}
+var spot=document.getElementById('spotlight'),tick=false;
+function move(x,y){if(tick)return;tick=true;requestAnimationFrame(function(){spot.style.left=x+'px';spot.style.top=y+'px';tick=false;});}
+addEventListener('pointermove',function(e){move(e.clientX,e.clientY)},{passive:true});
+addEventListener('touchmove',function(e){if(e.touches[0])move(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
+var tc=document.getElementById('timecode'),t0=Date.now();
+setInterval(function(){var d=Date.now()-t0,f=Math.floor(d/40)%25,sec=Math.floor(d/1000)%60,min=Math.floor(d/60000)%60,hr=Math.floor(d/3600000);
+tc.textContent=[hr,min,sec,f].map(function(n){return String(n).padStart(2,'0')}).join(':');},40);
+var cta=document.querySelector('.hero-cta');
+if(cta){var a=document.createElement('a');a.className='btn btn-action';a.href='#works';a.textContent='🎬 ACTION!';cta.prepend(a);}
+var hero=document.querySelector('.hero');
+if(hero){var lens=document.createElement('div');lens.className='lens-wrap';lens.innerHTML='<img src="assets/a73.jpg" alt="كريم عاطف">';var lead=hero.querySelector('.lead'); if(lead)lead.before(lens);
+var strip=document.createElement('div');strip.className='film-strip';strip.setAttribute('aria-hidden','true');
+var track=document.createElement('div');track.className='film-track';
+var imgs=[].slice.call(document.querySelectorAll('.work .ph img')).slice(0,8);
+imgs.concat(imgs).forEach(function(im){var c=document.createElement('img');c.src=im.src;c.alt='';c.loading='lazy';track.appendChild(c);});
+strip.appendChild(track); hero.after(strip);}
+var contact=document.getElementById('contact-form');
+if(contact){var end=document.createElement('section');end.className='the-end';
+end.innerHTML='<div class="director-chair"><div class="chair-back"><b>KAREEM ATIF</b><span>DIRECTOR</span></div><div class="chair-legs"><i></i><i></i></div></div><h2>THE END</h2><p>…ولا دي بداية فيلمك؟ 🎬</p>';
+contact.before(end);}
+})();
+</script>
 </body>
 </html>
