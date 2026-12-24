@@ -2205,5 +2205,22 @@ document.querySelectorAll('.svc-row').forEach(function(row,i){
 });
 var v=document.getElementById('heroShowreel');if(v){v.muted=true;v.loop=true;v.playsInline=true;var p=v.play();if(p)p.catch(function(){});}
 })();</script>
+
+<style id="playing-cards-20261224">
+.nf-track{perspective:900px}
+.nf-track .work,.work{position:relative;border:2px solid #5E0B14!important;border-radius:16px!important;background:#111!important;box-shadow:0 0 0 1px rgba(255,45,70,.18),0 0 18px rgba(160,10,28,.45),0 14px 30px rgba(0,0,0,.65)!important;transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;will-change:transform;overflow:hidden}
+.nf-track .work::after,.work::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 48%,transparent 62%);transform:translateX(-120%);transition:transform .6s;pointer-events:none;z-index:3}
+.nf-track .work:hover,.nf-track .work:active,.work:hover,.work:active{box-shadow:0 0 0 1px rgba(255,60,85,.35),0 0 30px rgba(190,12,34,.65),0 20px 38px rgba(0,0,0,.7)!important}
+.nf-track .work:hover::after,.nf-track .work:active::after,.work:hover::after{transform:translateX(120%)}
+</style>
+<script id="playing-cards-js">(function(){
+document.querySelectorAll('.work').forEach(function(card){
+  function tilt(e){var r=card.getBoundingClientRect();var x=((e.touches?e.touches[0].clientX:e.clientX)-r.left)/r.width-.5;var y=((e.touches?e.touches[0].clientY:e.clientY)-r.top)/r.height-.5;
+    card.style.transform='perspective(800px) rotateY('+(x*14)+'deg) rotateX('+(-y*12)+'deg) scale(1.045)';}
+  function reset(){card.style.transform='';}
+  card.addEventListener('pointermove',tilt);card.addEventListener('touchmove',tilt,{passive:true});
+  card.addEventListener('pointerleave',reset);card.addEventListener('touchend',reset);card.addEventListener('pointerup',reset);
+});
+})();</script>
 </body>
 </html>
